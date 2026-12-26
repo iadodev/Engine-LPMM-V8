@@ -33,10 +33,11 @@
 // vinheta/holofote/círculo em sprite de 1/4 da resolução (gradiente liso),
 // gráfico/lista/contador/legenda "pulo" geram sprite por estado quantizado.
 
+import { criarDesvio } from '../engine/rostos.js';
 import { createHash } from 'node:crypto';
 import { deflateRawSync } from 'node:zlib';
 import { Canvas2D } from './canvas2d.mjs';
-import { NUMERO } from '../engine/legendas.js';
+import { NUMERO, contornoLegivel, fimLegivel } from '../engine/legendas.js';
 
 const sha = (dados) => createHash('sha256').update(dados).digest('hex');
 const r2 = (x) => Math.round(x * 100) / 100 + 0;
@@ -94,6 +95,11 @@ export function anguloDeslize(def, t, util) {
 export function criarCamada2D({ W, H, sb, palavras, icones, util, projetar, ponto3d, caixaTela, cameraPip, caixaEntidade }) {
   const { clamp, lerp, smooth, popBack, CURVAS, chaves, hash, naTela } = util;
   const u = H / 1920;
+  const v8 = sb.versao >= 8;
+  const corpoBase = (v8 ? 48 : 40) * u; // etiqueta, balão e contador
+  const desviar = v8 && cameraPip && criarDesvio({ W, H, sb, ponto3d, camera: (cena, t) => cameraPip(cena, null, t) });
+  // V8: contorno grosso o bastante para qualquer fundo (metade dele fica escondida atrás da letra)
+  const grosso = (contorno, largura, tam) => (v8 && contorno?.startsWith('#') ? Math.max(largura, 0.22 * tam) : largura);
   const sprites = new Map(); // hash -> { largura, altura, comprimido }
   const cacheSprite = new Map(); // chave -> { hash, largura, altura }
   const avisos = new Set();
@@ -125,8 +131,33 @@ export function criarCamada2D({ W, H, sb, palavras, icones, util, projetar, pont
     ctxMedida.font = fonteCss(tam, peso);
     return ctxMedida.measureText(String(texto)).width;
   }
-  // quebra em linhas de trechos [{ texto, cor, escala }] respeitando \n e maxLargura
+  // V8: linhas parelhas (como text-wrap: balance do navegador), sem palavra sobrando sozinha
   function quebrar(trechos, maxLargura, tam) {
+    const linhas = quebrarCheio(trechos, maxLargura, tam);
+    if (!v8 || linhas.length < 2) return linhas;
+    let curto = 0; let largo = maxLargura;
+    for (let i = 0; i < 12; i++) {
+      const meio = (curto + largo) / 2;
+      if (quebrarCheio(trechos, meio, tam).length > linhas.length) curto = meio; else largo = meio;
+    }
+    return quebrarCheio(trechos, largo, tam);
+  }
+  // V8: "de", "em", "com"... descem para a linha seguinte quando ela continua parelha
+  function soltarFracas(linhas, maxLargura, tam) {
+    const teto = Math.min(maxLargura, 1.3 * Math.max(...linhas.map((l) => larguraTrechos(l, tam))));
+    for (let i = 0; i < linhas.length - 1; i++) {
+      const l = linhas[i];
+      while (l.length > 1 && /^(de|do|da|e|em|com|no)$/i.test(l[l.length - 1].texto) && larguraTrechos([l[l.length - 1], ...linhas[i + 1]], tam) <= teto) linhas[i + 1].unshift(l.pop());
+    }
+  }
+  // V8: palavra maior que a faixa diminui a fonte em vez de sair da tela
+  function caber(texto, tam, maxLargura) {
+    if (!v8) return tam;
+    const maior = Math.max(...String(texto).split(/\s+/).map((p) => medir(p, tam)));
+    return maior > maxLargura ? tam * (maxLargura / maior) : tam;
+  }
+  // quebra em linhas de trechos [{ texto, cor, escala }] respeitando \n e maxLargura
+  function quebrarCheio(trechos, maxLargura, tam) {
     const linhas = [[]];
     let larguraLinha = 0;
     const espaco = medir(' ', tam);
@@ -169,11 +200,25 @@ export function criarCamada2D({ W, H, sb, palavras, icones, util, projetar, pont
           ctx.scale(tr.escala, tr.escala);
           ctx.translate(-(cx + wp / 2), -(base - tam * 0.35));
         }
-        if (contorno && larguraContorno > 0) {
+        if (v8 && contorno?.startsWith('#') && larguraContorno > 0 && tr.texto !== '✓') {
+          // O traço do canvas2d solta farpas nas quinas quando é grosso: na V8 o contorno é a letra carimbada em volta.
+          const r = larguraContorno / 2;
+          ctx.fillStyle = contornoLegivel(tr.cor || cor, contorno);
+          if (sombra) ctx.shadowOffsetY = r + 5 * u;
+          ctx.fillText(tr.texto, cx, base);
+          ctx.shadowColor = 'rgba(0,0,0,0)';
+          for (let a = 0; a < 16; a++) ctx.fillText(tr.texto, cx + Math.cos((a * Math.PI) / 8) * r, base + Math.sin((a * Math.PI) / 8) * r);
+        } else if (contorno && larguraContorno > 0 && tr.texto !== '✓') {
           ctx.strokeStyle = contorno;
           ctx.lineWidth = larguraContorno;
           ctx.lineJoin = 'round';
           ctx.strokeText(tr.texto, cx, base);
+        }
+        // As fontes do vídeo não têm o visto (saía um quadradinho): ele é desenhado.
+        if (tr.texto === '✓') {
+          ctx.strokeStyle = tr.cor || cor; ctx.lineWidth = tam * 0.17; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          ctx.beginPath(); ctx.moveTo(cx + wp / 2 - tam * 0.29, base - tam * 0.34); ctx.lineTo(cx + wp / 2 - tam * 0.08, base - tam * 0.12); ctx.lineTo(cx + wp / 2 + tam * 0.31, base - tam * 0.62); ctx.stroke();
+          ctx.restore(); cx += wp + medir(' ', tam); continue;
         }
         ctx.fillStyle = tr.cor || cor;
         ctx.fillText(tr.texto, cx, base);
@@ -186,15 +231,18 @@ export function criarCamada2D({ W, H, sb, palavras, icones, util, projetar, pont
   // deslocamento do canto do sprite em relação ao centro do elemento
   function spriteTexto(op) {
     const {
-      texto, tam, cor = '#fff', contorno = '#000', larguraContorno = 8 * u,
+      texto, cor = '#fff', contorno = '#000',
       maxLargura = W * 0.82, entrelinha = 1.08, fundo = null, borda = null,
       larguraBorda = 6 * u, raio = 0, padding = [0, 0], sombra = true,
       alinhamento = 'center', escalas = null, fundoTrecho = null, peso = 900,
     } = op;
+    const tam = caber(texto, op.tam, maxLargura - padding[0] * 2);
+    const larguraContorno = grosso(contorno, op.larguraContorno ?? 8 * u, tam);
     const trechos = escalas
       ? String(texto).split(/(\s+)/).filter((p) => p !== '').map((p, i) => ({ texto: p, escala: escalas[i] }))
       : [{ texto: String(texto) }];
     const linhas = quebrar(trechos, maxLargura - padding[0] * 2, tam);
+    if (v8) soltarFracas(linhas, maxLargura - padding[0] * 2, tam);
     const largTexto = Math.max(1, ...linhas.map((l) => larguraTrechos(l, tam)));
     const altTexto = linhas.length * tam * entrelinha;
     const margem = Math.ceil(larguraContorno / 2 + (sombra ? 12 * u : 2));
@@ -447,8 +495,11 @@ export function criarCamada2D({ W, H, sb, palavras, icones, util, projetar, pont
 
   // ---------- peças específicas ----------
   function etiquetaMedida(e, fonte) {
-    const tam = fonte ?? (e.tamanho ?? 1) * 40 * u;
-    const largTexto = medir(String(e.texto ?? ''), tam);
+    let tam = fonte ?? (e.tamanho ?? 1) * corpoBase;
+    let largTexto = medir(String(e.texto ?? ''), tam);
+    const sobra = 12 * u + 22 * u + 14 * u + 34 * u;
+    const cabe = (W * 0.92 - sobra) / (largTexto + 0.75 * tam);
+    if (v8 && cabe < 1) { tam *= cabe; largTexto *= cabe; }
     const ponto = 0.75 * tam;
     const largura = 12 * u + 22 * u + ponto + 14 * u + largTexto + 34 * u;
     const altura = Math.max(ponto, tam) + 28 * u + 12 * u;
@@ -843,7 +894,7 @@ export function criarCamada2D({ W, H, sb, palavras, icones, util, projetar, pont
     let ativa = -1;
     for (let k = 0; k < ws.length; k++) if (ws[k].inicio <= t) ativa = k;
     const estilo = cfgLeg.estilo || 'classico';
-    const tam = 62 * u * (cfgLeg.tamanho ?? 1);
+    let tam = 62 * u * (cfgLeg.tamanho ?? 1);
     const maiusculas = cfgLeg.maiusculas ?? false;
     let escalaAtiva = 1;
     if (estilo === 'pulo' && ativa >= 0) {
@@ -856,10 +907,11 @@ export function criarCamada2D({ W, H, sb, palavras, icones, util, projetar, pont
         || (k === ativa ? (cfgLeg.corDestaque || (estilo === 'karaoke' ? '#ffd60a' : '#fff')) : '#fff'),
       escala: k === ativa ? escalaAtiva : 1,
     }));
+    tam = caber(trechos.map((tr) => tr.texto).join(' '), tam, W * 0.84);
     const linhas = quebrar(trechos, W * 0.84, tam);
     const largTexto = Math.max(1, ...linhas.map((l) => larguraTrechos(l, tam)));
     const altTexto = linhas.length * tam * 1.12;
-    const margem = Math.ceil(16 * u);
+    const margem = Math.ceil((v8 ? 24 : 16) * u);
     const s = sprite(`legenda:${JSON.stringify([i, ativa, estilo, escalaAtiva, r2(tam)])}`,
       largTexto + margem * 2, altTexto + margem * 2, (ctx) => {
         if (estilo === 'caixa') {
@@ -879,11 +931,11 @@ export function criarCamada2D({ W, H, sb, palavras, icones, util, projetar, pont
         desenharLinhas(ctx, linhas, {
           x: (largTexto + margem * 2) / 2, y: margem, tam, entrelinha: 1.12, cor: '#fff',
           contorno: estilo === 'caixa' ? null : '#000',
-          larguraContorno: estilo === 'caixa' ? 0 : 9 * u,
+          larguraContorno: estilo === 'caixa' ? 0 : grosso('#000', 9 * u, tam),
           sombra: true,
         });
       });
-    const posY = (cfgLeg.posicaoY ?? 0.68) + (tituloVisivel ? 0.05 : 0);
+    const posY = (cfgLeg.posicaoY ?? 0.68) + (tituloVisivel && !cfgLeg.fixa ? 0.05 : 0);
     return {
       forma: 'imagem', textura: s.hash,
       x: r2(W / 2 - s.largura / 2), y: r2(posY * H - margem),
@@ -903,7 +955,7 @@ export function criarCamada2D({ W, H, sb, palavras, icones, util, projetar, pont
         larguraContorno: 3 * u, sombra: false, maxLargura: W, peso: 800,
       });
       out.push({
-        forma: 'imagem', textura: s.hash, x: r2(W / 2 + s.dx), y: r2(0.79 * H - s.margem),
+        forma: 'imagem', textura: s.hash, x: r2(W / 2 + s.dx), y: r2((cfgLeg.fixa ? cfgLeg.posicaoY + 0.085 : 0.79) * H - s.margem),
         largura: s.largura, altura: s.altura, rotacao: 0,
         opacidade: r2(cred.opacidade ?? 0.38), papel: 'marca', texto: cred.handle,
       });
@@ -947,7 +999,7 @@ export function criarCamada2D({ W, H, sb, palavras, icones, util, projetar, pont
           ctx.beginPath();
           ctx.roundRect(bx + (largBotao - bw) / 2, ay - bh / 2, bw, bh, bh / 2);
           ctx.fill();
-          desenharLinhas(ctx, [[{ texto: botaoTxt }]], {
+          desenharLinhas(ctx, [botaoTxt.split(' ').map((texto) => ({ texto }))], {
             x: bx + largBotao / 2, y: ay - (tamBotao * botaoEscala) / 2, tam: tamBotao * botaoEscala,
             entrelinha: 1, cor: '#fff', contorno: null, larguraContorno: 0, sombra: false,
           });
@@ -1000,7 +1052,7 @@ export function criarCamada2D({ W, H, sb, palavras, icones, util, projetar, pont
     for (const tx of def.textos || []) {
       const estilo = tx.estilo || 'destaque';
       const de = tx.de ?? def.inicio;
-      const ate = tx.ate ?? def.fim;
+      const ate = v8 ? fimLegivel(tx.texto, de, tx.ate ?? def.fim, def.fim) : tx.ate ?? def.fim;
       if (!(t >= de && t < ate)) continue;
       if (['titulo', 'destaque', 'tempo', 'erro', 'acerto', 'dado'].includes(estilo)) tituloVisivel = true;
       const cfg = ESTILOS_TEXTO[estilo] || ESTILOS_TEXTO.destaque;
@@ -1044,7 +1096,8 @@ export function criarCamada2D({ W, H, sb, palavras, icones, util, projetar, pont
         padding: estilo === 'pergunta' ? [30 * u, 24 * u] : [0, 0],
         sombra: true, escalas,
       });
-      const topo = (tx.y !== undefined ? tx.y : cfg.topo) * H;
+      // V8: o rodapé desce para não bater na segunda linha da legenda
+      const topo = (tx.y !== undefined ? tx.y : v8 && cfgLeg.ativo !== false && estilo === 'rodape' ? 0.765 : cfg.topo) * H;
       const item = {
         tx, estilo, topo, altura: s.altTexto + (estilo === 'pergunta' ? 48 * u : 0),
         elemento: {
@@ -1083,11 +1136,26 @@ export function criarCamada2D({ W, H, sb, palavras, icones, util, projetar, pont
         if (yTopo < base) yTopo = base;
         it.cy += yTopo - it.topo;
         if (it.icone) it.icone.y = r2(it.icone.y + (yTopo - it.topo));
+        it.topo = yTopo;
         base = yTopo + it.altura + 10 * u;
       }
     }
     const out = [];
     for (const it of itens) {
+      if (desviar) {
+        const { tx, s } = it;
+        const de = tx.de ?? def.inicio;
+        const largura = it.icone ? 94 * u + s.largTexto : s.largura - 2 * s.margem;
+        const meio = [W / 2, it.topo + it.altura / 2];
+        const lugar = desviar(tx, cena, de, fimLegivel(tx.texto, de, tx.ate ?? def.fim, def.fim), largura, it.altura, () => meio);
+        if (lugar) {
+          const dx = lugar[0] - meio[0];
+          const dy = lugar[1] - (it.topo + it.altura / 2);
+          it.cx += dx;
+          it.cy += dy;
+          if (it.icone) { it.icone.x = r2(it.icone.x + dx); it.icone.y = r2(it.icone.y + dy); }
+        }
+      }
       if (it.icone) out.push(it.icone);
       it.elemento.x = r2(it.cx + it.s.dx * it.escala);
       it.elemento.y = r2(it.cy + it.s.dy * it.escala);
@@ -1108,7 +1176,7 @@ export function criarCamada2D({ W, H, sb, palavras, icones, util, projetar, pont
     const lados = [[], []];
     for (const o of rots) {
       const [ax, ay] = projetar(ponto3d(cena, { ancora: o.e.ancora, parte: o.e.parte, alturaRel: o.e.alturaRel }, t));
-      let fonte = (o.e.tamanho ?? 1) * 40 * u;
+      let fonte = (o.e.tamanho ?? 1) * corpoBase;
       let m = etiquetaMedida(o.e, fonte);
       for (let i = 0; i < 2 && m.largura > W * 0.44; i++) {
         fonte *= (W * 0.43) / m.largura;
@@ -1146,6 +1214,15 @@ export function criarCamada2D({ W, H, sb, palavras, icones, util, projetar, pont
     });
     return lugares;
   }
+
+  // onde a etiqueta ficaria no instante t (rótulo de parte: coluna do lado da âncora)
+  const baseDe = (cena, o, largura, coluna) => (proj, t) => {
+    const e = o.e;
+    if (!e.ancora) return [(e.pos ? e.pos[0] : 0.5) * W, (e.pos ? e.pos[1] : 0.5) * H];
+    const a = proj(ponto3d(cena, { ancora: e.ancora, alturaRel: e.alturaRel, y: e.y, parte: e.parte }, t)) || [W / 2, H / 2];
+    if (coluna) return [a[0] < W / 2 ? W * 0.04 + largura / 2 : W * 0.96 - largura / 2, a[1]];
+    return [naTela(a[0] + (e.dx || 0) * W, largura, a[0], W), a[1] + (e.dy || 0) * H];
+  };
 
   // ---------- elementos da cena ----------
   function elementosCena(cena, t) {
@@ -1225,7 +1302,7 @@ export function criarCamada2D({ W, H, sb, palavras, icones, util, projetar, pont
         oy = Math.sin(r) * b;
       }
       const opacidade = Math.min(k * 3, sai);
-      const tamFonte = o.fonte ?? (e.tamanho ?? 1) * 40 * u;
+      const tamFonte = o.fonte ?? (e.tamanho ?? 1) * corpoBase;
       if (e.tipo === 'seta') {
         const larg = (e.tamanho ?? 0.22) * W;
         const corSeta = e.cor || '#2f80ed';
@@ -1242,6 +1319,11 @@ export function criarCamada2D({ W, H, sb, palavras, icones, util, projetar, pont
       } else if (e.tipo === 'etiqueta') {
         const s = spriteEtiqueta(e, o.fonte);
         if (sb.versao >= 7 && px) x = naTela(x, s.largura, px[0], W);
+        if (desviar) {
+          const m = etiquetaMedida(e, o.fonte);
+          const lugar = desviar(e, cena, o.de, o.ate, m.largura, m.altura, baseDe(cena, o, m.largura, lugares.has(o)));
+          if (lugar) [x, y] = lugar;
+        }
         if (e.linha && px) {
           linhas.push({
             forma: 'linha', pontos: [[r2(x), r2(y)], [r2(px[0]), r2(px[1])]],
@@ -1357,6 +1439,8 @@ export function criarCamada2D({ W, H, sb, palavras, icones, util, projetar, pont
         }
       } else if (e.tipo === 'janela_rotulo') {
         const s = spritePill(String(e.texto ?? ''), tamFonte);
+        const lugar = desviar && desviar(e, cena, o.de, o.ate, s.largura - 2 * s.margem, s.altura - 2 * s.margem, baseDe(cena, o, s.largura, false));
+        if (lugar) [x, y] = lugar;
         corpos.push(imagemDe(s, x, y, Math.max(0.001, escE), 0, opacidade, 'janela_rotulo', { texto: String(e.texto ?? '') }));
       } else {
         avisos.add(`elemento 2D tipo "${e.tipo}" não replicado na camada 2D do pacote`);
@@ -1449,6 +1533,7 @@ export function criarCamada2D({ W, H, sb, palavras, icones, util, projetar, pont
     let ty = 0;
     let blur = 0;
     let rot = 0;
+    let folga = 0;
     for (const f of def.efeitos || []) {
       const de = f.de ?? f.em;
       const ate = f.ate ?? (f.em !== undefined ? f.em + 0.6 : def.fim);
@@ -1457,11 +1542,13 @@ export function criarCamada2D({ W, H, sb, palavras, icones, util, projetar, pont
       const rampa = smooth(clamp(Math.min((t - de) / 0.25, (ate - t) / 0.25), 0, 1));
       if (f.tipo === 'pretoebranco') { cinza = Math.max(cinza, rampa); zoom *= 1 + ((f.zoom ?? 1.12) - 1) * smooth(k); }
       else if (f.tipo === 'zoom') zoom *= 1 + ((f.para ?? 1.2) - 1) * smooth(k);
-      else if (f.tipo === 'tremor') { const a = (f.intensidade ?? 0.5) * 9 * u; tx += Math.sin(t * 61) * a; ty += Math.cos(t * 73) * a; }
+      else if (f.tipo === 'tremor') { const a = (f.intensidade ?? 0.5) * 9 * u; folga += Math.abs(a); tx += Math.sin(t * 61) * a; ty += Math.cos(t * 73) * a; }
       else if (f.tipo === 'congelar') { zoom *= 1 + 0.08 * CURVAS.freia(clamp((t - de) / 0.3, 0, 1)); cinza = Math.max(cinza, 0.35 * rampa); }
-      else if (f.tipo === 'explosao') { const kk = (t - de) / 0.6; const a = (1 - kk) * 22 * u; tx += Math.sin(t * 71) * a; ty += Math.cos(t * 83) * a; }
+      else if (f.tipo === 'explosao') { const kk = (t - de) / 0.6; const a = (1 - kk) * 22 * u; folga += Math.abs(a); tx += Math.sin(t * 71) * a; ty += Math.cos(t * 83) * a; }
       else if (f.tipo === 'rebobinar') cinza = Math.max(cinza, rampa);
     }
+    // quem sacode também amplia o bastante para a borda preta nunca aparecer
+    if (folga) zoom = Math.max(zoom, 1 + 2 * folga / Math.min(W, H));
     // --- rebobinar: listras de fita + "◀◀" (primeiro filho da raiz no DOM: antes do holofote) ---
     const rb = ativos('rebobinar')[0];
     if (rb) {

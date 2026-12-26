@@ -1,0 +1,92 @@
+{
+ "id": "brasa_forno",
+ "nome": "Brasa do forno",
+ "categoria": "efeitos",
+ "descricao": "Resistências e luz laranja do forno_ceia (mesma origem)",
+ "cores": {},
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    1.14,
+    0.78,
+    0.01
+   ],
+   "pos": [
+    0,
+    0.48,
+    -0.41
+   ],
+   "cor": "#ff9e2c",
+   "brilho": 0.75
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.022,
+   "altura": 1.12,
+   "pos": [
+    -0.56,
+    1.27,
+    -0.25
+   ],
+   "cor": "#ff5d00",
+   "giro": [
+    0,
+    0,
+    -90
+   ],
+   "brilho": 1.8
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.022,
+   "altura": 1.12,
+   "pos": [
+    -0.56,
+    1.27,
+    0.15
+   ],
+   "cor": "#ff5d00",
+   "giro": [
+    0,
+    0,
+    -90
+   ],
+   "brilho": 1.8
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.022,
+   "altura": 1.12,
+   "pos": [
+    -0.56,
+    0.49,
+    -0.2
+   ],
+   "cor": "#ff5d00",
+   "giro": [
+    0,
+    0,
+    -90
+   ],
+   "brilho": 1.8
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.022,
+   "altura": 1.12,
+   "pos": [
+    -0.56,
+    0.49,
+    0.2
+   ],
+   "cor": "#ff5d00",
+   "giro": [
+    0,
+    0,
+    -90
+   ],
+   "brilho": 1.8
+  }
+ ]
+}

@@ -1,0 +1,241 @@
+{
+ "id": "conteiner",
+ "nome": "Contêiner",
+ "categoria": "transporte",
+ "descricao": "Contêiner de 20 pés (2,44 × 2,6 × 6,06 m, ao longo de Z) com nervuras, travas e portas em +Z; base em y=0",
+ "cores": {
+  "principal": "#1e88e5",
+  "nervura": "#1769b5"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    2.44,
+    2.6,
+    6.06
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2.2,
+    2.34,
+    0.05
+   ],
+   "pos": [
+    0,
+    0.13,
+    3.04
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.03,
+   "altura": 2.3,
+   "pos": [
+    -0.75,
+    0.15,
+    3.09
+   ],
+   "cor": "#eceff1",
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0.5,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.04,
+    2.3,
+    0.04
+   ],
+   "pos": [
+    0,
+    0.15,
+    3.075
+   ],
+   "cor": "#263238"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.06,
+    2.3,
+    0.16
+   ],
+   "pos": [
+    -1.24,
+    0.15,
+    -2.75
+   ],
+   "cor": "$nervura",
+   "repetir": {
+    "n": 15,
+    "passo": [
+     0,
+     0,
+     0.393
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.06,
+    2.3,
+    0.16
+   ],
+   "pos": [
+    1.24,
+    0.15,
+    -2.75
+   ],
+   "cor": "$nervura",
+   "repetir": {
+    "n": 15,
+    "passo": [
+     0,
+     0,
+     0.393
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2.3,
+    0.05,
+    0.16
+   ],
+   "pos": [
+    0,
+    2.575,
+    -2.75
+   ],
+   "cor": "$nervura",
+   "repetir": {
+    "n": 15,
+    "passo": [
+     0,
+     0,
+     0.393
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "pos": [
+    -1.14,
+    -0.01,
+    -2.95
+   ],
+   "cor": "#455a64",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0,
+     0,
+     5.9
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "pos": [
+    -1.14,
+    2.41,
+    -2.95
+   ],
+   "cor": "#455a64",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0,
+     0,
+     5.9
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "pos": [
+    1.14,
+    -0.01,
+    -2.95
+   ],
+   "cor": "#455a64",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0,
+     0,
+     5.9
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "pos": [
+    1.14,
+    2.41,
+    -2.95
+   ],
+   "cor": "#455a64",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0,
+     0,
+     5.9
+    ]
+   }
+  }
+ ],
+ "variantes": {
+  "vermelho": {
+   "principal": "#e53935",
+   "nervura": "#b71c1c"
+  },
+  "verde": {
+   "principal": "#43a047",
+   "nervura": "#2e7d32"
+  },
+  "laranja": {
+   "principal": "#fb8c00",
+   "nervura": "#c96a00"
+  }
+ }
+}

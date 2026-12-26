@@ -1,0 +1,64 @@
+{
+ "id": "onda_forte",
+ "nome": "Onda forte do terremoto",
+ "categoria": "natureza",
+ "descricao": "Traço vermelho ondulado, alto, de 0,7 m (segunda onda do terremoto)",
+ "cores": {
+  "principal": "#ff1744"
+ },
+ "pecas": [
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     -0.36,
+     0,
+     0
+    ],
+    [
+     -0.27,
+     0.19,
+     0
+    ],
+    [
+     -0.18,
+     -0.19,
+     0
+    ],
+    [
+     -0.09,
+     0.19,
+     0
+    ],
+    [
+     0,
+     -0.19,
+     0
+    ],
+    [
+     0.09,
+     0.19,
+     0
+    ],
+    [
+     0.18,
+     -0.19,
+     0
+    ],
+    [
+     0.27,
+     0.19,
+     0
+    ],
+    [
+     0.36,
+     0,
+     0
+    ]
+   ],
+   "raio": 0.032,
+   "cor": "$principal",
+   "brilho": 0.9
+  }
+ ]
+}

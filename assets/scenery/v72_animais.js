@@ -230,6 +230,8 @@ function olhos(R, cab, o) {
 }
 
 // ---------- tempo: funções puras ----------
+// o.firme (V8): a perna apoiada recua em velocidade constante, igual ao avanço do corpo (não escorrega); no ar, volta suave
+const passada = (psi, A) => { const u = (((psi / TAU + 0.25) % 1) + 1) % 1; return Math.asin(Math.sin(A) * (u < 0.5 ? 4 * u - 1 : Math.cos((u - 0.5) * TAU))); };
 const piscar = (t, f) => { const u = ((t + f * 1.37) % 3.9 + 3.9) % 3.9; return u < 0.16 ? 1 - Math.sin((u / 0.16) * Math.PI) * 0.92 : 1; };
 const tremer = (t, f) => { const a = Math.max(0, Math.sin(t * 0.83 + f * 2.1)); return Math.pow(a, 14) * Math.sin(t * 31) * 0.35; };
 const liso = (x) => { const k = Math.max(0, Math.min(1, x)); return k * k * (3 - 2 * k); };
@@ -309,6 +311,7 @@ function quad72(g, o, p, chave) {
     if (ct.tipo === 'crina') { R.seg(c1, [0, ct.comp * 0.25, 0], [0, ct.comp * 0.55, -0.02], cr * 1.6, cr * 2.2, ct.cor || cp('cauda'), { lados: 6 }); R.seg(c2, [0, 0, 0], [0, ct.comp * 0.55, 0], cr * 2.2, cr * 1.2, ct.cor || cp('cauda'), { lados: 6 }); }
     if (ct.tipo === 'peluda') R.p(c2, 'ico:1', [0, ct.comp * 0.35, 0], [cr * 1.7, ct.comp * 0.3, cr * 1.7], cp('cauda'));
   }
+  const extra = o.extra?.(R, { raiz, corpo, tronco, pes, cab, cauda: c1, patas }); // V8: peças próprias da espécie; devolve a animação delas
   const sm = R.finalizar(chave);
 
   // ---------- poses ----------
@@ -355,7 +358,7 @@ function quad72(g, o, p, chave) {
     const fi = (d / passo) * TAU;
     for (const pt of patas) {
       const psi = fi + pt.off * TAU;
-      const quad = Math.sin(psi) * 0.42 * amp;
+      const quad = (o.firme ? passada(psi, 0.42) : Math.sin(psi) * 0.42) * amp;
       const ergue = Math.max(0, -Math.cos(psi)) * amp; // fase de balanço: pata no ar
       pt.coxa.rotation.set(quad - ergue * 0.12, 0, 0);
       pt.canela.rotation.set(ergue * (pt.frente ? 0.95 : 0.55), 0, 0);
@@ -437,6 +440,7 @@ function quad72(g, o, p, chave) {
     }
     ergue = AJUSTES.get(ch);
   }
+  if (extra) { const base = g.userData.update; g.userData.update = (t) => { base(t); extra(t, p); }; }
   g.userData.update(0);
   g.userData.mexemAnimal = true;
 }
@@ -726,12 +730,12 @@ function ave72(g, o, p, chave) {
     R.p(ponta, 'ico:1', [s * env * 0.26, 0, -corda * 0.5], [env * 0.32, h * 0.035, corda * 0.42], cp('ponta'));
     return { a, ponta, s };
   });
-  const dobrar = (a, s, abre = 0) => { a.rotation.set(-Math.PI / 2 * (1 - abre), s * 1.42 * (1 - abre), 0); };
+  const dobrar = (a, s, abre = 0) => { a.rotation.set(-Math.PI / 2 * (1 - abre), s * (o.dobra ?? 1.42) * (1 - abre), 0); };
   for (const { a, s } of asas) dobrar(a, s); // pose de montagem com as asas dobradas (caixa do tamanho do bicho)
   // pescoço e cabeça
   const pes = R.osso(corpo, 0, h * 0.3, d * 0.3, 'pescoco');
   const comp = o.pescoco ?? h * 0.3;
-  R.seg(pes, [0, -comp * 0.3, 0], [0, comp, 0], w * 0.2, w * 0.17, cp('pescoco'), { lados: 7 });
+  R.seg(pes, [0, -comp * 0.3, 0], [0, comp, 0], o.pescocoR ?? w * 0.2, (o.pescocoR ?? w * 0.2) * 0.85, cp('pescoco'), { lados: 7 });
   if (o.colar) R.seg(pes, [0, comp * 0.55, 0], [0, comp * 0.7, 0], w * 0.19, w * 0.18, cp('colar'), { lados: 7 });
   const cab = R.osso(pes, 0, comp, 0, 'cabeca');
   const rc = o.cabeca;
@@ -757,6 +761,7 @@ function ave72(g, o, p, chave) {
     if (o.patas) R.p(cn, 'cubo:0.2', [0, -lp * 0.55 + rp * 0.5 + 0.002, w * 0.08], [w * 0.32, rp, w * 0.28], o.pe);
     return { cx, cn, s };
   });
+  const extra = o.extra?.(R, { raiz, corpo, pes, cab, bico, cauda, asas });
   R.finalizar(chave);
   const voando = !!p.voando;
   const comp0 = p.comportamento || o.comportamento || 'normal';
@@ -766,7 +771,7 @@ function ave72(g, o, p, chave) {
     const fi = (dd / (o.passo ?? (o.perna * 2.6 + 0.04))) * TAU; const amp = Math.min(1, dd * 6);
     for (const pn of pernas) {
       const psi = fi + (pn.s > 0 ? Math.PI : 0);
-      pn.cx.rotation.set(Math.sin(psi) * 0.55 * amp, 0, 0);
+      pn.cx.rotation.set((o.firme ? passada(psi, 0.55) : Math.sin(psi) * 0.55) * amp, 0, 0);
       pn.cn.rotation.set(Math.max(0, -Math.cos(psi)) * 0.9 * amp, 0, 0);
     }
     raiz.position.y = alturaVoo * k + Math.abs(Math.sin(fi)) * o.perna * 0.12 * amp * k;
@@ -809,6 +814,7 @@ function ave72(g, o, p, chave) {
     } else for (const pn of pernas) { pn.cx.rotation.set(0, 0, 0); pn.cn.rotation.set(0, 0, 0); }
     if (comp0 !== 'bicar' || pose.dist > 0) andarPernas(pose.dist);
   };
+  if (extra) { const base = g.userData.update; g.userData.update = (t) => { base(t); extra(t, p); }; }
   g.userData.update(0);
 }
 ESPECIES.galinha = (p) => {
@@ -870,6 +876,9 @@ for (const [id, fn] of Object.entries(ESPECIES)) {
   MODELOS_V7[id] = (g, p) => (ehAve ? ave72 : quad72)(g, fn(p), p, chaveDe(id, p));
 }
 for (const [id, fn] of Object.entries(PEIXES)) MODELOS_V7[id] = (g, p) => peixe72(g, fn(p), p, chaveDe(id, p));
+
+// peças reaproveitadas pelas espécies da V8 (v8_fauna.js)
+export { ESPECIES, passada, quad72, ave72, pelagem, olhos, orelha, cabecaBovino, cabecaCavalo, cabecaPorco, chaveDe };
 
 // ids que este módulo registrou em MODELOS_V7
 export const IDS_ANIMAIS_V7 = Object.keys(MODELOS_V7).filter((id) => !ANTES.has(id));

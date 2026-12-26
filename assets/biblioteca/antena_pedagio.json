@@ -1,4 +1,5 @@
 {
+ "ancoragem": {"origem": "teto", "yMin": -1.14},
  "id": "antena_pedagio",
  "nome": "Antena leitora de tag",
  "categoria": "tecnologia",

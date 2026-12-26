@@ -1,0 +1,123 @@
+{
+ "id": "placa_fazenda",
+ "nome": "Placa de fazenda",
+ "categoria": "objetos",
+ "descricao": "Placa de madeira lisa de 4,4 × 1,25 m em dois mourões (centro em y=1,85, face em z=0,14), para escrever o nome",
+ "cores": {
+  "principal": "#c79a6c"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.22,
+    2.4,
+    0.22
+   ],
+   "pos": [
+    -1.8,
+    0,
+    0
+   ],
+   "cor": "#7d522c",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     3.6,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    4.4,
+    1.25,
+    0.14
+   ],
+   "pos": [
+    0,
+    1.225,
+    0.06
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    4.6,
+    0.12,
+    0.22
+   ],
+   "pos": [
+    0,
+    2.44,
+    0.06
+   ],
+   "cor": "#7d522c"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    4.6,
+    0.12,
+    0.22
+   ],
+   "pos": [
+    0,
+    1.14,
+    0.06
+   ],
+   "cor": "#7d522c"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    4.2,
+    0.03,
+    0.02
+   ],
+   "pos": [
+    0,
+    1.835,
+    0.14
+   ],
+   "cor": "#7d522c",
+   "repetir": {
+    "n": 1,
+    "passo": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.04,
+   "pos": [
+    -2.05,
+    2.35,
+    0.15
+   ],
+   "cor": "#455a64",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     4.1,
+     0,
+     0
+    ]
+   }
+  }
+ ],
+ "variantes": {
+  "verde": {
+   "principal": "#7cb342"
+  },
+  "branca": {
+   "principal": "#fff8e1"
+  }
+ }
+}

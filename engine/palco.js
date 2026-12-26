@@ -155,6 +155,8 @@ export function criarPalco({ versao, canvas, W, H, qualidade = 'alta', ambiente 
       const fb = perfil && meia ? 4 : meia ? 2 : 1;
       // V4: limiar 1,3 — só o que realmente emite luz brilha (na V3, 0,92 deixava interiores claros "lavados")
       passes.bloom = new UnrealBloomPass(new THREE.Vector2(W / fb, H / fb), perfil ? 0.14 : 0.1, 0.5, perfil ? 1.3 : 0.92);
+      // V7: só o que passa do limiar brilha (igual ao Rust); com o valor inteiro, parede clara iluminada virava neblina
+      if (versao >= 7) { const mt = passes.bloom.materialHighPassFilter; mt.fragmentShader = mt.fragmentShader.replace('mix( outputColor, texel, alpha )', 'mix( outputColor, texel, alpha ) * ( max( v - luminosityThreshold, 0.0 ) / max( v, 1e-4 ) )'); }
       composer.addPass(passes.bloom);
     }
     // V4: profundidade de campo (fundo levemente desfocado, foco no alvo da câmera) — perfil ultra ou visual.profundidade

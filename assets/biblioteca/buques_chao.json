@@ -1,0 +1,551 @@
+{
+ "id": "buques_chao",
+ "nome": "Três buquês no chão",
+ "categoria": "objetos",
+ "descricao": "Três buquês de flores embrulhados, deitados lado a lado (1,4 m)",
+ "cores": {
+  "principal": "#e53935"
+ },
+ "pecas": [
+  {
+   "forma": "cone",
+   "raio": 0.17,
+   "altura": 0.5459,
+   "pos": [
+    -0.5,
+    0.13,
+    -0.12
+   ],
+   "cor": "#fff3e0",
+   "giro": [
+    98.427,
+    0,
+    0
+   ],
+   "lados": 10
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.06,
+   "pos": [
+    -0.6499,
+    0.1555,
+    -0.1676
+   ],
+   "cor": "#e53935",
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.06,
+   "pos": [
+    -0.483,
+    0.1356,
+    -0.2076
+   ],
+   "cor": "#fdd835",
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.06,
+   "pos": [
+    -0.5867,
+    0.2569,
+    -0.0932
+   ],
+   "cor": "#ec407a",
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.06,
+   "pos": [
+    -0.3708,
+    0.1334,
+    -0.1857
+   ],
+   "cor": "#ab47bc",
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.06,
+   "pos": [
+    -0.6334,
+    0.2175,
+    -0.1677
+   ],
+   "cor": "#ffffff",
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.06,
+   "pos": [
+    -0.3812,
+    0.2062,
+    -0.1949
+   ],
+   "cor": "#e53935",
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.06,
+   "pos": [
+    -0.6438,
+    0.1498,
+    -0.1481
+   ],
+   "cor": "#fdd835",
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.06,
+   "pos": [
+    -0.5665,
+    0.2255,
+    -0.1285
+   ],
+   "cor": "#ec407a",
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.06,
+   "pos": [
+    -0.419,
+    0.2372,
+    -0.202
+   ],
+   "cor": "#ab47bc",
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.055,
+   "pos": [
+    -0.4157,
+    0.1,
+    -0.0496
+   ],
+   "cor": "#43a047",
+   "achatar": [
+    1.4,
+    0.5,
+    1
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.055,
+   "pos": [
+    -0.3359,
+    0.1,
+    -0.003
+   ],
+   "cor": "#43a047",
+   "achatar": [
+    1.4,
+    0.5,
+    1
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.055,
+   "pos": [
+    -0.3836,
+    0.1,
+    -0.0929
+   ],
+   "cor": "#43a047",
+   "achatar": [
+    1.4,
+    0.5,
+    1
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.055,
+   "pos": [
+    -0.5969,
+    0.1,
+    -0.0408
+   ],
+   "cor": "#43a047",
+   "achatar": [
+    1.4,
+    0.5,
+    1
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "cone",
+   "raio": 0.17,
+   "altura": 0.5459,
+   "pos": [
+    0,
+    0.13,
+    -0.12
+   ],
+   "cor": "#e1f5fe",
+   "giro": [
+    98.427,
+    0,
+    0
+   ],
+   "lados": 10
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.06,
+   "pos": [
+    -0.0219,
+    0.2328,
+    -0.1608
+   ],
+   "cor": "#fdd835",
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.06,
+   "pos": [
+    0.0236,
+    0.1539,
+    -0.1501
+   ],
+   "cor": "#ec407a",
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.06,
+   "pos": [
+    -0.096,
+    0.2651,
+    -0.1866
+   ],
+   "cor": "#ab47bc",
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.06,
+   "pos": [
+    0.0364,
+    0.1883,
+    -0.1364
+   ],
+   "cor": "#ffffff",
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.06,
+   "pos": [
+    0.0244,
+    0.2444,
+    -0.168
+   ],
+   "cor": "#e53935",
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.06,
+   "pos": [
+    -0.1424,
+    0.1935,
+    -0.2284
+   ],
+   "cor": "#fdd835",
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.06,
+   "pos": [
+    0.1262,
+    0.254,
+    -0.1113
+   ],
+   "cor": "#ec407a",
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.06,
+   "pos": [
+    0.1099,
+    0.1566,
+    -0.1281
+   ],
+   "cor": "#ab47bc",
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.06,
+   "pos": [
+    0.104,
+    0.2026,
+    -0.1317
+   ],
+   "cor": "#ffffff",
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.055,
+   "pos": [
+    -0.0843,
+    0.1,
+    0.0389
+   ],
+   "cor": "#43a047",
+   "achatar": [
+    1.4,
+    0.5,
+    1
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.055,
+   "pos": [
+    -0.046,
+    0.1,
+    -0.1166
+   ],
+   "cor": "#43a047",
+   "achatar": [
+    1.4,
+    0.5,
+    1
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.055,
+   "pos": [
+    0.0032,
+    0.1,
+    -0.1071
+   ],
+   "cor": "#43a047",
+   "achatar": [
+    1.4,
+    0.5,
+    1
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.055,
+   "pos": [
+    0.0162,
+    0.1,
+    -0.0668
+   ],
+   "cor": "#43a047",
+   "achatar": [
+    1.4,
+    0.5,
+    1
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "cone",
+   "raio": 0.17,
+   "altura": 0.5459,
+   "pos": [
+    0.5,
+    0.13,
+    -0.12
+   ],
+   "cor": "#fce4ec",
+   "giro": [
+    98.427,
+    0,
+    0
+   ],
+   "lados": 10
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.06,
+   "pos": [
+    0.51,
+    0.1377,
+    -0.2559
+   ],
+   "cor": "#ec407a",
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.06,
+   "pos": [
+    0.6348,
+    0.2557,
+    -0.1108
+   ],
+   "cor": "#ab47bc",
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.06,
+   "pos": [
+    0.4178,
+    0.1796,
+    -0.1176
+   ],
+   "cor": "#ffffff",
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.06,
+   "pos": [
+    0.4099,
+    0.257,
+    -0.0994
+   ],
+   "cor": "#e53935",
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.06,
+   "pos": [
+    0.5737,
+    0.18,
+    -0.1146
+   ],
+   "cor": "#fdd835",
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.06,
+   "pos": [
+    0.5266,
+    0.2144,
+    -0.243
+   ],
+   "cor": "#ec407a",
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.06,
+   "pos": [
+    0.6424,
+    0.2368,
+    -0.0872
+   ],
+   "cor": "#ab47bc",
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.06,
+   "pos": [
+    0.4691,
+    0.1997,
+    -0.2377
+   ],
+   "cor": "#ffffff",
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.06,
+   "pos": [
+    0.5847,
+    0.2366,
+    -0.1938
+   ],
+   "cor": "#e53935",
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.055,
+   "pos": [
+    0.5184,
+    0.1,
+    -0.0284
+   ],
+   "cor": "#43a047",
+   "achatar": [
+    1.4,
+    0.5,
+    1
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.055,
+   "pos": [
+    0.5085,
+    0.1,
+    -0.1093
+   ],
+   "cor": "#43a047",
+   "achatar": [
+    1.4,
+    0.5,
+    1
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.055,
+   "pos": [
+    0.6772,
+    0.1,
+    -0.0602
+   ],
+   "cor": "#43a047",
+   "achatar": [
+    1.4,
+    0.5,
+    1
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.055,
+   "pos": [
+    0.4573,
+    0.1,
+    -0.115
+   ],
+   "cor": "#43a047",
+   "achatar": [
+    1.4,
+    0.5,
+    1
+   ],
+   "lados": 6
+  }
+ ]
+}

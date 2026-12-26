@@ -1,0 +1,111 @@
+{
+ "id": "casal_maco",
+ "nome": "Maço de notas",
+ "categoria": "objetos",
+ "descricao": "Maço de 100 notas com cinta, deitado",
+ "cores": {
+  "principal": "#43a047"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.62,
+    0.18,
+    0.3
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "arredondar": 0.015
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.625,
+    0.008,
+    0.305
+   ],
+   "pos": [
+    0,
+    0.026,
+    0
+   ],
+   "cor": "#2e7d32"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.625,
+    0.008,
+    0.305
+   ],
+   "pos": [
+    0,
+    0.066,
+    0
+   ],
+   "cor": "#2e7d32"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.625,
+    0.008,
+    0.305
+   ],
+   "pos": [
+    0,
+    0.106,
+    0
+   ],
+   "cor": "#2e7d32"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.625,
+    0.008,
+    0.305
+   ],
+   "pos": [
+    0,
+    0.146,
+    0
+   ],
+   "cor": "#2e7d32"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.16,
+    0.192,
+    0.312
+   ],
+   "pos": [
+    0,
+    -0.004,
+    0
+   ],
+   "cor": "#fff8e1"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.07,
+   "pos": [
+    -0.19,
+    0.182,
+    0
+   ],
+   "cor": "#c8e6c9",
+   "achatar": [
+    1,
+    0.05,
+    1
+   ]
+  }
+ ]
+}

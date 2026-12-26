@@ -1,0 +1,102 @@
+{
+ "id": "caixa_fossa",
+ "nome": "Caixa da fossa biodigestora",
+ "categoria": "energia",
+ "descricao": "Caixa de mil litros (1,7 × 1,5 m) com parede transparente, tampa azul e líquido colorido por dentro; canos entram em y=1,1",
+ "cores": {
+  "principal": "#7a4a1f"
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.66,
+   "altura": 1.06,
+   "pos": [
+    0,
+    0.06,
+    0
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.78,
+   "lados": 28
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.72,
+   "altura": 1.4,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "#e3f1f8",
+   "raioTopo": 0.86,
+   "opacidade": 0.16,
+   "lados": 28
+  },
+  {
+   "forma": "toro",
+   "raio": 0.87,
+   "espessura": 0.05,
+   "pos": [
+    0,
+    1.4,
+    0
+   ],
+   "cor": "#1e6fa8",
+   "giro": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.92,
+   "altura": 0.1,
+   "pos": [
+    0,
+    1.42,
+    0
+   ],
+   "cor": "#1e88c9",
+   "raioTopo": 0.82,
+   "lados": 28
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.24,
+   "altura": 0.08,
+   "pos": [
+    0,
+    1.52,
+    0
+   ],
+   "cor": "#1565a0"
+  },
+  {
+   "forma": "toro",
+   "raio": 0.72,
+   "espessura": 0.04,
+   "pos": [
+    0,
+    0.03,
+    0
+   ],
+   "cor": "#1e6fa8",
+   "giro": [
+    90,
+    0,
+    0
+   ]
+  }
+ ],
+ "variantes": {
+  "meio": {
+   "principal": "#a8782e"
+  },
+  "limpo": {
+   "principal": "#c9b24a"
+  }
+ }
+}

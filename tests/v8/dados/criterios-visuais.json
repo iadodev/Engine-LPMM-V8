@@ -1,0 +1,13 @@
+{
+ "escala": "0 a 5 por critério, com meio ponto. 5 = pronto para publicar sem ressalva; 4 = bom, ressalva pequena; 3 = funciona com defeito visível; 2 = defeito atrapalha a ideia; 1 = quase ilegível; 0 = ausente.",
+ "meta": 4,
+ "tentativas": "variável LPMM_TENTATIVAS, padrão 3",
+ "criterios": [
+  {"id": "ideia", "peso": 25, "pergunta": "A cena mostra o que a legenda diz, e a virada ou piada é entendida só pela imagem?"},
+  {"id": "enquadramento", "peso": 20, "pergunta": "O assunto está inteiro, grande o bastante e livre de objetos na frente, em todos os quadros da linha?"},
+  {"id": "modelagem", "peso": 20, "pergunta": "Objetos e personagens têm silhueta, escala, detalhe e material convincentes para um 3D estilizado de poucos polígonos?"},
+  {"id": "movimento", "peso": 15, "pergunta": "Há mudança clara entre os quadros, com pés, mãos, rodas e objetos apoiados, sem atravessar nem flutuar?"},
+  {"id": "luz", "peso": 10, "pergunta": "Luz, sombra e cor separam o assunto do fundo, sem estourar nem escurecer demais?"},
+  {"id": "legenda", "peso": 10, "pergunta": "Legenda e textos estão legíveis, inteiros e sem cobrir o assunto?"}
+ ]
+}

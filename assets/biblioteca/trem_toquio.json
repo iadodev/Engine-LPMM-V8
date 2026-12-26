@@ -1,0 +1,592 @@
+{
+ "id": "trem_toquio",
+ "nome": "Vagão de trem de Tóquio aberto",
+ "categoria": "transporte",
+ "descricao": "Vagão de 12 m ao longo de X com janelas, bancos verdes, alças e luz; vão da porta de 1,4 m em x=0 (use duas \"porta_trem\"); lado da plataforma em +Z (z=0), piso em y=0",
+ "cores": {
+  "principal": "#43a047"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    12,
+    0.1,
+    2.8
+   ],
+   "pos": [
+    0,
+    -0.1,
+    -1.45
+   ],
+   "cor": "#b9b2a4"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    12,
+    0.14,
+    2.9
+   ],
+   "pos": [
+    0,
+    2.65,
+    -1.45
+   ],
+   "cor": "#c4ccd2",
+   "arredondar": 0.04
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    12,
+    0.76,
+    0.1
+   ],
+   "pos": [
+    0,
+    1.9,
+    -0.04
+   ],
+   "cor": "#dfe5e9"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    12,
+    0.12,
+    0.02
+   ],
+   "pos": [
+    0,
+    2.04,
+    0.015
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    5.3,
+    0.95,
+    0.1
+   ],
+   "pos": [
+    -3.35,
+    -0.055,
+    -0.04
+   ],
+   "cor": "#dfe5e9"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    5.3,
+    0.16,
+    0.02
+   ],
+   "pos": [
+    -3.35,
+    0.64,
+    0.015
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.14,
+    1.05,
+    0.1
+   ],
+   "pos": [
+    -0.76,
+    0.875,
+    -0.04
+   ],
+   "cor": "#dfe5e9"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.2,
+    1.05,
+    0.1
+   ],
+   "pos": [
+    -5.9,
+    0.875,
+    -0.04
+   ],
+   "cor": "#dfe5e9"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.14,
+    1.05,
+    0.1
+   ],
+   "pos": [
+    -2.45,
+    0.875,
+    -0.04
+   ],
+   "cor": "#dfe5e9"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.14,
+    1.05,
+    0.1
+   ],
+   "pos": [
+    -4.2,
+    0.875,
+    -0.04
+   ],
+   "cor": "#dfe5e9"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    5,
+    1.02,
+    0.02
+   ],
+   "pos": [
+    -3.35,
+    0.89,
+    -0.05
+   ],
+   "cor": "#cfeaf7",
+   "opacidade": 0.2
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    4.8,
+    0.1,
+    0.5
+   ],
+   "pos": [
+    -3.35,
+    0.37,
+    -2.5
+   ],
+   "cor": "#2e7d32",
+   "arredondar": 0.03
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    4.8,
+    0.55,
+    0.1
+   ],
+   "pos": [
+    -3.35,
+    0.475,
+    -2.72
+   ],
+   "cor": "#388e3c",
+   "arredondar": 0.03
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.02,
+   "altura": 2.65,
+   "pos": [
+    -0.95,
+    0,
+    -2.2
+   ],
+   "cor": "#eceff1",
+   "metal": 0.6
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.06,
+    2.7,
+    2.8
+   ],
+   "pos": [
+    -5.98,
+    -0.05,
+    -1.45
+   ],
+   "cor": "#dfe5e9"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    5.3,
+    0.95,
+    0.1
+   ],
+   "pos": [
+    3.35,
+    -0.055,
+    -0.04
+   ],
+   "cor": "#dfe5e9"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    5.3,
+    0.16,
+    0.02
+   ],
+   "pos": [
+    3.35,
+    0.64,
+    0.015
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.14,
+    1.05,
+    0.1
+   ],
+   "pos": [
+    0.76,
+    0.875,
+    -0.04
+   ],
+   "cor": "#dfe5e9"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.2,
+    1.05,
+    0.1
+   ],
+   "pos": [
+    5.9,
+    0.875,
+    -0.04
+   ],
+   "cor": "#dfe5e9"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.14,
+    1.05,
+    0.1
+   ],
+   "pos": [
+    2.45,
+    0.875,
+    -0.04
+   ],
+   "cor": "#dfe5e9"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.14,
+    1.05,
+    0.1
+   ],
+   "pos": [
+    4.2,
+    0.875,
+    -0.04
+   ],
+   "cor": "#dfe5e9"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    5,
+    1.02,
+    0.02
+   ],
+   "pos": [
+    3.35,
+    0.89,
+    -0.05
+   ],
+   "cor": "#cfeaf7",
+   "opacidade": 0.2
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    4.8,
+    0.1,
+    0.5
+   ],
+   "pos": [
+    3.35,
+    0.37,
+    -2.5
+   ],
+   "cor": "#2e7d32",
+   "arredondar": 0.03
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    4.8,
+    0.55,
+    0.1
+   ],
+   "pos": [
+    3.35,
+    0.475,
+    -2.72
+   ],
+   "cor": "#388e3c",
+   "arredondar": 0.03
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.02,
+   "altura": 2.65,
+   "pos": [
+    0.95,
+    0,
+    -2.2
+   ],
+   "cor": "#eceff1",
+   "metal": 0.6
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.06,
+    2.7,
+    2.8
+   ],
+   "pos": [
+    5.98,
+    -0.05,
+    -1.45
+   ],
+   "cor": "#dfe5e9"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    12,
+    1,
+    0.08
+   ],
+   "pos": [
+    0,
+    -0.05,
+    -2.84
+   ],
+   "cor": "#e9e4d8"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    12,
+    0.8,
+    0.08
+   ],
+   "pos": [
+    0,
+    1.9,
+    -2.84
+   ],
+   "cor": "#e9e4d8"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.3,
+    1,
+    0.08
+   ],
+   "pos": [
+    -5,
+    0.95,
+    -2.84
+   ],
+   "cor": "#e9e4d8",
+   "repetir": {
+    "n": 6,
+    "passo": [
+     2,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.015,
+   "altura": 11,
+   "pos": [
+    -5.5,
+    2.05,
+    -1.9
+   ],
+   "cor": "#cfd8dc",
+   "giro": [
+    0,
+    0,
+    -90
+   ]
+  },
+  {
+   "forma": "toro",
+   "raio": 0.075,
+   "espessura": 0.012,
+   "pos": [
+    -4.8,
+    1.78,
+    -1.9
+   ],
+   "cor": "#ffffff",
+   "repetir": {
+    "n": 17,
+    "passo": [
+     0.6,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.02,
+    0.2,
+    0.01
+   ],
+   "pos": [
+    -4.8,
+    1.85,
+    -1.9
+   ],
+   "cor": "#fbc02d",
+   "repetir": {
+    "n": 17,
+    "passo": [
+     0.6,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    3,
+    0.03,
+    0.3
+   ],
+   "pos": [
+    -3,
+    2.625,
+    -1.45
+   ],
+   "cor": "#ffffff",
+   "brilho": 1.1,
+   "repetir": {
+    "n": 3,
+    "passo": [
+     3,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.2,
+    0.22,
+    0.02
+   ],
+   "pos": [
+    0,
+    2.24,
+    0.018
+   ],
+   "cor": "#212121"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2,
+    0.6,
+    2.2
+   ],
+   "pos": [
+    -5,
+    -0.8,
+    -1.45
+   ],
+   "cor": "#37474f",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     10,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.35,
+   "altura": 2.1,
+   "pos": [
+    -5.6,
+    -0.7,
+    -0.4
+   ],
+   "cor": "#263238",
+   "giro": [
+    -90,
+    0,
+    0
+   ],
+   "repetir": {
+    "n": 2,
+    "passo": [
+     1.2,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.35,
+   "altura": 2.1,
+   "pos": [
+    4.4,
+    -0.7,
+    -0.4
+   ],
+   "cor": "#263238",
+   "giro": [
+    -90,
+    0,
+    0
+   ],
+   "repetir": {
+    "n": 2,
+    "passo": [
+     1.2,
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

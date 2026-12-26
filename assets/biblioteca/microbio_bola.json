@@ -1,0 +1,273 @@
+{
+ "id": "microbio_bola",
+ "nome": "Micróbio redondo",
+ "categoria": "ciencia",
+ "descricao": "Micróbio redondo de 1 m com pelinhos e perninhas (use \"rosto\")",
+ "cores": {
+  "principal": "#ff8fb1"
+ },
+ "pecas": [
+  {
+   "forma": "esfera",
+   "raio": 0.42,
+   "pos": [
+    0,
+    0.55,
+    0
+   ],
+   "cor": "$principal",
+   "lados": 18
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 0.2417,
+   "pos": [
+    0.4,
+    0.5,
+    0
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.02,
+   "giro": [
+    0,
+    0,
+    -65.556
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 0.2289,
+   "pos": [
+    0.3236,
+    0.5,
+    0.1881
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.02,
+   "giro": [
+    27.7862,
+    -14.1599,
+    -53.3255
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 0.2065,
+   "pos": [
+    0.1236,
+    0.5,
+    0.3043
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.02,
+   "giro": [
+    55.4911,
+    -10.3582,
+    -19.5532
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 0.2065,
+   "pos": [
+    -0.1236,
+    0.5,
+    0.3043
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.02,
+   "giro": [
+    55.4911,
+    10.3582,
+    19.5532
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 0.2289,
+   "pos": [
+    -0.3236,
+    0.5,
+    0.1881
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.02,
+   "giro": [
+    27.7862,
+    14.1599,
+    53.3255
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 0.2417,
+   "pos": [
+    -0.4,
+    0.5,
+    0
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.02,
+   "giro": [
+    0,
+    0,
+    65.556
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 0.2289,
+   "pos": [
+    -0.3236,
+    0.5,
+    -0.1881
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.02,
+   "giro": [
+    -27.7862,
+    -14.1599,
+    53.3255
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 0.2065,
+   "pos": [
+    -0.1236,
+    0.5,
+    -0.3043
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.02,
+   "giro": [
+    -55.4911,
+    -10.3582,
+    19.5532
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 0.2065,
+   "pos": [
+    0.1236,
+    0.5,
+    -0.3043
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.02,
+   "giro": [
+    -55.4911,
+    10.3582,
+    -19.5532
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 0.2289,
+   "pos": [
+    0.3236,
+    0.5,
+    -0.1881
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.02,
+   "giro": [
+    -27.7862,
+    14.1599,
+    -53.3255
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.06,
+   "altura": 0.2,
+   "pos": [
+    -0.15,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.05,
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.3,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.09,
+   "pos": [
+    -0.15,
+    0.04,
+    0.05
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1,
+    0.6,
+    1.3
+   ],
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.3,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.06,
+   "pos": [
+    0.2,
+    0.82,
+    0.2
+   ],
+   "cor": "#ffffff",
+   "opacidade": 0.7
+  }
+ ],
+ "variantes": {
+  "verde": {
+   "principal": "#7cd65a"
+  },
+  "azul": {
+   "principal": "#4fc3f7"
+  },
+  "laranja": {
+   "principal": "#ffa94d"
+  },
+  "roxo": {
+   "principal": "#b388ff"
+  },
+  "amarelo": {
+   "principal": "#ffd84d"
+  }
+ }
+}

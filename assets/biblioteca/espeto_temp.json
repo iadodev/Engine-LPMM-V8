@@ -1,0 +1,175 @@
+{
+ "id": "espeto_temp",
+ "nome": "Termômetro de carne",
+ "categoria": "ferramentas",
+ "descricao": "Termômetro de espeto: haste de inox e mostrador redondo virado para +Z (ponta em y=0)",
+ "cores": {},
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.018,
+   "altura": 0.42,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "#cfd8dc",
+   "raioTopo": 0.022,
+   "metal": 0.7
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.16,
+   "altura": 0.07,
+   "pos": [
+    0,
+    0.55,
+    -0.035
+   ],
+   "cor": "#455a64",
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "lados": 28
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.138,
+   "altura": 0.007,
+   "pos": [
+    0,
+    0.55,
+    0.035
+   ],
+   "cor": "#ffffff",
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "lados": 28
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.018,
+    0.14,
+    0.006
+   ],
+   "pos": [
+    -0.0052,
+    0.5427,
+    0.048
+   ],
+   "cor": "#e53935",
+   "giro": [
+    0,
+    0,
+    -35
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.018,
+   "pos": [
+    0,
+    0.55,
+    0.05
+   ],
+   "cor": "#263238"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.012,
+    0.03,
+    0.004
+   ],
+   "pos": [
+    -0.095,
+    0.55,
+    0.046
+   ],
+   "cor": "#263238",
+   "giro": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.012,
+    0.03,
+    0.004
+   ],
+   "pos": [
+    -0.0672,
+    0.6172,
+    0.046
+   ],
+   "cor": "#263238",
+   "giro": [
+    0,
+    0,
+    45
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.012,
+    0.03,
+    0.004
+   ],
+   "pos": [
+    0,
+    0.645,
+    0.046
+   ],
+   "cor": "#263238"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.012,
+    0.03,
+    0.004
+   ],
+   "pos": [
+    0.0672,
+    0.6172,
+    0.046
+   ],
+   "cor": "#263238",
+   "giro": [
+    0,
+    0,
+    -45
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.012,
+    0.03,
+    0.004
+   ],
+   "pos": [
+    0.095,
+    0.55,
+    0.046
+   ],
+   "cor": "#263238",
+   "giro": [
+    0,
+    0,
+    -90
+   ]
+  }
+ ]
+}

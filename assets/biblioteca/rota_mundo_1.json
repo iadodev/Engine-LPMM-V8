@@ -1,0 +1,174 @@
+{
+ "id": "rota_mundo_1",
+ "nome": "Rota do Brasil até a conexão",
+ "categoria": "viagem",
+ "descricao": "Primeiro trecho pontilhado sobre \"mapa_mundo\" (mesma origem), com os alfinetes do Brasil e da conexão",
+ "cores": {
+  "principal": "#ff6d00"
+ },
+ "pecas": [
+  {
+   "forma": "esfera",
+   "raio": 0.02,
+   "pos": [
+    -0.4319,
+    -0.1938,
+    0.12
+   ],
+   "cor": "#ff6d00",
+   "brilho": 0.4
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.02,
+   "pos": [
+    -0.3558,
+    -0.1256,
+    0.12
+   ],
+   "cor": "#ff6d00",
+   "brilho": 0.4
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.02,
+   "pos": [
+    -0.2796,
+    -0.0631,
+    0.12
+   ],
+   "cor": "#ff6d00",
+   "brilho": 0.4
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.02,
+   "pos": [
+    -0.2035,
+    -0.0063,
+    0.12
+   ],
+   "cor": "#ff6d00",
+   "brilho": 0.4
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.02,
+   "pos": [
+    -0.1273,
+    0.0448,
+    0.12
+   ],
+   "cor": "#ff6d00",
+   "brilho": 0.4
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.02,
+   "pos": [
+    -0.0512,
+    0.0902,
+    0.12
+   ],
+   "cor": "#ff6d00",
+   "brilho": 0.4
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.02,
+   "pos": [
+    0.025,
+    0.13,
+    0.12
+   ],
+   "cor": "#ff6d00",
+   "brilho": 0.4
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.02,
+   "pos": [
+    0.1012,
+    0.1641,
+    0.12
+   ],
+   "cor": "#ff6d00",
+   "brilho": 0.4
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.02,
+   "pos": [
+    0.1773,
+    0.1925,
+    0.12
+   ],
+   "cor": "#ff6d00",
+   "brilho": 0.4
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.02,
+   "pos": [
+    0.2535,
+    0.2152,
+    0.12
+   ],
+   "cor": "#ff6d00",
+   "brilho": 0.4
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.02,
+   "pos": [
+    0.3296,
+    0.2322,
+    0.12
+   ],
+   "cor": "#ff6d00",
+   "brilho": 0.4
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.02,
+   "pos": [
+    0.4058,
+    0.2436,
+    0.12
+   ],
+   "cor": "#ff6d00",
+   "brilho": 0.4
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.02,
+   "pos": [
+    0.4819,
+    0.2493,
+    0.12
+   ],
+   "cor": "#ff6d00",
+   "brilho": 0.4
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.045,
+   "pos": [
+    -0.47,
+    -0.23,
+    0.12
+   ],
+   "cor": "#1b5e20"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.05,
+   "pos": [
+    0.52,
+    0.25,
+    0.12
+   ],
+   "cor": "#ffb300"
+  }
+ ]
+}

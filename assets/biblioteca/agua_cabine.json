@@ -1,4 +1,5 @@
 {
+ "ancoragem": {"origem": "superfície", "yMin": -0.8},
  "id": "agua_cabine",
  "nome": "Água dentro da cabine",
  "categoria": "natureza",

@@ -8,6 +8,7 @@
 
 import * as THREE from 'three';
 import { compartilhar } from '../assets/index.js';
+import { versaoDoCenario } from '../assets/scenery/kit.js';
 
 export const MATERIAIS = {
   pedra: { cores: ['#8e9196', '#6d7077', '#a39e94', '#7b6f64'], forma: 'rocha', tam: 0.17, modo: 'queda', vida: 0.8 },
@@ -90,10 +91,249 @@ const E = new THREE.Euler();
 const M = new THREE.Matrix4();
 const COR = new THREE.Color();
 
+// ---------- V8: volume em facetas, cor e tamanho pela idade, física em forma fechada (continua função só de t) ----------
+export const EFEITOS_V8 = {
+  fumaca: { tipo: 'nuvem', cores: ['#70747d', '#9ea3ac', '#d6dae1'], tam: 0.6, vida: 3.2, taxa: 3, sobe: 4.2, opac: 0.68 },
+  vapor: { tipo: 'nuvem', cores: ['#ffffff', '#e4edf5'], tam: 0.38, vida: 2.2, taxa: 4.5, sobe: 2.6, opac: 0.6 },
+  poeira: { tipo: 'poeira', cores: ['#d8c9a6', '#e6dabf', '#f2ecdc'], tam: 0.15, vida: 1.1, taxa: 16, sobe: 0.15, opac: 0.55 }, // tam = raio
+  fogo: { tipo: 'chama', cores: ['#ffd21f', '#ff9d0a', '#ff5200', '#b81d08', '#4a2420'], tam: 0.3, vida: 0.75, taxa: 48, sobe: 1.8, basico: true },
+  fagulha: { tipo: 'faisca', cores: ['#fffbe0', '#ffd04a', '#ff7a10', '#b02e08'], tam: 0.04, vida: 0.9, taxa: 80, basico: true },
+  agua: { tipo: 'agua', cores: ['#3a94dc', '#7cc6f2', '#c4e9ff'], tam: 0.08, vida: 0.7, taxa: 130, opac: 0.88 },
+};
+const G = 9.8;
+const RESPINGO = 0.4;
+const UP = new THREE.Vector3(0, 1, 0);
+const V = new THREE.Vector3();
+const C2 = new THREE.Color();
+const suave = (x) => { const k = Math.min(1, Math.max(0, x)); return k * k * (3 - 2 * k); };
+
+// bola facetada e amassada (fumaça e poeira: quase lisa); o ruído sai da própria posição (vértices repetidos andam juntos) e cada face tem um tom
+function amassada(detalhe, amasso, ponta, contraste = 0.2) {
+  const g = new THREE.IcosahedronGeometry(1, detalhe);
+  const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    V.fromBufferAttribute(p, i);
+    V.multiplyScalar(1 + amasso * Math.sin(V.x * 5.1 + V.y * 3.3) * Math.sin(V.z * 4.7 + V.x * 2.9 + 1));
+    if (V.y > 0) V.y *= ponta;
+    p.setXYZ(i, V.x, V.y, V.z);
+  }
+  const tons = new Float32Array(p.count * 3);
+  for (let i = 0; i < p.count; i++) tons.fill(1 - contraste + contraste * h(Math.floor(i / 3), 7, 3), i * 3, i * 3 + 3);
+  g.setAttribute('color', new THREE.BufferAttribute(tons, 3));
+  g.computeVertexNormals();
+  return g;
+}
+const GEO8 = {};
+const GEO8_FORMA = { nuvem: [2, 0.04, 1, 0], poeira: [2, 0.04, 1, 0], chama: [0, 0.12, 2], faisca: [0, 0, 1], agua: [0, 0.1, 1] };
+function geometria8(tipo) {
+  if (!GEO8[tipo]) {
+    GEO8[tipo] = amassada(...GEO8_FORMA[tipo]);
+    if (tipo === 'poeira' || tipo === 'nuvem') { // normal de bola: a luz não marca as quinas
+      const { position: p, normal: n } = GEO8[tipo].attributes;
+      for (let i = 0; i < p.count; i++) { V.fromBufferAttribute(p, i).normalize(); n.setXYZ(i, V.x, V.y, V.z); }
+    }
+  }
+  compartilhar(GEO8[tipo]);
+  return GEO8[tipo];
+}
+
+function criarEfeitoV8(spec, resolver) {
+  const e = EFEITOS_V8[spec.material];
+  const { tipo } = e;
+  const tam = spec.tamanho ?? e.tam;
+  const vida = spec.vida ?? e.vida;
+  // baforada é grande: no máximo 10 por coluna, senão vira uma pilha
+  const taxa = tipo === 'nuvem' ? Math.min(spec.taxa ?? e.taxa, 10 / vida) : spec.taxa ?? e.taxa;
+  const disp = spec.dispersao ?? (tipo === 'agua' ? 0.1 : tipo === 'faisca' ? 0.08 : 0.3);
+  const sobe = spec.subida ?? e.sobe;
+  // poeira de até 1 s é impacto: nasce toda no instante "de", não em fila
+  const impacto = tipo === 'poeira' && spec.ate - spec.de <= 1;
+  const dura = vida + (tipo === 'agua' ? RESPINGO : 0);
+  const N = impacto ? Math.min(40, Math.max(28, Math.round(taxa * (spec.ate - spec.de)))) : Math.min(1600, Math.max(1, Math.ceil(taxa * dura) + 2));
+  const periodo = N / taxa;
+  const fim = impacto ? spec.de + 0.06 + dura : spec.ate + dura;
+  const cores = e.cores.map((c) => new THREE.Color(c));
+  const rampa = (u) => {
+    const x = Math.min(0.999, Math.max(0, u)) * (cores.length - 1);
+    const i = Math.floor(x);
+    return COR.copy(cores[i]).lerp(C2.copy(cores[i + 1]), x - i);
+  };
+
+  const base = { color: '#ffffff', vertexColors: true, transparent: !!e.opac, opacity: e.opac ?? 1 };
+  // fumaça e poeira têm luz própria (40% da cor): o lado da sombra não escurece e não parece pedra
+  const macia = tipo === 'nuvem' || tipo === 'poeira';
+  const material = e.basico
+    ? new THREE.MeshBasicMaterial({ ...base, fog: false })
+    : new THREE.MeshStandardMaterial(macia
+      ? { ...base, color: '#c4c4c4', roughness: 1, emissive: new THREE.Color(e.cores[1]).multiplyScalar(0.42), depthWrite: false }
+      : { ...base, roughness: 0.95, flatShading: true, depthWrite: !e.opac });
+  const mesh = new THREE.InstancedMesh(geometria8(tipo), material, N);
+  // cada InstancedMesh tem uma opacidade só: a baforada velha passa para uma malha filha mais transparente
+  const fases = [mesh];
+  if (macia && !impacto) {
+    for (const op of []) { // shortcut: malhas filhas desligadas ate conferir no Rust; religar com [0.62, 0.25]
+      const f = new THREE.InstancedMesh(mesh.geometry, material.clone(), N);
+      f.material.opacity = e.opac * op;
+      mesh.add(f);
+      fases.push(f);
+    }
+  }
+  for (const f of fases) {
+    f.frustumCulled = false;
+    f.castShadow = false;
+    f.receiveShadow = false;
+    for (let k = 0; k < N; k++) f.setColorAt(k, cores[0]);
+  }
+
+  // escondida também tem cor fixa: senão o pacote do Rust dependeria da ordem dos quadros
+  const esconder = (k) => { M.makeScale(0, 0, 0); for (const f of fases) { f.setMatrixAt(k, M); f.setColorAt(k, cores[0]); } };
+  const por = (k, x, y, z, sx, sy, sz, cor, fase = 0) => {
+    esconder(k);
+    P.set(x, y, z);
+    S.set(sx, sy, sz);
+    M.compose(P, Q, S);
+    fases[fase].setMatrixAt(k, M);
+    fases[fase].setColorAt(k, cor);
+  };
+  const faseDe = (u) => (fases.length < 3 || u < 0.6 ? 0 : u < 0.82 ? 1 : 2);
+  const olhar = (vx, vy, vz) => Q.setFromUnitVectors(UP, V.set(vx, vy, vz).normalize());
+
+  return {
+    mesh,
+    atualizar(t) {
+      mesh.visible = t >= spec.de && t < fim;
+      if (!mesh.visible) return;
+      // o impacto nasce junto, então a poeira toda pode clarear pela opacidade do material
+      if (impacto) material.opacity = e.opac * (1 - Math.min(1, Math.max(0, t - spec.de - 0.025) / vida));
+      for (let k = 0; k < N; k++) {
+        let ciclo = 0;
+        let nasc = spec.de;
+        let idade;
+        if (impacto) {
+          nasc += h(k, 0, 9) * 0.05;
+          idade = t - nasc;
+        } else {
+          const tt = t - spec.de - k / taxa;
+          ciclo = Math.floor(tt / periodo);
+          idade = tt - ciclo * periodo;
+          nasc += k / taxa + ciclo * periodo;
+          if (tt < 0 || nasc >= spec.ate) { esconder(k); continue; }
+        }
+        if (idade < 0 || idade >= dura) { esconder(k); continue; }
+        const u = idade / (tipo === 'poeira' ? vida * (0.7 + 0.3 * h(k, ciclo, 8)) : vida);
+        if (tipo === 'poeira' && u >= 1) { esconder(k); continue; }
+        const r1 = h(k, ciclo, 1);
+        const r2 = h(k, ciclo, 2);
+        const r3 = h(k, ciclo, 3);
+        const r4 = h(k, ciclo, 4);
+        const a1 = r1 * Math.PI * 2;
+        const rd = Math.sqrt(r2) * disp;
+        const ca = Math.cos(a1);
+        const sa = Math.sin(a1);
+        let s = tam * (0.7 + 0.6 * r3);
+        resolver(spec.origem, nasc, O);
+
+        if (tipo === 'nuvem') {
+          const raio = rd * (1 + 2.5 * u);
+          s = tam * (0.85 + 0.3 * r3) * (0.35 + 1.05 * Math.sqrt(u)) * suave((1 - u) / 0.12);
+          E.set(r1 * 6 + idade * 0.5, r2 * 6 + idade * 0.7, 0); // gira devagar
+          Q.setFromEuler(E);
+          por(k, O.x + ca * raio + (spec.vento?.[0] ?? 0.35) * idade + Math.sin(idade * 2 + r4 * 6) * 0.22 * u,
+            O.y + sobe * (1 - (1 - u) ** 1.25) + (r4 - 0.5) * 0.15,
+            O.z + sa * raio + (spec.vento?.[1] ?? 0) * idade + Math.cos(idade * 1.6 + r2 * 6) * 0.2 * u, s, s * 0.92, s, rampa(Math.sqrt(u)), faseDe(u));
+        } else if (tipo === 'poeira') {
+          // anel rente ao chão que abre para os lados; o arrasto freia logo, sobe pouco e some encolhendo
+          const ang = impacto ? ((k + r1 * 0.6) / N) * Math.PI * 2 : a1;
+          const longe = disp * (0.7 + 0.3 * r2) + (spec.alcance ?? 0.35 + disp * 1.2) * (0.15 + 0.85 * r4) * (1 - Math.exp(-4.5 * idade));
+          const cheio = tam * (0.75 + 0.45 * r3);
+          s = cheio * (0.5 + 0.6 * (1 - Math.exp(-5 * idade))) * suave((1 - u) / 0.45);
+          E.set(0, r2 * 6 + idade, 0);
+          Q.setFromEuler(E);
+          por(k, O.x + Math.cos(ang) * longe + (spec.vento?.[0] ?? 0) * idade, O.y + s * 0.6 + sobe * (0.4 + 0.6 * r3) * u,
+            O.z + Math.sin(ang) * longe + (spec.vento?.[1] ?? 0) * idade, s, s * 0.6, s, rampa(u), faseDe(u));
+        } else if (tipo === 'chama') {
+          const vai = Math.sin(t * 7 + r1 * 9) * 0.1 * u;
+          if (k % 7 === 3) { // brasa que escapa
+            const b = 0.045 * (1 - u);
+            Q.identity();
+            por(k, O.x + ca * rd + Math.sin(idade * 9 + r4 * 6) * 0.15, O.y + sobe * 1.9 * u, O.z + sa * rd, b, b * 1.6, b, rampa(u * 0.6));
+            continue;
+          }
+          const afina = 1 - 0.75 * u;
+          s *= Math.min(1, 0.45 + u * 3) * (1 - u) ** 0.6 * 1.25;
+          E.set((r4 - 0.5) * 0.35, a1, vai * 2);
+          Q.setFromEuler(E);
+          por(k, O.x + ca * rd * afina + vai, O.y + sobe * u * (0.35 + 0.65 * u), O.z + sa * rd * afina, s * 0.8, s * 1.35, s * 0.8, rampa(u + (r2 - 0.5) * 0.15));
+        } else if (tipo === 'faisca') {
+          let x; let y; let z; let vx; let vy; let vz;
+          if (spec.destino) {
+            resolver(spec.destino, t, D);
+            const esp = Math.sqrt(h(k, ciclo, 5)) * (spec.espalha ?? 0.4);
+            const arco = (spec.arco ?? 0.6) * (0.35 + 1.3 * r2); // cada faísca num arco, não um leque liso
+            const dx = D.x + Math.cos(r4 * 6.283) * esp - O.x;
+            const dz = D.z + Math.sin(r4 * 6.283) * esp - O.z;
+            const dy = D.y - O.y;
+            x = O.x + dx * u; y = O.y + dy * u * u + arco * 4 * u * (1 - u); z = O.z + dz * u;
+            vx = dx / vida; vy = (2 * dy * u + arco * 4 * (1 - 2 * u)) / vida; vz = dz / vida;
+          } else {
+            // shortcut: quica no chão do mundo (y = 0); em laje ou mesa, informar "destino"
+            const vh = 0.6 + 2.4 * r2;
+            const v0 = 1 + 3.2 * r4;
+            const chao = 0.03;
+            const y0 = Math.max(chao, O.y);
+            const t1 = (v0 + Math.sqrt(v0 * v0 + 2 * G * (y0 - chao))) / G;
+            let anda;
+            if (idade < t1) { y = y0 + v0 * idade - G / 2 * idade * idade; vy = v0 - G * idade; anda = vh * idade; } else {
+              const a = idade - t1;
+              const v2 = (G * t1 - v0) * 0.35;
+              y = chao + Math.max(0, v2 * a - G / 2 * a * a); vy = v2 - G * a; anda = vh * (t1 + 0.4 * a);
+            }
+            x = O.x + ca * (rd + anda); z = O.z + sa * (rd + anda); vx = ca * vh; vz = sa * vh;
+          }
+          s *= suave((1 - u) / 0.4);
+          const risco = Math.min(4.5, 1 + Math.hypot(vx, vy, vz) * 0.7);
+          olhar(vx, vy, vz);
+          por(k, x, Math.max(0.02, y), z, s * 0.6, s * risco, s * 0.6, rampa(u));
+        } else { // água
+          if (spec.destino) resolver(spec.destino, t, D); else D.set(O.x, 0, O.z);
+          const esp = Math.sqrt(h(k, ciclo, 5)) * (spec.espalha ?? 0.25);
+          const arco = spec.arco ?? 0.35;
+          const fx = D.x + Math.cos(r4 * 6.283) * esp;
+          const fz = D.z + Math.sin(r4 * 6.283) * esp;
+          const ox = O.x + ca * rd;
+          const oz = O.z + sa * rd;
+          if (idade < vida) {
+            const vx = (fx - ox) / vida;
+            const vy = (D.y - O.y + arco * 4 * (1 - 2 * u)) / vida;
+            const vz = (fz - oz) / vida;
+            olhar(vx, vy, vz);
+            por(k, ox + (fx - ox) * u, O.y + (D.y - O.y) * u + arco * 4 * u * (1 - u), oz + (fz - oz) * u,
+              s, s * (1.2 + Math.hypot(vx, vy, vz) * 0.28), s, COR.copy(cores[0]).lerp(cores[1], r3 * r3 + 0.4 * suave((u - 0.7) / 0.3)));
+          } else { // respingo: gotinhas em arco a partir do ponto de chegada
+            const a = idade - vida;
+            const ang = h(k, ciclo, 6) * Math.PI * 2;
+            const vh = 0.6 + 1.8 * r2;
+            const v0 = 1.2 + 2.2 * r4;
+            s *= 1.15 * (1 - a / RESPINGO);
+            olhar(Math.cos(ang) * vh, v0 - G * a, Math.sin(ang) * vh);
+            por(k, fx + Math.cos(ang) * vh * a, D.y + Math.max(0, v0 * a - G / 2 * a * a), fz + Math.sin(ang) * vh * a, s, s * 1.5, s, cores[2]);
+          }
+        }
+      }
+      for (const f of fases) {
+        f.count = mesh.count; // o player corta a contagem da mãe na prévia
+        f.instanceMatrix.needsUpdate = true;
+        f.instanceColor.needsUpdate = true;
+      }
+    },
+  };
+}
+
 // resolver(ponto, t, out) → converte origem/destino ({ancora} ou [x,y,z]) em coordenadas do mundo no instante t
 export function criarFluxo(spec, resolver) {
   const m = MATERIAIS[spec.material];
   if (!m) throw new Error(`Fluxo com material "${spec.material}" desconhecido (opções: ${Object.keys(MATERIAIS).join(', ')}).`);
+  if (EFEITOS_V8[spec.material] && !spec.caminho && !spec.modo && versaoDoCenario() >= 8) return criarEfeitoV8(spec, resolver);
   // "caminho": as partículas percorrem uma linha quebrada de pontos [x,y,z] (cano, fio, veia, esteira...)
   const caminho = spec.caminho && spec.caminho.length >= 2 ? spec.caminho : null;
   const modo = caminho ? 'caminho' : (m.modo === 'caminho' && !caminho ? 'jato' : spec.modo || m.modo);
@@ -167,8 +407,10 @@ export function criarFluxo(spec, resolver) {
         }
         if (modo === 'area') {
           // cai sobre uma região [x0, z0, x1, z1] a partir da altura y (chuva, folhas, confete, dinheiro)
-          const ar = spec.area || [-6, -6, 6, 6];
-          const y0 = spec.altura ?? 8;
+          // sem "area", a "origem" (+ "dispersao") diz onde cai; antes era ignorada e caía no centro do mundo
+          let ar = spec.area, y0 = spec.altura;
+          if (!ar && spec.origem) { resolver(spec.origem, nasc, O); const d = spec.dispersao ?? 6; ar = [O.x - d, O.z - d, O.x + d, O.z + d]; y0 ??= O.y; }
+          ar ??= [-6, -6, 6, 6]; y0 ??= 8;
           const qx = ar[0] + (ar[2] - ar[0]) * r1;
           const qz = ar[1] + (ar[3] - ar[1]) * r2;
           const vq = m.queda ?? 3;

@@ -1,0 +1,18 @@
+// Segunda leva de modelos V8 (biblioteca), junta num objeto só. Entra na engine por assets/scenery/v8_mundo.js.
+import {L2_BICHOS2} from './l2_bichos2.js'
+import {MAR as L2_MAR} from './l2_mar.js'
+import {L2_MOVEIS} from './l2_moveis.js'
+import {L2_CORPO2} from './l2_corpo2.js'
+import {L2_CASADENTRO} from './l2_casadentro.js'
+import {L2_CIDADEDENTRO} from './l2_cidadedentro.js'
+import {L2_CIENCIA} from './l2_ciencia.js'
+import {L2_RUA} from './l2_rua.js'
+import {L2_CASAS} from './l2_casas.js'
+import {L2_PREDIOS} from './l2_predios.js'
+import {L2_CANTEIRO} from './l2_canteiro.js'
+import {SAUDE as L2_SAUDE} from './l2_saude.js'
+import {L2_FESTA} from './l2_festa.js'
+import {L2_ESTRADA} from './l2_estrada.js'
+import {L2_MERCADO} from './l2_mercado.js'
+import './l2_onibus.js'
+export const L2={...L2_BICHOS2,...L2_MAR,...L2_MOVEIS,...L2_CORPO2,...L2_CASADENTRO,...L2_CIDADEDENTRO,...L2_CIENCIA,...L2_RUA,mansao:L2_CASAS.mansao,...L2_PREDIOS,...L2_CANTEIRO,...L2_SAUDE,...L2_FESTA,...L2_ESTRADA,...L2_MERCADO}

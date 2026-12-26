@@ -1,0 +1,182 @@
+{
+ "id": "casal_estacas",
+ "nome": "Estacas de concreto",
+ "categoria": "casas",
+ "descricao": "Catorze estacas que descem 3,4 m abaixo do chão",
+ "cores": {
+  "principal": "#a7a9a6"
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.17,
+   "altura": 3.4,
+   "pos": [
+    -5.6,
+    -3.4,
+    -7.4
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.22
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.17,
+   "altura": 3.4,
+   "pos": [
+    -5.6,
+    -3.4,
+    -3.7
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.22
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.17,
+   "altura": 3.4,
+   "pos": [
+    -5.6,
+    -3.4,
+    0
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.22
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.17,
+   "altura": 3.4,
+   "pos": [
+    -5.6,
+    -3.4,
+    3.7
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.22
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.17,
+   "altura": 3.4,
+   "pos": [
+    -5.6,
+    -3.4,
+    7.4
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.22
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.17,
+   "altura": 3.4,
+   "pos": [
+    -0.4,
+    -3.4,
+    -7.4
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.22
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.17,
+   "altura": 3.4,
+   "pos": [
+    -0.4,
+    -3.4,
+    -3.7
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.22
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.17,
+   "altura": 3.4,
+   "pos": [
+    -0.4,
+    -3.4,
+    0
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.22
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.17,
+   "altura": 3.4,
+   "pos": [
+    -0.4,
+    -3.4,
+    3.7
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.22
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.17,
+   "altura": 3.4,
+   "pos": [
+    -0.4,
+    -3.4,
+    7.4
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.22
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.17,
+   "altura": 3.4,
+   "pos": [
+    2.7,
+    -3.4,
+    -7.4
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.22
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.17,
+   "altura": 3.4,
+   "pos": [
+    2.7,
+    -3.4,
+    -2.2
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.22
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.17,
+   "altura": 3.4,
+   "pos": [
+    5.6,
+    -3.4,
+    -7.4
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.22
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.17,
+   "altura": 3.4,
+   "pos": [
+    5.6,
+    -3.4,
+    -2.2
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.22
+  }
+ ],
+ "ancoragem": {
+  "yMin": -3.4
+ }
+}

@@ -1,0 +1,2571 @@
+{
+  "versao": 8,
+  "estudoTecnico": true,
+  "titulo": "Ensaios de escala e mecanismos",
+  "diretor": false,
+  "contexto": false,
+  "creditos": false,
+  "audio": false,
+  "musica": false,
+  "desempenho": {
+    "perfil": "alto"
+  },
+  "formato": {
+    "largura": 1080,
+    "altura": 1920,
+    "fps": 24
+  },
+  "cenas": [
+    {
+      "textos": [
+        {
+          "texto": "DUAS VOLTAS",
+          "y": 0.609,
+          "estilo": "dado",
+          "de": "+0.21",
+          "ate": "+1.85"
+        },
+        {
+          "texto": "O ferrolho avança",
+          "de": "+0.11",
+          "ate": "+1.89",
+          "y": 0.725,
+          "estilo": "titulo"
+        }
+      ],
+      "personagens": [],
+      "nota": "Folha de madeira em corte com eixo, mola, dois ferrolhos, chave e batente. Aproximar pela direita.",
+      "dur": 2,
+      "diretor": false,
+      "vida": false,
+      "detalhe": 0,
+      "ambiente": {
+        "fundo": "campo",
+        "horario": "dia",
+        "clima": "limpo",
+        "decoracao": false,
+        "nuvens": false
+      },
+      "v8": {
+        "set": [
+          {
+            "model": "fechadura",
+            "at": [
+              0,
+              10,
+              0
+            ],
+            "angle": 0,
+            "edition": 2
+          }
+        ]
+      },
+      "camera": {
+        "tipo": "chaves",
+        "antiParede": false,
+        "chaves": [
+          {
+            "t": "+0",
+            "pos": [
+              1.968,
+              10.43,
+              8.106
+            ],
+            "olha": [
+              0.266,
+              10.228,
+              0.056
+            ],
+            "fov": 48
+          },
+          {
+            "t": "+1",
+            "pos": [
+              2.173,
+              10.45,
+              7.818
+            ],
+            "olha": [
+              0.266,
+              10.228,
+              0.056
+            ],
+            "fov": 48
+          },
+          {
+            "t": "+2",
+            "pos": [
+              2.378,
+              10.47,
+              7.529999999999999
+            ],
+            "olha": [
+              0.266,
+              10.228,
+              0.056
+            ],
+            "fov": 48
+          }
+        ]
+      },
+      "sons": [
+        {
+          "som": "metal",
+          "em": "+1",
+          "volume": 0.36
+        }
+      ]
+    },
+    {
+      "textos": [
+        {
+          "texto": "A dobra na base",
+          "de": "+0.11",
+          "ate": "+1.89",
+          "y": 0.725,
+          "estilo": "titulo"
+        }
+      ],
+      "personagens": [],
+      "nota": "Armadura dobrada entre talude e vala, aproximação oblíqua.",
+      "dur": 2,
+      "diretor": false,
+      "vida": false,
+      "detalhe": 0,
+      "ambiente": {
+        "fundo": "campo",
+        "horario": "dia",
+        "clima": "limpo",
+        "decoracao": false,
+        "nuvens": false
+      },
+      "v8": {
+        "set": [
+          {
+            "model": "arrimo",
+            "at": [
+              0,
+              10,
+              0
+            ],
+            "angle": 0,
+            "edition": 2
+          }
+        ]
+      },
+      "camera": {
+        "tipo": "chaves",
+        "antiParede": false,
+        "chaves": [
+          {
+            "t": "+0",
+            "pos": [
+              8.291,
+              13.094999999999999,
+              4.676
+            ],
+            "olha": [
+              1.1044999999999998,
+              9.619,
+              0.104
+            ],
+            "fov": 47
+          },
+          {
+            "t": "+1",
+            "pos": [
+              7.69,
+              12.78,
+              4.371
+            ],
+            "olha": [
+              1.275,
+              9.479,
+              0.104
+            ],
+            "fov": 47
+          },
+          {
+            "t": "+2",
+            "pos": [
+              7.089,
+              12.465,
+              4.066000000000001
+            ],
+            "olha": [
+              1.4455,
+              9.339,
+              0.104
+            ],
+            "fov": 47
+          }
+        ]
+      },
+      "sons": [
+        {
+          "som": "metal",
+          "em": "+1",
+          "volume": 0.36
+        }
+      ]
+    },
+    {
+      "textos": [
+        {
+          "texto": "Todas as faixas",
+          "de": "+0.11",
+          "ate": "+1.89",
+          "y": 0.725,
+          "estilo": "titulo"
+        }
+      ],
+      "personagens": [],
+      "nota": "Avenida congestionada entre duas fachadas, plongée acompanhando o eixo central.",
+      "dur": 2,
+      "diretor": false,
+      "vida": false,
+      "detalhe": 0,
+      "ambiente": {
+        "fundo": "campo",
+        "horario": "dia",
+        "clima": "limpo",
+        "decoracao": false,
+        "nuvens": false
+      },
+      "v8": {
+        "set": [
+          {
+            "model": "metro",
+            "at": [
+              0,
+              10,
+              0
+            ],
+            "angle": 0,
+            "edition": 2
+          }
+        ]
+      },
+      "camera": {
+        "tipo": "chaves",
+        "antiParede": false,
+        "chaves": [
+          {
+            "t": "+0",
+            "pos": [
+              2.131,
+              17.509999999999998,
+              10.480500000000001
+            ],
+            "olha": [
+              -0.2585,
+              8.815,
+              -5.7059999999999995
+            ],
+            "fov": 48
+          },
+          {
+            "t": "+1",
+            "pos": [
+              1.376,
+              16.28,
+              9.22
+            ],
+            "olha": [
+              -0.149,
+              8.61,
+              -4.396
+            ],
+            "fov": 48
+          },
+          {
+            "t": "+2",
+            "pos": [
+              0.6209999999999999,
+              15.05,
+              7.9595
+            ],
+            "olha": [
+              -0.03949999999999999,
+              8.405,
+              -3.086
+            ],
+            "fov": 48
+          }
+        ]
+      },
+      "sons": [
+        {
+          "som": "buzina",
+          "em": "+1",
+          "volume": 0.36
+        }
+      ]
+    },
+    {
+      "textos": [
+        {
+          "texto": "Por dentro",
+          "de": "+0.11",
+          "ate": "+1.89",
+          "y": 0.725,
+          "estilo": "titulo"
+        }
+      ],
+      "personagens": [
+        {
+          "id": "guia",
+          "corpo8": false,
+          "desviar": false,
+          "preset": "homem",
+          "pos": [
+            0.079,
+            8.65,
+            0.724
+          ],
+          "overrides": {
+            "top": {
+              "color": "#efb830"
+            },
+            "bottom": {
+              "type": "shorts",
+              "color": "#132c62"
+            },
+            "hair": {
+              "style": "short",
+              "color": "#221b1f"
+            },
+            "height": 0.858
+          },
+          "acoes": [
+            {
+              "clip": "idle"
+            }
+          ],
+          "viraPara": [
+            {
+              "em": "+0",
+              "alvo": [
+                -5,
+                4.8
+              ]
+            }
+          ]
+        }
+      ],
+      "nota": "Estrutura de duas águas sobre fileiras de hortaliças com fazenda ao fundo, vista alta.",
+      "dur": 2,
+      "diretor": false,
+      "vida": false,
+      "detalhe": 0,
+      "ambiente": {
+        "fundo": "campo",
+        "horario": "dia",
+        "clima": "limpo",
+        "decoracao": false,
+        "nuvens": false
+      },
+      "v8": {
+        "set": [
+          {
+            "model": "estufa",
+            "at": [
+              0,
+              10,
+              0
+            ],
+            "angle": 0,
+            "edition": 2
+          }
+        ]
+      },
+      "camera": {
+        "tipo": "chaves",
+        "antiParede": false,
+        "chaves": [
+          {
+            "t": "+0",
+            "pos": [
+              -5.8709999999999996,
+              12.275,
+              6.228
+            ],
+            "olha": [
+              0.086,
+              9.756,
+              0.549
+            ],
+            "fov": 49
+          },
+          {
+            "t": "+1",
+            "pos": [
+              -6.741,
+              12.329,
+              5.423
+            ],
+            "olha": [
+              0.086,
+              9.756,
+              0.549
+            ],
+            "fov": 49
+          },
+          {
+            "t": "+2",
+            "pos": [
+              -7.611,
+              12.383,
+              4.618
+            ],
+            "olha": [
+              0.086,
+              9.756,
+              0.549
+            ],
+            "fov": 49
+          }
+        ]
+      },
+      "sons": [
+        {
+          "som": "passaros",
+          "em": "+1",
+          "volume": 0.36
+        }
+      ]
+    },
+    {
+      "textos": [
+        {
+          "texto": "Gelo no balde",
+          "de": "+0.11",
+          "ate": "+1.89",
+          "y": 0.725,
+          "estilo": "titulo"
+        }
+      ],
+      "personagens": [],
+      "nota": "Balde metálico com gelo e alça no banco, piso de madeira e sala iluminada.",
+      "dur": 2,
+      "diretor": false,
+      "vida": false,
+      "detalhe": 0,
+      "ambiente": {
+        "fundo": "campo",
+        "horario": "dia",
+        "clima": "limpo",
+        "decoracao": false,
+        "nuvens": false
+      },
+      "v8": {
+        "set": [
+          {
+            "model": "ar",
+            "at": [
+              0,
+              10,
+              0
+            ],
+            "angle": 0,
+            "edition": 2
+          }
+        ]
+      },
+      "camera": {
+        "tipo": "chaves",
+        "antiParede": false,
+        "chaves": [
+          {
+            "t": "+0",
+            "pos": [
+              2.3265000000000002,
+              13.861,
+              6.2975
+            ],
+            "olha": [
+              0.073,
+              10.396,
+              -0.02
+            ],
+            "fov": 46
+          },
+          {
+            "t": "+1",
+            "pos": [
+              2.137,
+              13.546,
+              6.149
+            ],
+            "olha": [
+              0.073,
+              10.396,
+              -0.02
+            ],
+            "fov": 46
+          },
+          {
+            "t": "+2",
+            "pos": [
+              1.9475,
+              13.231,
+              6.0005
+            ],
+            "olha": [
+              0.073,
+              10.396,
+              -0.02
+            ],
+            "fov": 46
+          }
+        ]
+      },
+      "sons": [
+        {
+          "som": "vidro",
+          "em": "+1",
+          "volume": 0.36
+        }
+      ]
+    },
+    {
+      "textos": [
+        {
+          "texto": "O elástico estica",
+          "de": "+0.11",
+          "ate": "+1.89",
+          "y": 0.725,
+          "estilo": "titulo"
+        }
+      ],
+      "personagens": [],
+      "nota": "Torre treliçada sobre vale e rio com elástico no vão. Descer acompanhando a corda.",
+      "dur": 2,
+      "diretor": false,
+      "vida": false,
+      "detalhe": 0,
+      "ambiente": {
+        "fundo": "campo",
+        "horario": "dia",
+        "clima": "limpo",
+        "decoracao": false,
+        "nuvens": false
+      },
+      "v8": {
+        "set": [
+          {
+            "model": "bungee",
+            "at": [
+              0,
+              10,
+              0
+            ],
+            "angle": 0,
+            "edition": 2
+          }
+        ]
+      },
+      "camera": {
+        "tipo": "chaves",
+        "antiParede": false,
+        "chaves": [
+          {
+            "t": "+0",
+            "pos": [
+              2.1470000000000002,
+              11.807,
+              9.727
+            ],
+            "olha": [
+              -0.617,
+              10.442,
+              -0.764
+            ],
+            "fov": 47
+          },
+          {
+            "t": "+1",
+            "pos": [
+              1.711,
+              11.382,
+              9.417
+            ],
+            "olha": [
+              -0.617,
+              10.287,
+              -0.764
+            ],
+            "fov": 47
+          },
+          {
+            "t": "+2",
+            "pos": [
+              1.2750000000000001,
+              10.957,
+              9.107
+            ],
+            "olha": [
+              -0.617,
+              10.132,
+              -0.764
+            ],
+            "fov": 47
+          }
+        ]
+      },
+      "sons": [
+        {
+          "som": "vento",
+          "em": "+1",
+          "volume": 0.36
+        }
+      ]
+    },
+    {
+      "textos": [
+        {
+          "texto": "A cabine sobe",
+          "de": "+0.11",
+          "ate": "+1.89",
+          "y": 0.725,
+          "estilo": "titulo"
+        }
+      ],
+      "personagens": [],
+      "nota": "Corte frontal com escadas laterais, lajes, portas e poço central. Elevar a cabine.",
+      "dur": 2,
+      "diretor": false,
+      "vida": false,
+      "detalhe": 0,
+      "ambiente": {
+        "fundo": "campo",
+        "horario": "dia",
+        "clima": "limpo",
+        "decoracao": false,
+        "nuvens": false
+      },
+      "v8": {
+        "set": [
+          {
+            "model": "elevador",
+            "at": [
+              0,
+              10,
+              0
+            ],
+            "angle": 0,
+            "edition": 2
+          }
+        ]
+      },
+      "camera": {
+        "tipo": "chaves",
+        "antiParede": false,
+        "chaves": [
+          {
+            "t": "+0",
+            "pos": [
+              0.33399999999999996,
+              10.419,
+              9.886
+            ],
+            "olha": [
+              0.07400000000000001,
+              9.9205,
+              0.057999999999999996
+            ],
+            "fov": 48
+          },
+          {
+            "t": "+1",
+            "pos": [
+              0.479,
+              10.624,
+              11.347
+            ],
+            "olha": [
+              0.129,
+              10.156,
+              0.128
+            ],
+            "fov": 48
+          },
+          {
+            "t": "+2",
+            "pos": [
+              0.624,
+              10.829,
+              12.808
+            ],
+            "olha": [
+              0.184,
+              10.3915,
+              0.198
+            ],
+            "fov": 48
+          }
+        ]
+      },
+      "sons": [
+        {
+          "som": "motor",
+          "em": "+1",
+          "volume": 0.36
+        }
+      ]
+    },
+    {
+      "textos": [
+        {
+          "texto": "PRATO GIRATÓRIO",
+          "y": 0.251,
+          "estilo": "dado",
+          "de": "+0.21",
+          "ate": "+1.85"
+        },
+        {
+          "texto": "Calor nas bordas",
+          "de": "+0.11",
+          "ate": "+1.89",
+          "y": 0.725,
+          "estilo": "titulo"
+        }
+      ],
+      "personagens": [],
+      "nota": "Prato com lasanha em camadas, seção azul e borda quente, ondas cor-de-rosa.",
+      "dur": 2,
+      "diretor": false,
+      "vida": false,
+      "detalhe": 0,
+      "ambiente": {
+        "fundo": "campo",
+        "horario": "dia",
+        "clima": "limpo",
+        "decoracao": false,
+        "nuvens": false
+      },
+      "v8": {
+        "set": [
+          {
+            "model": "microondas",
+            "at": [
+              0,
+              10,
+              0
+            ],
+            "angle": 0,
+            "edition": 2
+          }
+        ]
+      },
+      "camera": {
+        "tipo": "chaves",
+        "antiParede": false,
+        "chaves": [
+          {
+            "t": "+0",
+            "pos": [
+              -0.11699999999999999,
+              11.483,
+              7.597
+            ],
+            "olha": [
+              0,
+              10.116,
+              0.146
+            ],
+            "fov": 47
+          },
+          {
+            "t": "+1",
+            "pos": [
+              0.028,
+              11.428,
+              7.407
+            ],
+            "olha": [
+              0,
+              10.116,
+              0.146
+            ],
+            "fov": 47
+          },
+          {
+            "t": "+2",
+            "pos": [
+              0.173,
+              11.373,
+              7.217
+            ],
+            "olha": [
+              0,
+              10.116,
+              0.146
+            ],
+            "fov": 47
+          }
+        ]
+      },
+      "sons": [
+        {
+          "som": "zumbido",
+          "em": "+1",
+          "volume": 0.36
+        }
+      ]
+    },
+    {
+      "textos": [
+        {
+          "texto": "O pistão desce",
+          "de": "+0.11",
+          "ate": "+1.89",
+          "y": 0.725,
+          "estilo": "titulo"
+        }
+      ],
+      "personagens": [],
+      "nota": "Pistão laranja com anéis escuros, haste e cilindro na bancada. Deslocar o êmbolo.",
+      "dur": 2,
+      "diretor": false,
+      "vida": false,
+      "detalhe": 0,
+      "ambiente": {
+        "fundo": "campo",
+        "horario": "dia",
+        "clima": "limpo",
+        "decoracao": false,
+        "nuvens": false
+      },
+      "v8": {
+        "set": [
+          {
+            "model": "motor",
+            "at": [
+              0,
+              10,
+              0
+            ],
+            "angle": 0,
+            "edition": 2
+          }
+        ]
+      },
+      "camera": {
+        "tipo": "chaves",
+        "antiParede": false,
+        "chaves": [
+          {
+            "t": "+0",
+            "pos": [
+              2.6655,
+              11.937,
+              7.253500000000001
+            ],
+            "olha": [
+              0.082,
+              9.848,
+              0.15
+            ],
+            "fov": 47
+          },
+          {
+            "t": "+1",
+            "pos": [
+              2.322,
+              11.782,
+              7.073
+            ],
+            "olha": [
+              0.082,
+              9.848,
+              0.15
+            ],
+            "fov": 47
+          },
+          {
+            "t": "+2",
+            "pos": [
+              1.9785,
+              11.627,
+              6.8925
+            ],
+            "olha": [
+              0.082,
+              9.848,
+              0.15
+            ],
+            "fov": 47
+          }
+        ]
+      },
+      "sons": [
+        {
+          "som": "motor",
+          "em": "+1",
+          "volume": 0.36
+        }
+      ]
+    },
+    {
+      "textos": [
+        {
+          "texto": "VIGAS",
+          "y": 0.177,
+          "estilo": "dado",
+          "de": "+0.21",
+          "ate": "+1.85"
+        },
+        {
+          "texto": "Três andares",
+          "de": "+0.11",
+          "ate": "+1.89",
+          "y": 0.725,
+          "estilo": "titulo"
+        }
+      ],
+      "personagens": [
+        {
+          "id": "guia",
+          "corpo8": false,
+          "desviar": false,
+          "preset": "homem",
+          "pos": [
+            0.151,
+            7.62,
+            2.895
+          ],
+          "overrides": {
+            "top": {
+              "color": "#efb830"
+            },
+            "bottom": {
+              "type": "shorts",
+              "color": "#132c62"
+            },
+            "hair": {
+              "style": "short",
+              "color": "#221b1f"
+            },
+            "height": 0.668
+          },
+          "acoes": [
+            {
+              "clip": "wave"
+            }
+          ]
+        }
+      ],
+      "nota": "Pórtico de concreto de três pavimentos, grua e figura de escala à frente.",
+      "dur": 2,
+      "diretor": false,
+      "vida": false,
+      "detalhe": 0,
+      "ambiente": {
+        "fundo": "campo",
+        "horario": "dia",
+        "clima": "limpo",
+        "decoracao": false,
+        "nuvens": false
+      },
+      "v8": {
+        "set": [
+          {
+            "model": "torre",
+            "at": [
+              0,
+              10,
+              0
+            ],
+            "angle": 0,
+            "edition": 2
+          }
+        ]
+      },
+      "camera": {
+        "tipo": "chaves",
+        "antiParede": false,
+        "chaves": [
+          {
+            "t": "+0",
+            "pos": [
+              -4.8285,
+              11.4805,
+              10.766
+            ],
+            "olha": [
+              0.545,
+              9.63,
+              0.256
+            ],
+            "fov": 46
+          },
+          {
+            "t": "+1",
+            "pos": [
+              -5.194,
+              11.72,
+              10.411
+            ],
+            "olha": [
+              0.545,
+              9.63,
+              0.256
+            ],
+            "fov": 46
+          },
+          {
+            "t": "+2",
+            "pos": [
+              -5.5595,
+              11.9595,
+              10.056
+            ],
+            "olha": [
+              0.545,
+              9.63,
+              0.256
+            ],
+            "fov": 46
+          }
+        ]
+      },
+      "sons": [
+        {
+          "som": "impacto",
+          "em": "+1",
+          "volume": 0.36
+        }
+      ]
+    },
+    {
+      "textos": [
+        {
+          "texto": "No meio do campo",
+          "de": "+0.11",
+          "ate": "+1.89",
+          "y": 0.725,
+          "estilo": "titulo"
+        }
+      ],
+      "personagens": [],
+      "nota": "Meio-campo de futebol visto de cima, torcida em dois tons e jogadores distribuídos.",
+      "dur": 2,
+      "diretor": false,
+      "vida": false,
+      "detalhe": 0,
+      "ambiente": {
+        "fundo": "campo",
+        "horario": "dia",
+        "clima": "limpo",
+        "decoracao": false,
+        "nuvens": false
+      },
+      "v8": {
+        "set": [
+          {
+            "model": "estadio",
+            "at": [
+              0,
+              10,
+              0
+            ],
+            "angle": 0,
+            "edition": 2
+          }
+        ]
+      },
+      "camera": {
+        "tipo": "chaves",
+        "antiParede": false,
+        "chaves": [
+          {
+            "t": "+0",
+            "pos": [
+              -0.07650000000000001,
+              20.732,
+              5.0634999999999994
+            ],
+            "olha": [
+              0,
+              10,
+              -1.349
+            ],
+            "fov": 47
+          },
+          {
+            "t": "+1",
+            "pos": [
+              0.12,
+              21.592,
+              4.27
+            ],
+            "olha": [
+              0,
+              10,
+              -1.349
+            ],
+            "fov": 47
+          },
+          {
+            "t": "+2",
+            "pos": [
+              0.3165,
+              22.451999999999998,
+              3.4764999999999997
+            ],
+            "olha": [
+              0,
+              10,
+              -1.349
+            ],
+            "fov": 47
+          }
+        ]
+      },
+      "sons": [
+        {
+          "som": "aplausos",
+          "em": "+1",
+          "volume": 0.36
+        }
+      ]
+    },
+    {
+      "textos": [
+        {
+          "texto": "VIDRO TEMPERADO",
+          "y": 0.064,
+          "estilo": "dado",
+          "de": "+0.21",
+          "ate": "+1.85"
+        },
+        {
+          "texto": "Impacto na borda",
+          "de": "+0.11",
+          "ate": "+1.89",
+          "y": 0.725,
+          "estilo": "titulo"
+        }
+      ],
+      "personagens": [],
+      "nota": "Diagrama em grade azul com esferas, camadas de vidro e impacto lateral.",
+      "dur": 2,
+      "diretor": false,
+      "vida": false,
+      "detalhe": 0,
+      "ambiente": {
+        "fundo": "campo",
+        "horario": "dia",
+        "clima": "limpo",
+        "decoracao": false,
+        "nuvens": false
+      },
+      "v8": {
+        "set": [
+          {
+            "model": "mirante",
+            "at": [
+              0,
+              10,
+              0
+            ],
+            "angle": 0,
+            "edition": 2
+          }
+        ]
+      },
+      "camera": {
+        "tipo": "chaves",
+        "antiParede": false,
+        "chaves": [
+          {
+            "t": "+0",
+            "pos": [
+              -0.107,
+              10.0295,
+              8.4845
+            ],
+            "olha": [
+              -0.412,
+              10.036,
+              0.016
+            ],
+            "fov": 48
+          },
+          {
+            "t": "+1",
+            "pos": [
+              -0.061,
+              10.04,
+              8.569
+            ],
+            "olha": [
+              -0.412,
+              10.036,
+              0.016
+            ],
+            "fov": 48
+          },
+          {
+            "t": "+2",
+            "pos": [
+              -0.015,
+              10.0505,
+              8.653500000000001
+            ],
+            "olha": [
+              -0.412,
+              10.036,
+              0.016
+            ],
+            "fov": 48
+          }
+        ]
+      },
+      "sons": [
+        {
+          "som": "vidro",
+          "em": "+1",
+          "volume": 0.36
+        }
+      ]
+    },
+    {
+      "textos": [
+        {
+          "texto": "FUSELAGEM",
+          "y": 0.302,
+          "estilo": "dado",
+          "de": "+0.21",
+          "ate": "+1.85"
+        },
+        {
+          "texto": "Sob a asa",
+          "de": "+0.11",
+          "ate": "+1.89",
+          "y": 0.725,
+          "estilo": "titulo"
+        }
+      ],
+      "personagens": [],
+      "nota": "Vista lateral em voo com janelas, asa, turbina e montanha atrás da água.",
+      "dur": 2,
+      "diretor": false,
+      "vida": false,
+      "detalhe": 0,
+      "ambiente": {
+        "fundo": "campo",
+        "horario": "dia",
+        "clima": "limpo",
+        "decoracao": false,
+        "nuvens": false
+      },
+      "v8": {
+        "set": [
+          {
+            "model": "aviao",
+            "at": [
+              0,
+              10,
+              0
+            ],
+            "angle": 0,
+            "edition": 2
+          }
+        ]
+      },
+      "camera": {
+        "tipo": "chaves",
+        "antiParede": false,
+        "chaves": [
+          {
+            "t": "+0",
+            "pos": [
+              -1.75,
+              11.5295,
+              7.122
+            ],
+            "olha": [
+              -1.5,
+              9.841,
+              0.137
+            ],
+            "fov": 45
+          },
+          {
+            "t": "+1",
+            "pos": [
+              -2.54,
+              12.45,
+              9.711
+            ],
+            "olha": [
+              -1.041,
+              9.841,
+              0.137
+            ],
+            "fov": 45
+          },
+          {
+            "t": "+2",
+            "pos": [
+              -3.33,
+              13.3705,
+              12.3
+            ],
+            "olha": [
+              -0.5819999999999999,
+              9.841,
+              0.137
+            ],
+            "fov": 45
+          }
+        ]
+      },
+      "sons": [
+        {
+          "som": "vento",
+          "em": "+1",
+          "volume": 0.36
+        }
+      ]
+    },
+    {
+      "textos": [
+        {
+          "texto": "No alto do telhado",
+          "de": "+0.11",
+          "ate": "+1.89",
+          "y": 0.725,
+          "estilo": "titulo"
+        }
+      ],
+      "personagens": [],
+      "nota": "Telhado sob chuva com captor no centro e descarga luminosa, câmera descendente.",
+      "dur": 2,
+      "diretor": false,
+      "vida": false,
+      "detalhe": 0,
+      "ambiente": {
+        "fundo": "campo",
+        "horario": "dia",
+        "clima": "chuva",
+        "decoracao": false,
+        "nuvens": false
+      },
+      "v8": {
+        "set": [
+          {
+            "model": "raio",
+            "at": [
+              0,
+              10,
+              0
+            ],
+            "angle": 0,
+            "edition": 2
+          }
+        ]
+      },
+      "camera": {
+        "tipo": "chaves",
+        "antiParede": false,
+        "chaves": [
+          {
+            "t": "+0",
+            "pos": [
+              -3.6454999999999997,
+              16.605,
+              4.6915
+            ],
+            "olha": [
+              0.03,
+              11.18,
+              -0.671
+            ],
+            "fov": 48
+          },
+          {
+            "t": "+1",
+            "pos": [
+              -3.36,
+              15.89,
+              4.56
+            ],
+            "olha": [
+              0.03,
+              10.97,
+              -0.671
+            ],
+            "fov": 48
+          },
+          {
+            "t": "+2",
+            "pos": [
+              -3.0745,
+              15.175,
+              4.4285
+            ],
+            "olha": [
+              0.03,
+              10.76,
+              -0.671
+            ],
+            "fov": 48
+          }
+        ]
+      },
+      "sons": [
+        {
+          "som": "trovao",
+          "em": "+1",
+          "volume": 0.36
+        }
+      ]
+    },
+    {
+      "textos": [
+        {
+          "texto": "DESCIDA",
+          "y": 0.091,
+          "estilo": "dado",
+          "de": "+0.21",
+          "ate": "+1.85"
+        },
+        {
+          "texto": "O ar escapa",
+          "de": "+0.11",
+          "ate": "+1.89",
+          "y": 0.725,
+          "estilo": "titulo"
+        }
+      ],
+      "personagens": [],
+      "nota": "Vista zenital de copa circular de gomos alternados sobre pasto e bosque. Descer em espiral.",
+      "dur": 2,
+      "diretor": false,
+      "vida": false,
+      "detalhe": 0,
+      "ambiente": {
+        "fundo": "campo",
+        "horario": "dia",
+        "clima": "limpo",
+        "decoracao": false,
+        "nuvens": false
+      },
+      "v8": {
+        "set": [
+          {
+            "model": "paraquedas",
+            "at": [
+              0,
+              10,
+              0
+            ],
+            "angle": 0,
+            "edition": 2
+          }
+        ]
+      },
+      "camera": {
+        "tipo": "chaves",
+        "antiParede": false,
+        "chaves": [
+          {
+            "t": "+0",
+            "pos": [
+              1.04,
+              21.535,
+              1.395
+            ],
+            "olha": [
+              0,
+              10.091,
+              -0.09
+            ],
+            "fov": 48
+          },
+          {
+            "t": "+1",
+            "pos": [
+              0.133,
+              21.411,
+              0.199
+            ],
+            "olha": [
+              0,
+              10.119,
+              -0.029
+            ],
+            "fov": 48
+          },
+          {
+            "t": "+2",
+            "pos": [
+              0.48,
+              21.415,
+              0.8849999999999999
+            ],
+            "olha": [
+              0,
+              10.091,
+              -0.09
+            ],
+            "fov": 48
+          }
+        ]
+      },
+      "sons": [
+        {
+          "som": "vento",
+          "em": "+1",
+          "volume": 0.36
+        }
+      ]
+    },
+    {
+      "textos": [
+        {
+          "texto": "TELHA SOBRE TELHA",
+          "y": 0.123,
+          "estilo": "dado",
+          "de": "+0.21",
+          "ate": "+1.85"
+        },
+        {
+          "texto": "Uma cobre a outra",
+          "de": "+0.11",
+          "ate": "+1.89",
+          "y": 0.725,
+          "estilo": "titulo"
+        }
+      ],
+      "personagens": [],
+      "nota": "Fileiras de telhas cerâmicas curvas sobrepostas, câmera rasante.",
+      "dur": 2,
+      "diretor": false,
+      "vida": false,
+      "detalhe": 0,
+      "ambiente": {
+        "fundo": "campo",
+        "horario": "dia",
+        "clima": "limpo",
+        "decoracao": false,
+        "nuvens": false
+      },
+      "v8": {
+        "set": [
+          {
+            "model": "telhado",
+            "at": [
+              0,
+              10,
+              0
+            ],
+            "angle": 0,
+            "edition": 2
+          }
+        ]
+      },
+      "camera": {
+        "tipo": "chaves",
+        "antiParede": false,
+        "chaves": [
+          {
+            "t": "+0",
+            "pos": [
+              -0.528,
+              13.196,
+              3.9240000000000004
+            ],
+            "olha": [
+              0.281,
+              11.149000000000001,
+              0.093
+            ],
+            "fov": 44
+          },
+          {
+            "t": "+1",
+            "pos": [
+              -0.346,
+              13.126,
+              3.732
+            ],
+            "olha": [
+              0.281,
+              11.149000000000001,
+              0.093
+            ],
+            "fov": 44
+          },
+          {
+            "t": "+2",
+            "pos": [
+              -0.16399999999999998,
+              13.056000000000001,
+              3.54
+            ],
+            "olha": [
+              0.281,
+              11.149000000000001,
+              0.093
+            ],
+            "fov": 44
+          }
+        ]
+      },
+      "sons": [
+        {
+          "som": "chuva",
+          "em": "+1",
+          "volume": 0.36
+        }
+      ]
+    },
+    {
+      "textos": [
+        {
+          "texto": "Pressão da água",
+          "de": "+0.11",
+          "ate": "+1.89",
+          "y": 0.725,
+          "estilo": "titulo"
+        }
+      ],
+      "personagens": [],
+      "nota": "Seção de rocha, reservatório azul e parede triangular, setas de pressão e peso.",
+      "dur": 2,
+      "diretor": false,
+      "vida": false,
+      "detalhe": 0,
+      "ambiente": {
+        "fundo": "campo",
+        "horario": "dia",
+        "clima": "limpo",
+        "decoracao": false,
+        "nuvens": false
+      },
+      "v8": {
+        "set": [
+          {
+            "model": "barragem",
+            "at": [
+              0,
+              10,
+              0
+            ],
+            "angle": 0,
+            "edition": 2
+          }
+        ]
+      },
+      "camera": {
+        "tipo": "chaves",
+        "antiParede": false,
+        "chaves": [
+          {
+            "t": "+0",
+            "pos": [
+              -2.635,
+              11.795,
+              10.5235
+            ],
+            "olha": [
+              -0.612,
+              10.438,
+              1.16
+            ],
+            "fov": 46
+          },
+          {
+            "t": "+1",
+            "pos": [
+              -2.53,
+              11.766,
+              10.393
+            ],
+            "olha": [
+              -0.612,
+              10.438,
+              1.16
+            ],
+            "fov": 46
+          },
+          {
+            "t": "+2",
+            "pos": [
+              -2.425,
+              11.737,
+              10.262500000000001
+            ],
+            "olha": [
+              -0.612,
+              10.438,
+              1.16
+            ],
+            "fov": 46
+          }
+        ]
+      },
+      "sons": [
+        {
+          "som": "agua",
+          "em": "+1",
+          "volume": 0.36
+        }
+      ]
+    },
+    {
+      "textos": [
+        {
+          "texto": "ENCOSTA",
+          "y": 0.062,
+          "estilo": "dado",
+          "de": "+0.21",
+          "ate": "+1.85"
+        },
+        {
+          "texto": "Apoio no declive",
+          "de": "+0.11",
+          "ate": "+1.89",
+          "y": 0.725,
+          "estilo": "titulo"
+        }
+      ],
+      "personagens": [],
+      "nota": "Casa laranja com venezianas e cobertura vermelha em pilares sobre seção inclinada.",
+      "dur": 2,
+      "diretor": false,
+      "vida": false,
+      "detalhe": 0,
+      "ambiente": {
+        "fundo": "campo",
+        "horario": "dia",
+        "clima": "limpo",
+        "decoracao": false,
+        "nuvens": false
+      },
+      "v8": {
+        "set": [
+          {
+            "model": "encosta",
+            "at": [
+              0,
+              10,
+              0
+            ],
+            "angle": 0,
+            "edition": 2
+          }
+        ]
+      },
+      "camera": {
+        "tipo": "chaves",
+        "antiParede": false,
+        "chaves": [
+          {
+            "t": "+0",
+            "pos": [
+              6.628,
+              11.828,
+              12.2495
+            ],
+            "olha": [
+              0.149,
+              8.948,
+              0.73
+            ],
+            "fov": 47
+          },
+          {
+            "t": "+1",
+            "pos": [
+              7.243,
+              12.06,
+              11.934
+            ],
+            "olha": [
+              0.149,
+              8.948,
+              0.73
+            ],
+            "fov": 47
+          },
+          {
+            "t": "+2",
+            "pos": [
+              7.8580000000000005,
+              12.292,
+              11.6185
+            ],
+            "olha": [
+              0.149,
+              8.948,
+              0.73
+            ],
+            "fov": 47
+          }
+        ]
+      },
+      "sons": [
+        {
+          "som": "vento",
+          "em": "+1",
+          "volume": 0.36
+        }
+      ]
+    },
+    {
+      "textos": [
+        {
+          "texto": "Cinta de concreto",
+          "de": "+0.11",
+          "ate": "+1.89",
+          "y": 0.725,
+          "estilo": "titulo"
+        }
+      ],
+      "personagens": [],
+      "nota": "Duas paredes em tijolos com cintas e pilares de concreto vistas de cima.",
+      "dur": 2,
+      "diretor": false,
+      "vida": false,
+      "detalhe": 0,
+      "ambiente": {
+        "fundo": "campo",
+        "horario": "dia",
+        "clima": "limpo",
+        "decoracao": false,
+        "nuvens": false
+      },
+      "v8": {
+        "set": [
+          {
+            "model": "casa",
+            "at": [
+              0,
+              10,
+              0
+            ],
+            "angle": 0,
+            "edition": 2
+          }
+        ]
+      },
+      "camera": {
+        "tipo": "chaves",
+        "antiParede": false,
+        "chaves": [
+          {
+            "t": "+0",
+            "pos": [
+              5.6930000000000005,
+              16.721,
+              7.1775
+            ],
+            "olha": [
+              0.089,
+              10.024,
+              0.223
+            ],
+            "fov": 47
+          },
+          {
+            "t": "+1",
+            "pos": [
+              6.07,
+              16.612000000000002,
+              6.837
+            ],
+            "olha": [
+              0.089,
+              10.024,
+              0.223
+            ],
+            "fov": 47
+          },
+          {
+            "t": "+2",
+            "pos": [
+              6.447,
+              16.503,
+              6.496499999999999
+            ],
+            "olha": [
+              0.089,
+              10.024,
+              0.223
+            ],
+            "fov": 47
+          }
+        ]
+      },
+      "sons": [
+        {
+          "som": "impacto",
+          "em": "+1",
+          "volume": 0.36
+        }
+      ]
+    },
+    {
+      "textos": [
+        {
+          "texto": "TRIÂNGULOS",
+          "y": 0.121,
+          "estilo": "dado",
+          "de": "+0.21",
+          "ate": "+1.85"
+        },
+        {
+          "texto": "A carga sobe",
+          "de": "+0.11",
+          "ate": "+1.89",
+          "y": 0.725,
+          "estilo": "titulo"
+        }
+      ],
+      "personagens": [],
+      "nota": "Grua amarela treliçada, cabos, guincho e laje de concreto em canteiro urbano.",
+      "dur": 2,
+      "diretor": false,
+      "vida": false,
+      "detalhe": 0,
+      "ambiente": {
+        "fundo": "campo",
+        "horario": "dia",
+        "clima": "limpo",
+        "decoracao": false,
+        "nuvens": false
+      },
+      "v8": {
+        "set": [
+          {
+            "model": "grua",
+            "at": [
+              0,
+              10,
+              0
+            ],
+            "angle": 0,
+            "edition": 2
+          }
+        ]
+      },
+      "camera": {
+        "tipo": "chaves",
+        "antiParede": false,
+        "chaves": [
+          {
+            "t": "+0",
+            "pos": [
+              11.3,
+              13.8305,
+              14.224
+            ],
+            "olha": [
+              -0.061,
+              9.53,
+              0.412
+            ],
+            "fov": 47
+          },
+          {
+            "t": "+1",
+            "pos": [
+              10.976,
+              13.79,
+              13.991
+            ],
+            "olha": [
+              -0.061,
+              9.53,
+              0.412
+            ],
+            "fov": 47
+          },
+          {
+            "t": "+2",
+            "pos": [
+              10.652000000000001,
+              13.7495,
+              13.758
+            ],
+            "olha": [
+              -0.061,
+              9.53,
+              0.412
+            ],
+            "fov": 47
+          }
+        ]
+      },
+      "sons": [
+        {
+          "som": "guincho",
+          "em": "+1",
+          "volume": 0.36
+        }
+      ]
+    },
+    {
+      "textos": [
+        {
+          "texto": "O filamento",
+          "de": "+0.11",
+          "ate": "+1.89",
+          "y": 0.725,
+          "estilo": "titulo"
+        }
+      ],
+      "personagens": [],
+      "nota": "Bulbo de vidro sobre dois suportes, filamento luminoso e janela noturna, aproximação frontal.",
+      "dur": 2,
+      "diretor": false,
+      "vida": false,
+      "detalhe": 0,
+      "ambiente": {
+        "fundo": "campo",
+        "horario": "noite",
+        "clima": "limpo",
+        "decoracao": false,
+        "nuvens": false
+      },
+      "v8": {
+        "set": [
+          {
+            "model": "lampada",
+            "at": [
+              0,
+              10,
+              0
+            ],
+            "angle": 0,
+            "edition": 2
+          }
+        ]
+      },
+      "camera": {
+        "tipo": "chaves",
+        "antiParede": false,
+        "chaves": [
+          {
+            "t": "+0",
+            "pos": [
+              0.573,
+              10.259,
+              6.359
+            ],
+            "olha": [
+              0.047,
+              10.011,
+              0.059
+            ],
+            "fov": 48
+          },
+          {
+            "t": "+1",
+            "pos": [
+              0.314,
+              10.195,
+              6.195
+            ],
+            "olha": [
+              0.047,
+              10.011,
+              0.059
+            ],
+            "fov": 48
+          },
+          {
+            "t": "+2",
+            "pos": [
+              0.05499999999999999,
+              10.131,
+              6.031000000000001
+            ],
+            "olha": [
+              0.047,
+              10.011,
+              0.059
+            ],
+            "fov": 48
+          }
+        ]
+      },
+      "sons": [
+        {
+          "som": "zumbido",
+          "em": "+1",
+          "volume": 0.36
+        }
+      ]
+    },
+    {
+      "textos": [
+        {
+          "texto": "Sob a ponte",
+          "de": "+0.11",
+          "ate": "+1.89",
+          "y": 0.725,
+          "estilo": "titulo"
+        }
+      ],
+      "personagens": [],
+      "nota": "Torre vermelha, cabo curvo com tirantes, asfalto e barcaça sobre rio. Travelling lateral.",
+      "dur": 2,
+      "diretor": false,
+      "vida": false,
+      "detalhe": 0,
+      "ambiente": {
+        "fundo": "campo",
+        "horario": "dia",
+        "clima": "limpo",
+        "decoracao": false,
+        "nuvens": false
+      },
+      "v8": {
+        "set": [
+          {
+            "model": "ponte",
+            "at": [
+              0,
+              10,
+              0
+            ],
+            "angle": 0,
+            "edition": 2
+          }
+        ]
+      },
+      "camera": {
+        "tipo": "chaves",
+        "antiParede": false,
+        "chaves": [
+          {
+            "t": "+0",
+            "pos": [
+              -3.8985000000000003,
+              11.6815,
+              11.253499999999999
+            ],
+            "olha": [
+              -0.672,
+              10.013,
+              0.316
+            ],
+            "fov": 48
+          },
+          {
+            "t": "+1",
+            "pos": [
+              -4.514,
+              12.016,
+              10.588
+            ],
+            "olha": [
+              -0.672,
+              10.013,
+              0.316
+            ],
+            "fov": 48
+          },
+          {
+            "t": "+2",
+            "pos": [
+              -5.1295,
+              12.3505,
+              9.9225
+            ],
+            "olha": [
+              -0.672,
+              10.013,
+              0.316
+            ],
+            "fov": 48
+          }
+        ]
+      },
+      "sons": [
+        {
+          "som": "agua",
+          "em": "+1",
+          "volume": 0.36
+        }
+      ]
+    },
+    {
+      "textos": [
+        {
+          "texto": "Asfalto compacto",
+          "de": "+0.11",
+          "ate": "+1.89",
+          "y": 0.725,
+          "estilo": "titulo"
+        }
+      ],
+      "personagens": [
+        {
+          "id": "guia",
+          "corpo8": false,
+          "desviar": false,
+          "preset": "construtor",
+          "pos": [
+            -0.63,
+            9.91,
+            -1.399
+          ],
+          "overrides": {
+            "top": {
+              "color": "#efb830"
+            },
+            "bottom": {
+              "type": "shorts",
+              "color": "#132c62"
+            },
+            "hair": {
+              "style": "short",
+              "color": "#221b1f"
+            },
+            "height": 0.767
+          },
+          "acoes": [
+            {
+              "clip": "idle"
+            }
+          ],
+          "movimentos": [
+            {
+              "para": [
+                -0.63,
+                9.91,
+                0.161
+              ],
+              "vira": false
+            }
+          ]
+        }
+      ],
+      "nota": "Rolo compressor amarelo em asfalto escuro com fachadas coloridas e árvores ao fundo.",
+      "dur": 2,
+      "diretor": false,
+      "vida": false,
+      "detalhe": 0,
+      "ambiente": {
+        "fundo": "campo",
+        "horario": "dia",
+        "clima": "limpo",
+        "decoracao": false,
+        "nuvens": false
+      },
+      "v8": {
+        "set": [
+          {
+            "model": "rua",
+            "at": [
+              0,
+              10,
+              0
+            ],
+            "angle": 0,
+            "edition": 2
+          }
+        ]
+      },
+      "camera": {
+        "tipo": "chaves",
+        "antiParede": false,
+        "chaves": [
+          {
+            "t": "+0",
+            "pos": [
+              -3.4695,
+              12.17,
+              7.3225
+            ],
+            "olha": [
+              -0.366,
+              9.396,
+              0.123
+            ],
+            "fov": 48
+          },
+          {
+            "t": "+1",
+            "pos": [
+              -3.415,
+              12.235,
+              7.914
+            ],
+            "olha": [
+              -0.306,
+              9.396,
+              0.815
+            ],
+            "fov": 48
+          },
+          {
+            "t": "+2",
+            "pos": [
+              -3.3605,
+              12.3,
+              8.5055
+            ],
+            "olha": [
+              -0.246,
+              9.396,
+              1.507
+            ],
+            "fov": 48
+          }
+        ]
+      },
+      "sons": [
+        {
+          "som": "motor",
+          "em": "+1",
+          "volume": 0.36
+        }
+      ]
+    },
+    {
+      "textos": [
+        {
+          "texto": "Barras de aço",
+          "de": "+0.11",
+          "ate": "+1.89",
+          "y": 0.725,
+          "estilo": "titulo"
+        }
+      ],
+      "personagens": [],
+      "nota": "Vigas de madeira avançando pela porta, armadura transversal e fachada amarela com venezianas azuis.",
+      "dur": 2,
+      "diretor": false,
+      "vida": false,
+      "detalhe": 0,
+      "ambiente": {
+        "fundo": "campo",
+        "horario": "dia",
+        "clima": "limpo",
+        "decoracao": false,
+        "nuvens": false
+      },
+      "v8": {
+        "set": [
+          {
+            "model": "sacada",
+            "at": [
+              0,
+              10,
+              0
+            ],
+            "angle": 0,
+            "edition": 2
+          }
+        ]
+      },
+      "camera": {
+        "tipo": "chaves",
+        "antiParede": false,
+        "chaves": [
+          {
+            "t": "+0",
+            "pos": [
+              4.1085,
+              12.5735,
+              5.6665
+            ],
+            "olha": [
+              -0.103,
+              10.172,
+              0.123
+            ],
+            "fov": 46
+          },
+          {
+            "t": "+1",
+            "pos": [
+              3.806,
+              12.438,
+              5.456
+            ],
+            "olha": [
+              -0.103,
+              10.172,
+              0.123
+            ],
+            "fov": 46
+          },
+          {
+            "t": "+2",
+            "pos": [
+              3.5035,
+              12.3025,
+              5.245500000000001
+            ],
+            "olha": [
+              -0.103,
+              10.172,
+              0.123
+            ],
+            "fov": 46
+          }
+        ]
+      },
+      "sons": [
+        {
+          "som": "metal",
+          "em": "+1",
+          "volume": 0.36
+        }
+      ]
+    },
+    {
+      "textos": [
+        {
+          "texto": "CONDENSADOR",
+          "y": 0.641,
+          "estilo": "dado",
+          "de": "+0.21",
+          "ate": "+1.85"
+        },
+        {
+          "texto": "O calor sai",
+          "de": "+0.11",
+          "ate": "+1.89",
+          "y": 0.725,
+          "estilo": "titulo"
+        }
+      ],
+      "personagens": [
+        {
+          "id": "guia",
+          "corpo8": false,
+          "desviar": false,
+          "preset": "homem",
+          "pos": [
+            1.741,
+            7.727,
+            -0.259
+          ],
+          "overrides": {
+            "top": {
+              "color": "#efb830"
+            },
+            "bottom": {
+              "type": "shorts",
+              "color": "#132c62"
+            },
+            "hair": {
+              "style": "short",
+              "color": "#221b1f"
+            },
+            "height": 2.736,
+            "skin": "#a77149",
+            "shoes": {
+              "color": "#194e9e"
+            }
+          },
+          "acoes": [
+            {
+              "clip": "idle"
+            }
+          ],
+          "viraPara": [
+            {
+              "em": "+0",
+              "alvo": [
+                0.77,
+                2.09
+              ]
+            }
+          ]
+        }
+      ],
+      "nota": "Grade traseira com tubos em serpentina, compressor preto e ondas de calor, lateral de cozinha.",
+      "dur": 2,
+      "diretor": false,
+      "vida": false,
+      "detalhe": 0,
+      "ambiente": {
+        "fundo": "campo",
+        "horario": "dia",
+        "clima": "limpo",
+        "decoracao": false,
+        "nuvens": false
+      },
+      "v8": {
+        "set": [
+          {
+            "model": "geladeira",
+            "at": [
+              0,
+              10,
+              0
+            ],
+            "angle": 0,
+            "edition": 2
+          }
+        ]
+      },
+      "camera": {
+        "tipo": "chaves",
+        "antiParede": false,
+        "chaves": [
+          {
+            "t": "+0",
+            "pos": [
+              2.3895,
+              10.3205,
+              5.976
+            ],
+            "olha": [
+              0.21300000000000002,
+              10.119,
+              -0.14
+            ],
+            "fov": 47
+          },
+          {
+            "t": "+1",
+            "pos": [
+              3.15,
+              10.336,
+              6.568
+            ],
+            "olha": [
+              0.449,
+              10.119,
+              -0.14
+            ],
+            "fov": 47
+          },
+          {
+            "t": "+2",
+            "pos": [
+              3.9105,
+              10.3515,
+              7.159999999999999
+            ],
+            "olha": [
+              0.685,
+              10.119,
+              -0.14
+            ],
+            "fov": 47
+          }
+        ]
+      },
+      "sons": [
+        {
+          "som": "zumbido",
+          "em": "+1",
+          "volume": 0.36
+        }
+      ]
+    }
+  ]
+}

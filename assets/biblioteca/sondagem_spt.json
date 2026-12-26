@@ -1,4 +1,5 @@
 {
+ "ancoragem": {"origem": "nível do terreno", "yMin": -0.015},
  "id": "sondagem_spt",
  "nome": "Tripé de sondagem SPT",
  "categoria": "obra",

@@ -1,0 +1,65 @@
+{
+ "id": "seta_agua",
+ "nome": "Seta deitada na água",
+ "categoria": "objetos",
+ "descricao": "Seta branca de 3 m deitada apontando para +Z",
+ "cores": {
+  "principal": "#ffffff"
+ },
+ "pecas": [
+  {
+   "forma": "extrusao",
+   "pontos": [
+    [
+     -0.45,
+     -1.5
+    ],
+    [
+     0.45,
+     -1.5
+    ],
+    [
+     0.45,
+     0.2
+    ],
+    [
+     1.15,
+     0.2
+    ],
+    [
+     0,
+     1.6
+    ],
+    [
+     -1.15,
+     0.2
+    ],
+    [
+     -0.45,
+     0.2
+    ]
+   ],
+   "profundidade": 0.08,
+   "pos": [
+    0,
+    0.04,
+    0
+   ],
+   "cor": "$principal",
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "brilho": 0.35
+  }
+ ],
+ "variantes": {
+  "amarela": {
+   "principal": "#ffd54f"
+  },
+  "vermelha": {
+   "principal": "#ff5252"
+  }
+ }
+}

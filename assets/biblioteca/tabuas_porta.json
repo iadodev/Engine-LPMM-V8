@@ -1,0 +1,507 @@
+{
+ "id": "tabuas_porta",
+ "nome": "Tábuas pregadas na porta",
+ "categoria": "interior",
+ "descricao": "Cinco tábuas pregadas atravessadas, corrente e cadeado, para fechar \"porta_casa\" por dentro (origem no meio da porta, no chão; frente -Z)",
+ "cores": {
+  "principal": "#c08a52"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    1.5,
+    0.17,
+    0.035
+   ],
+   "pos": [
+    0.0104,
+    0.3656,
+    -0.1
+   ],
+   "cor": "$principal",
+   "giro": [
+    0,
+    0,
+    7
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.018,
+   "altura": 0.015,
+   "pos": [
+    -0.62,
+    0.3739,
+    -0.12
+   ],
+   "cor": "#5f6a70",
+   "giro": [
+    -90,
+    0,
+    0
+   ],
+   "metal": 0.5
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.018,
+   "altura": 0.015,
+   "pos": [
+    0.62,
+    0.5261,
+    -0.12
+   ],
+   "cor": "#5f6a70",
+   "giro": [
+    -90,
+    0,
+    0
+   ],
+   "metal": 0.5
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.5,
+    0.17,
+    0.035
+   ],
+   "pos": [
+    -0.0133,
+    0.766,
+    -0.112
+   ],
+   "cor": "#a87442",
+   "giro": [
+    0,
+    0,
+    -9
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.018,
+   "altura": 0.015,
+   "pos": [
+    -0.62,
+    0.9482,
+    -0.12
+   ],
+   "cor": "#5f6a70",
+   "giro": [
+    -90,
+    0,
+    0
+   ],
+   "metal": 0.5
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.018,
+   "altura": 0.015,
+   "pos": [
+    0.62,
+    0.7518,
+    -0.12
+   ],
+   "cor": "#5f6a70",
+   "giro": [
+    -90,
+    0,
+    0
+   ],
+   "metal": 0.5
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.5,
+    0.17,
+    0.035
+   ],
+   "pos": [
+    0.0089,
+    1.1655,
+    -0.1
+   ],
+   "cor": "$principal",
+   "giro": [
+    0,
+    0,
+    6
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.018,
+   "altura": 0.015,
+   "pos": [
+    -0.62,
+    1.1848,
+    -0.12
+   ],
+   "cor": "#5f6a70",
+   "giro": [
+    -90,
+    0,
+    0
+   ],
+   "metal": 0.5
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.018,
+   "altura": 0.015,
+   "pos": [
+    0.62,
+    1.3152,
+    -0.12
+   ],
+   "cor": "#5f6a70",
+   "giro": [
+    -90,
+    0,
+    0
+   ],
+   "metal": 0.5
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.5,
+    0.17,
+    0.035
+   ],
+   "pos": [
+    -0.0104,
+    1.5356,
+    -0.112
+   ],
+   "cor": "#a87442",
+   "giro": [
+    0,
+    0,
+    -7
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.018,
+   "altura": 0.015,
+   "pos": [
+    -0.62,
+    1.6961,
+    -0.12
+   ],
+   "cor": "#5f6a70",
+   "giro": [
+    -90,
+    0,
+    0
+   ],
+   "metal": 0.5
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.018,
+   "altura": 0.015,
+   "pos": [
+    0.62,
+    1.5439,
+    -0.12
+   ],
+   "cor": "#5f6a70",
+   "giro": [
+    -90,
+    0,
+    0
+   ],
+   "metal": 0.5
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.5,
+    0.17,
+    0.035
+   ],
+   "pos": [
+    0.0059,
+    1.8652,
+    -0.1
+   ],
+   "cor": "$principal",
+   "giro": [
+    0,
+    0,
+    4
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.018,
+   "altura": 0.015,
+   "pos": [
+    -0.62,
+    1.9066,
+    -0.12
+   ],
+   "cor": "#5f6a70",
+   "giro": [
+    -90,
+    0,
+    0
+   ],
+   "metal": 0.5
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.018,
+   "altura": 0.015,
+   "pos": [
+    0.62,
+    1.9934,
+    -0.12
+   ],
+   "cor": "#5f6a70",
+   "giro": [
+    -90,
+    0,
+    0
+   ],
+   "metal": 0.5
+  },
+  {
+   "forma": "toro",
+   "raio": 0.04,
+   "espessura": 0.012,
+   "pos": [
+    -0.5,
+    1.05,
+    -0.16
+   ],
+   "cor": "#90a4ae",
+   "giro": [
+    0,
+    0,
+    0
+   ],
+   "metal": 0.6
+  },
+  {
+   "forma": "toro",
+   "raio": 0.04,
+   "espessura": 0.012,
+   "pos": [
+    -0.4,
+    1.0067,
+    -0.16
+   ],
+   "cor": "#90a4ae",
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "metal": 0.6
+  },
+  {
+   "forma": "toro",
+   "raio": 0.04,
+   "espessura": 0.012,
+   "pos": [
+    -0.3,
+    0.9677,
+    -0.16
+   ],
+   "cor": "#90a4ae",
+   "giro": [
+    0,
+    0,
+    0
+   ],
+   "metal": 0.6
+  },
+  {
+   "forma": "toro",
+   "raio": 0.04,
+   "espessura": 0.012,
+   "pos": [
+    -0.2,
+    0.9367,
+    -0.16
+   ],
+   "cor": "#90a4ae",
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "metal": 0.6
+  },
+  {
+   "forma": "toro",
+   "raio": 0.04,
+   "espessura": 0.012,
+   "pos": [
+    -0.1,
+    0.9169,
+    -0.16
+   ],
+   "cor": "#90a4ae",
+   "giro": [
+    0,
+    0,
+    0
+   ],
+   "metal": 0.6
+  },
+  {
+   "forma": "toro",
+   "raio": 0.04,
+   "espessura": 0.012,
+   "pos": [
+    0,
+    0.91,
+    -0.16
+   ],
+   "cor": "#90a4ae",
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "metal": 0.6
+  },
+  {
+   "forma": "toro",
+   "raio": 0.04,
+   "espessura": 0.012,
+   "pos": [
+    0.1,
+    0.9169,
+    -0.16
+   ],
+   "cor": "#90a4ae",
+   "giro": [
+    0,
+    0,
+    0
+   ],
+   "metal": 0.6
+  },
+  {
+   "forma": "toro",
+   "raio": 0.04,
+   "espessura": 0.012,
+   "pos": [
+    0.2,
+    0.9367,
+    -0.16
+   ],
+   "cor": "#90a4ae",
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "metal": 0.6
+  },
+  {
+   "forma": "toro",
+   "raio": 0.04,
+   "espessura": 0.012,
+   "pos": [
+    0.3,
+    0.9677,
+    -0.16
+   ],
+   "cor": "#90a4ae",
+   "giro": [
+    0,
+    0,
+    0
+   ],
+   "metal": 0.6
+  },
+  {
+   "forma": "toro",
+   "raio": 0.04,
+   "espessura": 0.012,
+   "pos": [
+    0.4,
+    1.0067,
+    -0.16
+   ],
+   "cor": "#90a4ae",
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "metal": 0.6
+  },
+  {
+   "forma": "toro",
+   "raio": 0.04,
+   "espessura": 0.012,
+   "pos": [
+    0.5,
+    1.05,
+    -0.16
+   ],
+   "cor": "#90a4ae",
+   "giro": [
+    0,
+    0,
+    0
+   ],
+   "metal": 0.6
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.16,
+    0.14,
+    0.06
+   ],
+   "pos": [
+    0,
+    0.73,
+    -0.17
+   ],
+   "cor": "#f9a825",
+   "metal": 0.4,
+   "arredondar": 0.02
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     -0.05,
+     0.86,
+     -0.17
+    ],
+    [
+     -0.05,
+     0.94,
+     -0.17
+    ],
+    [
+     0.05,
+     0.94,
+     -0.17
+    ],
+    [
+     0.05,
+     0.86,
+     -0.17
+    ]
+   ],
+   "raio": 0.012,
+   "cor": "#90a4ae",
+   "metal": 0.6
+  }
+ ]
+}

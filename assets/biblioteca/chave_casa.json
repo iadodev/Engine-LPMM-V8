@@ -1,4 +1,5 @@
 {
+ "ancoragem": {"origem": "origem da chave", "yMin": 0.025},
  "id": "chave_casa",
  "nome": "Chave de casa",
  "categoria": "ferramentas",

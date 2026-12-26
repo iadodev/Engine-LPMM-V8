@@ -1,0 +1,650 @@
+{
+ "id": "box_banho",
+ "nome": "Box com cortina",
+ "categoria": "interior",
+ "descricao": "Banheiro de azulejo com chuveiro e cortina listrada que tapa do pescoço para baixo (topo da cortina em y=1,29); quem toma banho fica em z=-0,35",
+ "cores": {
+  "principal": "#4dd0e1",
+  "listra": "#ffffff"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    3.2,
+    2.5,
+    0.08
+   ],
+   "pos": [
+    0,
+    0,
+    -0.8
+   ],
+   "cor": "#d8f0f5"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.08,
+    2.5,
+    1.7
+   ],
+   "pos": [
+    -1.6,
+    0,
+    0
+   ],
+   "cor": "#cbe8ef"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.08,
+    2.5,
+    1.7
+   ],
+   "pos": [
+    1.6,
+    0,
+    0
+   ],
+   "cor": "#cbe8ef"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    3.2,
+    0.06,
+    2.4
+   ],
+   "pos": [
+    0,
+    -0.06,
+    0.3
+   ],
+   "cor": "#e8eef0"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.015,
+    2.5,
+    0.01
+   ],
+   "pos": [
+    -1.4,
+    0,
+    -0.755
+   ],
+   "cor": "#a9cfd9",
+   "repetir": {
+    "n": 15,
+    "passo": [
+     0.2,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    3.2,
+    0.015,
+    0.01
+   ],
+   "pos": [
+    0,
+    0.1425,
+    -0.755
+   ],
+   "cor": "#a9cfd9",
+   "repetir": {
+    "n": 12,
+    "passo": [
+     0,
+     0.2,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.02,
+   "altura": 3.2,
+   "pos": [
+    -1.6,
+    2.12,
+    0.1
+   ],
+   "cor": "#b0bec5",
+   "giro": [
+    0,
+    0,
+    -90
+   ],
+   "metal": 0.6
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.115,
+    1.14,
+    0.02
+   ],
+   "pos": [
+    -1.5,
+    0.15,
+    0.065
+   ],
+   "cor": "$listra"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.115,
+    1.14,
+    0.02
+   ],
+   "pos": [
+    -1.4,
+    0.15,
+    0.135
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.115,
+    1.14,
+    0.02
+   ],
+   "pos": [
+    -1.3,
+    0.15,
+    0.065
+   ],
+   "cor": "$listra"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.115,
+    1.14,
+    0.02
+   ],
+   "pos": [
+    -1.2,
+    0.15,
+    0.135
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.115,
+    1.14,
+    0.02
+   ],
+   "pos": [
+    -1.1,
+    0.15,
+    0.065
+   ],
+   "cor": "$listra"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.115,
+    1.14,
+    0.02
+   ],
+   "pos": [
+    -1,
+    0.15,
+    0.135
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.115,
+    1.14,
+    0.02
+   ],
+   "pos": [
+    -0.9,
+    0.15,
+    0.065
+   ],
+   "cor": "$listra"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.115,
+    1.14,
+    0.02
+   ],
+   "pos": [
+    -0.8,
+    0.15,
+    0.135
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.115,
+    1.14,
+    0.02
+   ],
+   "pos": [
+    -0.7,
+    0.15,
+    0.065
+   ],
+   "cor": "$listra"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.115,
+    1.14,
+    0.02
+   ],
+   "pos": [
+    -0.6,
+    0.15,
+    0.135
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.115,
+    1.14,
+    0.02
+   ],
+   "pos": [
+    -0.5,
+    0.15,
+    0.065
+   ],
+   "cor": "$listra"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.115,
+    1.14,
+    0.02
+   ],
+   "pos": [
+    -0.4,
+    0.15,
+    0.135
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.115,
+    1.14,
+    0.02
+   ],
+   "pos": [
+    -0.3,
+    0.15,
+    0.065
+   ],
+   "cor": "$listra"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.115,
+    1.14,
+    0.02
+   ],
+   "pos": [
+    -0.2,
+    0.15,
+    0.135
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.115,
+    1.14,
+    0.02
+   ],
+   "pos": [
+    -0.1,
+    0.15,
+    0.065
+   ],
+   "cor": "$listra"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.115,
+    1.14,
+    0.02
+   ],
+   "pos": [
+    0,
+    0.15,
+    0.135
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.115,
+    1.14,
+    0.02
+   ],
+   "pos": [
+    0.1,
+    0.15,
+    0.065
+   ],
+   "cor": "$listra"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.115,
+    1.14,
+    0.02
+   ],
+   "pos": [
+    0.2,
+    0.15,
+    0.135
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.115,
+    1.14,
+    0.02
+   ],
+   "pos": [
+    0.3,
+    0.15,
+    0.065
+   ],
+   "cor": "$listra"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.115,
+    1.14,
+    0.02
+   ],
+   "pos": [
+    0.4,
+    0.15,
+    0.135
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.115,
+    1.14,
+    0.02
+   ],
+   "pos": [
+    0.5,
+    0.15,
+    0.065
+   ],
+   "cor": "$listra"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.115,
+    1.14,
+    0.02
+   ],
+   "pos": [
+    0.6,
+    0.15,
+    0.135
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.115,
+    1.14,
+    0.02
+   ],
+   "pos": [
+    0.7,
+    0.15,
+    0.065
+   ],
+   "cor": "$listra"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.115,
+    1.14,
+    0.02
+   ],
+   "pos": [
+    0.8,
+    0.15,
+    0.135
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.115,
+    1.14,
+    0.02
+   ],
+   "pos": [
+    0.9,
+    0.15,
+    0.065
+   ],
+   "cor": "$listra"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.115,
+    1.14,
+    0.02
+   ],
+   "pos": [
+    1,
+    0.15,
+    0.135
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.115,
+    1.14,
+    0.02
+   ],
+   "pos": [
+    1.1,
+    0.15,
+    0.065
+   ],
+   "cor": "$listra"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.115,
+    1.14,
+    0.02
+   ],
+   "pos": [
+    1.2,
+    0.15,
+    0.135
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.115,
+    1.14,
+    0.02
+   ],
+   "pos": [
+    1.3,
+    0.15,
+    0.065
+   ],
+   "cor": "$listra"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.115,
+    1.14,
+    0.02
+   ],
+   "pos": [
+    1.4,
+    0.15,
+    0.135
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.115,
+    1.14,
+    0.02
+   ],
+   "pos": [
+    1.5,
+    0.15,
+    0.065
+   ],
+   "cor": "$listra"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.018,
+   "altura": 0.35,
+   "pos": [
+    -0.1,
+    2.3,
+    -0.75
+   ],
+   "cor": "#cfd8dc",
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "metal": 0.6
+  },
+  {
+   "forma": "cone",
+   "raio": 0.13,
+   "altura": 0.1265,
+   "pos": [
+    -0.1,
+    2.2,
+    -0.36
+   ],
+   "cor": "#cfd8dc",
+   "giro": [
+    -18.4349,
+    0,
+    0
+   ],
+   "metal": 0.5
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.5,
+    0.03,
+    0.18
+   ],
+   "pos": [
+    1.15,
+    1.085,
+    -0.68
+   ],
+   "cor": "#b0bec5"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.04,
+   "altura": 0.2,
+   "pos": [
+    1,
+    1.12,
+    -0.68
+   ],
+   "cor": "#ab47bc",
+   "raioTopo": 0.035
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.045,
+   "altura": 0.16,
+   "pos": [
+    1.12,
+    1.12,
+    -0.68
+   ],
+   "cor": "#26a69a",
+   "raioTopo": 0.04
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.1,
+    0.04,
+    0.07
+   ],
+   "pos": [
+    1.28,
+    1.12,
+    -0.68
+   ],
+   "cor": "#f48fb1",
+   "arredondar": 0.015
+  }
+ ]
+}

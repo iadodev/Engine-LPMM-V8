@@ -28,6 +28,8 @@ import { vertices74 } from './orcamento74.js';
 import * as THREE from 'three';
 import { DecalGeometry } from 'three/addons/geometries/DecalGeometry.js';
 import { texturaDe, estagiosDe } from './imagens.js';
+import { criarFluxo } from './fluxos.js';
+import { versaoDoCenario } from '../assets/scenery/kit.js';
 
 const DEG = Math.PI / 180;
 const cl = (x) => Math.min(1, Math.max(0, x));
@@ -956,6 +958,21 @@ function prepararRachaduras(obj, lista, escala) {
 }
 
 // monta tudo para uma entidade de objeto; devolve atualizar(t) ou null
+// V8: a quebra levanta poeira do chão no instante do impacto, no tamanho do objeto
+function poeiraDaQuebra(obj, d, escala) {
+  obj.updateWorldMatrix(true, true);
+  const cx = new THREE.Box3().setFromObject(obj).applyMatrix4(obj.matrixWorld.clone().invert());
+  const tam = cx.getSize(new THREE.Vector3()).multiplyScalar(escala);
+  const c = cx.getCenter(new THREE.Vector3()).multiplyScalar(escala);
+  const raio = Math.max(tam.x, tam.z) / 2;
+  const em = d.em ?? 0;
+  const po = criarFluxo({ material: 'poeira', origem: [c.x, cx.min.y * escala, c.z], de: em, ate: em + 0.15, taxa: 140, dispersao: raio, alcance: 0.2 + raio * 0.5, subida: Math.min(0.15, tam.y * 0.08), tamanho: Math.min(0.15, tam.y * 0.1) },
+    (p, t, out) => out.set(p[0], p[1], p[2]));
+  po.mesh.scale.setScalar(1 / escala); // o fluxo calcula em metros; o objeto pode estar ampliado
+  obj.add(po.mesh);
+  return po.atualizar;
+}
+
 export function prepararDeformacoesV7(ent, o, verba=vertices74(4,30,1)) {
   const lista = Array.isArray(o.deformar) ? o.deformar : o.deformar ? [o.deformar] : [];
   // V7.1: "marca" (queimado, ferrugem, mofo, mancha_agua, sujeira) usa o mesmo decalque da rachadura, com PNG colorido
@@ -967,7 +984,9 @@ export function prepararDeformacoesV7(ent, o, verba=vertices74(4,30,1)) {
   const quebra = lista.find((d) => QUEBRAS_V7.includes(d.tipo)); // quebrar, partir_ao_meio ou lascar (V7.1)
   const { atualizar: rach, decalques } = rachas.length ? prepararRachaduras(obj, rachas, s) : { atualizar: null, decalques: [] };
   if (forma.length) { const f = prepararForma(obj, forma, verba); if (f) passos.push(f); }
+  const poeira = quebra && versaoDoCenario() >= 8 ? poeiraDaQuebra(obj, quebra, s) : null;
   if (quebra) { const q = prepararQuebra(obj, quebra, ent.id, s, decalques); if (q) passos.push(q); }
   if (rach) passos.push(rach);
+  if (poeira) passos.push(poeira);
   return passos.length ? (t) => { for (const p of passos) p(t); } : null;
 }

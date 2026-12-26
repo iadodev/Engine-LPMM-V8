@@ -97,6 +97,7 @@ secoes.v7 ||= `V7 — use "versao": 7 (padrão do esboço; V1–V6 continuam igu
 - V7.1: cômodos cozinha_restaurante, loja_eletronicos, sala_de_reuniao, vestiario, sala_de_servidores, atelie_costura;
   animações lavar_louca, trocar_lampada, apertar_cano, assoprar_velas, abrir_presente, cochilar_sofa, procurar_chaves,
   passar_roupa, pendurar_roupa, esfregar_maos_frio.
+- V7.4: gestos guardar_no_bolso ({"params": {"side": "L"}} usa o bolso esquerdo) e proteger_cabeca (terremoto: agacha com as mãos na cabeça).
 - Biblioteca: 99 objetos prontos (cozinha, banheiro, sala, escritório, oficina, jardim, praia, festa, hospital, mercado, quintal e
   8 casas: casa_sobrado, casa_vila, kitnet, casas_geminadas, casa_palafita, casa_tabuas, predinho, casa_em_obra), muitos com "variante" de cor e partes nomeadas: node tools/biblioteca.mjs lista.
 - Raios de sol mais fortes à tarde (antes quase sumiam no brilho do céu).
@@ -140,12 +141,12 @@ Metros; y = 0 é o chão; a frente do objeto aponta para +Z. Formas (cada peça 
   esfera "raio" ("achatar": [sx, sy, sz]; centro em pos) · toro "raio", "espessura", "arco" (graus; de pé no plano XY; "giro": [90,0,0] deita)
   tubo "pontos": [[x,y,z]...], "raio" (cano/cabo contínuo) · placa "tam": [l, a] (espelho, tela, quadro)
 Toda peça: "pos", "giro" [gx, gy, gz] em graus, "cor" ("#hex" ou "$principal"), "brilho" 0–2, "opacidade", "metal" 0–1,
-"nome" (parte nomeada), "repetir": {"n": 4, "passo": [dx, dy, dz], "giro": graus em Y} (pés de mesa, raios de roda).
+"nome" (parte nomeada), "repetir": {"n": 4, "passo": [dx, dy, dz], "giro": graus em Y} (pés de mesa, raios de roda; sem teto de cópias, vale o custo da malha).
 Capriche: 5 a 20 peças, cores reais, detalhes que dizem o que é (alça, tampa, rótulo). O custo depende das faces e repetições. Veja também v74.
 Cenário sempre detalhado (V7): "detalhe" padrão 1 (mínimo 0.8); cada cômodo ganha os objetos dele (banheiro: cesto de roupa,
 desentupidor, toalhas, papel; cozinha: vassoura, rodo, balde...), inclusive os da biblioteca.`.split('\n');
 secoes.v74 = `Engine-LPMM 7.4 · storyboard versao 7
-celular, notebook, computador e tv usam params.tela com bloqueio, conversa, video, mapa, chamada, pagamento, camera, loja, jogo, bateria ou controle. Para apresentar o celular, use overrides.aparelho.exibir true. Para parar na última tela, repetirTela false.
+celular, notebook, computador e tv usam params.tela com bloqueio, conversa, video, mapa, chamada, pagamento, camera, loja, jogo, bateria ou controle, japao ou alerta. Para apresentar o celular, use overrides.aparelho.exibir true. Para parar na última tela, repetirTela false.
 Celular de mão em overrides.held.R = "celular" e overrides.aparelho.tela. Na mesa use params.tamanho 0.15, capinha opcional e leve para longe.
 mala_viagem usa etapa para levantar a alça. Para abrir, use mala_base e mala_tampa com dobradiça local [0,0.23,-0.33], giro X de 0 a 90.
 Em V7, params.primeiroPlano true acrescenta lista de compras à geladeira, painel ao fogao, campainha, arandela e tapete às casas com interior e limpadores ao carro_sedan e carro_hatch. Com chuva true, os limpadores varrem o vidro. Para os itens de mão, o perfil econômico usa os modelos leves.

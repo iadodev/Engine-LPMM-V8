@@ -1,3 +1,5 @@
+import {supportFeet} from './v8/support.js';
+import {prepareMotion,prepareStage,style8} from './v8/scene.js';
 import { vertices74 } from './orcamento74.js';
 import { desgaste } from './composicao74.js';
 // Montagem e atualização das cenas: objetos, personagens, multidões, fluxos, rastros, escritas e luzes.
@@ -84,6 +86,7 @@ function finalizarCaminhosV7(cena) {
 }
 
 export function trajeto(ent, t) {
+  if(ent.sample8)return ent.sample8(t);
   let [x, y, z] = ent.pos0;
   let dist = 0;
   for (const s of ent.segs) {
@@ -113,7 +116,8 @@ export function resolverPonto(cena, p, t, out) {
   const sn = Math.sin(yaw);
   // parte móvel do objeto (ex.: foguete subindo): o asset informa o deslocamento atual em userData.offsetAncora()
   const off = ent.obj?.userData.offsetAncora?.() || ZERO3;
-  return out.set(tr.x + ((dx + off[0]) * c + (dz + off[2]) * sn) * s, tr.y + (dy + off[1]) * s, tr.z + (-(dx + off[0]) * sn + (dz + off[2]) * c) * s);
+  out.set(tr.x + ((dx + off[0]) * c + (dz + off[2]) * sn) * s, tr.y + (dy + off[1]) * s, tr.z + (-(dx + off[0]) * sn + (dz + off[2]) * c) * s);
+  return ent.leva8 ? out.add(ent.leva8) : out; // V8: quem vai junto com uma peça que se move (sobre8)
 }
 const ZERO3 = [0, 0, 0];
 
@@ -124,7 +128,8 @@ export const centro = (cena, alvo, t) => {
   const p = trajeto(ent, t);
   const off = ent.obj?.userData.offsetAncora?.();
   const s = ent.escala || 1;
-  return new THREE.Vector3(p.x + (off ? off[0] * s : 0), p.y + (ent.baseY || 0) + ent.tamanho[1] * 0.5 + (off ? off[1] * s : 0), p.z + (off ? off[2] * s : 0));
+  const c = new THREE.Vector3(p.x + (off ? off[0] * s : 0), p.y + (ent.baseY || 0) + ent.tamanho[1] * 0.5 + (off ? off[1] * s : 0), p.z + (off ? off[2] * s : 0));
+  return ent.leva8 ? c.add(ent.leva8) : c;
 };
 
 export function yawDe(cena, ent, t) {
@@ -201,7 +206,7 @@ function distanciaPoses(a, b) {
   const ha = a.hipsPos?.[1] ?? 0; const hb = b.hipsPos?.[1] ?? 0;
   return d + Math.abs(ha - hb) * 400;
 }
-function suavizarTransicoes(camadas) {
+export function suavizarTransicoes(camadas, versao = 4) {
   for (const camada of camadas) {
     for (let i = 1; i < camada.length; i++) {
       const a = camada[i - 1]; const b = camada[i];
@@ -216,6 +221,8 @@ function suavizarTransicoes(camadas) {
         const pa = sampleClip(a.clip, (a.end - a.start) * (a.speed ?? 1), a.params || {});
         const pb = sampleClip(b.clip, 0, b.params || {});
         b.fade = Math.min(0.75, Math.max(0.25, 0.25 + distanciaPoses(pa, pb) / 900));
+        // V7: gesto curto precisa aparecer inteiro, então a transição ocupa no máximo 40% dele
+        if (versao >= 7 && b.end !== undefined) b.fade = Math.min(b.fade, Math.max(0.2, 0.4 * (b.end - b.start)));
       } catch { /* clip com parâmetro estranho: fica a transição padrão */ }
     }
   }
@@ -332,7 +339,7 @@ export function construirCena(def, ctx) {
   for (const o of def.objetos || []) {
     // V7: objeto da biblioteca que se monta ou explode peça a peça fica com uma malha por peça (sem fundir por material)
     const separar = (o.montagem || o.explodir || o.etapa) && SCENERY[o.asset]?.objetoNovo ? { pecasSeparadas: true } : {};
-    const obj = makeScenery(o.asset, { ...(o.variante ? { variant: o.variante } : {}), ...paramsDoPerfil(o, ctx), ...separar, ...(ctx.versao >= 7 && SCENERY[o.asset]?.v72 ? { v72: true } : {}) });
+    const obj = makeScenery(o.asset, { ...(o.escala < 0.7 ? { tamanhoAntigo: true } : {}), ...(o.variante ? { variant: o.variante } : {}), ...paramsDoPerfil(o, ctx), ...separar, ...(ctx.versao >= 7 && SCENERY[o.asset]?.v72 ? { v72: true } : {}) });
     if (ctx.versao >= 7) desgaste(obj,o);
     if (ctx.versao >= 6) prepararObjetoV6(obj, ctx); // V6: vidro com céu e marcas dos cones de luz (antes de fundir)
     if (podeFundir(o, obj, ctx)) fundirEstatico(obj, { chave: `${o.asset}|${o.variante || ''}|${JSON.stringify(o.params || {})}` });
@@ -369,13 +376,15 @@ export function construirCena(def, ctx) {
     // "pessoa": gente comum variada (idade, gênero e profissão opcionais), sempre igual para a mesma semente
     const sem = c.semente ?? [...String(c.id || 'p')].reduce((h, x) => (h * 31 + x.charCodeAt(0)) % 99991, 7);
     // "pessoa": gente comum. V4 → gerarPessoa (idade, gênero, profissão, contexto, estilo); antes → pessoaAleatoria (igual à V3)
-    const opcoes = ctx.versao>=7 ? { itensLeves:ctx.perfil?.nome==='economico', ...c.overrides, v74:true,
+    const opcoes = ctx.versao>=7 ? { itensLeves:ctx.perfil?.nome==='economico', ...c.overrides, v74:true, v8:ctx.versao===8,
       aparelho:{ luz: (def.ambiente?.horario === 'noite'), ...c.overrides?.aparelho } } : c.overrides || {};
     const ch = c.preset === 'pessoa'
       ? makeCharacter({ ...(ctx.versao >= 4 && !PRESET_NAMES.includes(c.profissao)
         ? gerarPessoa(sem, { idade: c.idade, genero: c.genero, profissao: c.profissao, contexto: c.contexto, estilo: c.estilo })
         : pessoaAleatoria(sem, { idade: c.idade, genero: c.genero, profissao: c.profissao })), ...opcoes, name: c.id })
       : makePreset(c.preset, opcoes);
+    if(ctx.versao===8 && c.estilo8)style8(ch,c.estilo8);
+    if(ctx.versao>=8)ch.atua8=true; // animator.js: atuação da V8
     if (ctx.visual?.toon) aplicarToon(ch.root);
     if (ctx.visual?.contorno) adicionarContorno(ch.root, '#1d1d1d', 0.012);
     else if (ctx.lotes && !ctx.visual?.toon) fundirPersonagem(ch);
@@ -386,7 +395,7 @@ export function construirCena(def, ctx) {
     const add = (i, seg) => { (camadas[i] ||= []).push(seg); };
     for (const sg of ent.segs) {
       const m = sg.m;
-      const clip = m.clip || 'walk';
+      const clip = ctx.versao === 8 && m.clip === 'pull' ? 'pull_walk' : m.clip || 'walk'; // V8: puxar andando é marcha para trás
       let speed = 1;
       try {
         const real = sg.len / Math.max(0.01, m.ate - m.de);
@@ -397,18 +406,20 @@ export function construirCena(def, ctx) {
         ? { dist: (t) => trajeto(ent, t).dist, mps: moveSpeed(ch, clip) / (m.velocidade || 1), raiz: (t, h) => poseBase(cena, ent, t, h) } : null;
       if (sg.len > 0.05 || m.clip) add(0, { clip, start: m.de, end: m.ate, speed, fade: 0.2, ...(passo && { passo }) });
     }
+    // V8: ação que vai até o corte segura a pose; antes ela voltava ao repouso no último 0,3 s da cena.
+    const ateDe = (a) => (ctx.versao >= 8 && a.ate >= def.fim - 1e-3 ? undefined : a.ate);
     for (const a of c.acoes || []) {
       // V4: "emocao" (postura do corpo + rosto). Sozinha vira a ação; junto com um clip, entra numa camada por cima.
-      if (a.emocao && !a.clip) { add(a.camada || 0, { clip: 'emocao', start: a.de, end: a.ate, params: { emocao: a.emocao, intensidade: a.intensidade ?? 1, parcial: ctx.versao >= 4 }, expression: a.expressao, mask: a.mascara, fade: a.suavizacao }); continue; }
+      if (a.emocao && !a.clip) { add(a.camada || 0, { clip: 'emocao', start: a.de, end: ateDe(a), params: { emocao: a.emocao, intensidade: a.intensidade ?? 1, parcial: ctx.versao >= 4 }, expression: a.expressao, mask: a.mascara, fade: a.suavizacao }); continue; }
       add(a.camada || 0, {
-        clip: a.clip, start: a.de, end: a.ate, speed: a.velocidade, params: { ...(a.params || {}), ...(ctx.versao >= 4 && a.fala ? { lipsyncV4: true } : {}) },
+        clip: a.clip, start: a.de, end: ateDe(a), speed: a.velocidade, params: { ...(a.params || {}), ...(ctx.versao >= 4 && a.fala ? { lipsyncV4: true } : {}) },
         expression: a.expressao, mask: a.mascara, fade: a.suavizacao, fala: !!a.fala,
       });
-      if (a.emocao) add((a.camada || 0) + 2, { clip: 'emocao', start: a.de, end: a.ate, params: { emocao: a.emocao, intensidade: a.intensidade ?? 0.8, parcial: ctx.versao >= 4 }, mask: CLIPS_MAP[a.clip]?.locomocao || ['walk', 'run', 'carry', 'push'].includes(a.clip) ? ['head', 'face', 'chest'] : ['head', 'face', 'torso'], fade: a.suavizacao });
+      if (a.emocao) add((a.camada || 0) + 2, { clip: 'emocao', start: a.de, end: ateDe(a), params: { emocao: a.emocao, intensidade: a.intensidade ?? 0.8, parcial: ctx.versao >= 4 }, mask: CLIPS_MAP[a.clip]?.locomocao || ['walk', 'run', 'carry', 'push'].includes(a.clip) ? ['head', 'face', 'chest'] : ['head', 'face', 'torso'], fade: a.suavizacao });
     }
     ent.camadas = [];
     for (let i = 0; i < camadas.length; i++) ent.camadas.push((camadas[i] || []).sort((a, b) => a.start - b.start));
-    if (ctx.versao >= 4) suavizarTransicoes(ent.camadas);
+    if (ctx.versao >= 4) suavizarTransicoes(ent.camadas, ctx.versao);
   }
   // física (V5): a cena inteira assada de uma vez, todos os corpos juntos (para colidirem). Fica depois dos
   // personagens porque a pose em "de" pode virar para um deles (viraPara). Sem "fisica" nos objetos, não cria nada.
@@ -499,6 +510,7 @@ export function construirCena(def, ctx) {
   });
   // V5: a mesma peça fundida em vários objetos (casas iguais) vira uma malha instanciada por peça: bem menos desenhos
   if (ctx.versao >= 6) cena.luzV6 = iluminacaoV6(cena, ctx);
+  if(ctx.versao===8)prepareStage(cena);
   cena.instancias = ctx.lotes ? instanciarLotes(grp, Object.values(ents).filter((e) => e.tipo === 'objeto').map((e) => e.holder)) : [];
   return cena;
 }
@@ -516,14 +528,17 @@ export function poseBase(cena, ent, t, h) {
   let esc = 1;
   const an = ent.def.anim;
   if (an) {
-    if (an.pos) { const v = chavesVec(an.pos, t, an.suave !== false); h.position.set(v[0], v[1], v[2]); }
+    if (an.pos && !ent.sample8) { const v = chavesVec(an.pos, t, an.suave !== false); h.position.set(v[0], v[1], v[2]); }
     const eixo = an.eixo || 'y';
     let ang = 0;
     if (an.giro) ang += chaves(an.giro, t) * DEG;
     if (an.gira) ang += an.gira * t * DEG;
     if (ang) h.rotation[eixo] += ang;
     if (an.escala) esc *= chaves(an.escala, t);
-    if (an.pulsa) esc *= 1 + an.pulsa * Math.sin(t * 6);
+    if (an.pulsa) { // número (amplitude) ou { amp, freq } como o balanca; antes o objeto virava NaN e sumia
+      const { amp = 0.05, freq } = typeof an.pulsa === 'number' ? { amp: an.pulsa } : an.pulsa;
+      esc *= 1 + amp * Math.sin(t * (freq ? freq * Math.PI * 2 : 6));
+    }
     if (an.oscila) {
       const o = an.oscila;
       h.position[o.eixo || 'y'] += Math.sin(t * (o.freq ?? 1) * Math.PI * 2) * (o.amp ?? 0.2);
@@ -537,6 +552,11 @@ export function poseBase(cena, ent, t, h) {
 // soObjetos: só posiciona os objetos (o que o desvio de parede da câmera usa), sem personagens, textos nem vida
 export function atualizarCena(cena, t, palavras, soObjetos = false) {
   if (!soObjetos && cena.caminhosV7?.pendente) finalizarCaminhosV7(cena);
+  if(!soObjetos && cena.ctx.versao===8 && !cena.prepared8){
+    if(cena.caminhosV7?.erro)throw Error(cena.caminhosV7.erro);
+    prepareMotion(cena,trajeto);
+    cena.prepared8=true;
+  }
   for (const ent of Object.values(cena.ents)) {
     if (soObjetos && ent.tipo !== 'objeto') continue;
     const { p, yaw, esc } = poseBase(cena, ent, t, ent.holder);
@@ -571,6 +591,7 @@ export function atualizarCena(cena, t, palavras, soObjetos = false) {
         }
       }
       animate(ent.ch, ent.camadas, t);
+      if(cena.ctx.versao===8 && d.apoio8!==false && !d.assento) supportFeet(ent.ch,ent.camadas,t);
       for (const item of ent.ch.itens74) {
         item.userData.update?.(t-cena.def.inicio);
         if (!item.userData.puxar && !item.userData.exibir) continue;

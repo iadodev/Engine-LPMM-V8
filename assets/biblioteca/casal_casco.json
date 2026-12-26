@@ -1,0 +1,228 @@
+{
+ "id": "casal_casco",
+ "nome": "Casco de piscina no palete",
+ "categoria": "obra",
+ "descricao": "Piscina de fibra azul ainda embalada em cima de um palete",
+ "cores": {
+  "principal": "#039be5"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    3.2,
+    0.14,
+    1.9
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "#a1784a"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.3,
+    0.06,
+    1.9
+   ],
+   "pos": [
+    -1.2,
+    0.14,
+    0
+   ],
+   "cor": "#8d6e63"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.3,
+    0.06,
+    1.9
+   ],
+   "pos": [
+    0,
+    0.14,
+    0
+   ],
+   "cor": "#8d6e63"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.3,
+    0.06,
+    1.9
+   ],
+   "pos": [
+    1.2,
+    0.14,
+    0
+   ],
+   "cor": "#8d6e63"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2.9,
+    0.16,
+    1.6
+   ],
+   "pos": [
+    0,
+    0.2,
+    0
+   ],
+   "cor": "$principal",
+   "arredondar": 0.06
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2.9,
+    0.75,
+    0.12
+   ],
+   "pos": [
+    0,
+    0.325,
+    -0.77
+   ],
+   "cor": "$principal",
+   "arredondar": 0.05
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2.9,
+    0.75,
+    0.12
+   ],
+   "pos": [
+    0,
+    0.325,
+    0.77
+   ],
+   "cor": "$principal",
+   "arredondar": 0.05
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.12,
+    0.75,
+    1.6
+   ],
+   "pos": [
+    -1.4,
+    0.325,
+    0
+   ],
+   "cor": "$principal",
+   "arredondar": 0.05
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.12,
+    0.75,
+    1.6
+   ],
+   "pos": [
+    1.4,
+    0.325,
+    0
+   ],
+   "cor": "$principal",
+   "arredondar": 0.05
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    3.05,
+    0.08,
+    0.16
+   ],
+   "pos": [
+    0,
+    1.07,
+    -0.83
+   ],
+   "cor": "#ffffff"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    3.05,
+    0.08,
+    0.16
+   ],
+   "pos": [
+    0,
+    1.07,
+    0.83
+   ],
+   "cor": "#ffffff"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.16,
+    0.08,
+    1.8
+   ],
+   "pos": [
+    -1.47,
+    1.07,
+    0
+   ],
+   "cor": "#ffffff"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.16,
+    0.08,
+    1.8
+   ],
+   "pos": [
+    1.47,
+    1.07,
+    0
+   ],
+   "cor": "#ffffff"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.14,
+    0.8,
+    0.02
+   ],
+   "pos": [
+    -0.8,
+    0.28,
+    0.845
+   ],
+   "cor": "#fff59d",
+   "opacidade": 0.9
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.14,
+    0.8,
+    0.02
+   ],
+   "pos": [
+    0.8,
+    0.28,
+    0.845
+   ],
+   "cor": "#fff59d",
+   "opacidade": 0.9
+  }
+ ]
+}

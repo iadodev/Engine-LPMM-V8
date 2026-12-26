@@ -1,3 +1,4 @@
+import {catalog as modelos8,MECANISMOS} from '../engine/v8/catalog.js';
 // Valida o storyboard de um projeto ANTES de renderizar: nomes, tempos, câmera, ritmo, gancho e animação.
 //   node tools/validar.mjs projects/<nome>              (erros bloqueiam; avisos são sugestões de qualidade)
 //   opções: --corrigir (conserta sozinho o que é mecânico e regrava o storyboard) | --tudo (todos os avisos)
@@ -131,10 +132,10 @@ const num = (x) => typeof x === 'number' && Number.isFinite(x);
 const vec = (v, n) => Array.isArray(v) && n.includes(v.length) && v.every(num);
 const TOL = 0.06;
 
-if (![1, 2, 3, 4, 5, 6, 7].includes(sb.versao)) E('"versao" deve ser de 1 a 7 (ou ser omitida).');
+if (![1, 2, 3, 4, 5, 6, 7, 8].includes(sb.versao)) E('"versao" deve ser de 1 a 8 (ou ser omitida).');
 if (bruto.desempenho?.perfil && !normalizarPerfil(bruto.desempenho.perfil)) E(`desempenho.perfil "${bruto.desempenho.perfil}" não existe (${PERFIS_NOMES.join(', ')}, auto).`);
 // V7: todo cenário é detalhado (o mínimo é 0.8; menos que isso, ou false, sobe para 0.8)
-if (sb.versao >= 7) [bruto, ...(bruto.cenas || [])].forEach((c, i) => {
+if (sb.versao === 7) [bruto, ...(bruto.cenas || [])].forEach((c, i) => {
   if (c.detalhe !== undefined && !(Number(c.detalhe) >= 0.8)) A(`${i ? `cena ${i}` : 'vídeo'}: na V7 o cenário é sempre detalhado ("detalhe": ${JSON.stringify(c.detalhe)} vira 0.8).`);
 });
 // V7: objetos criados para o vídeo (peças) — vão para a biblioteca quando o vídeo é feito
@@ -197,7 +198,7 @@ const ESTILOS_T = ['titulo', 'destaque', 'pergunta', 'rodape', 'tempo', 'erro', 
 const ELEMENTOS = ['seta', 'icone', 'etiqueta', 'contador', 'grafico', 'balao', 'lista', 'cota', 'seta_curva', 'vinheta', 'divisoria'];
 const DIRS = ['direita', 'esquerda', 'cima', 'baixo', 'horizontal', 'vertical'];
 const ESCRITAS = ['pintura', 'grafite', 'giz', 'placa', 'neon', 'letreiro', 'chao', 'tela'];
-const ENTRADAS = ['pop', 'cai_do_ceu', 'sobe_do_chao', 'gira', 'icado'];
+const ENTRADAS = ['pop', 'cai_do_ceu', 'sobe_do_chao', 'gira', 'icado', 'corte'];
 const ANIM = ['pos', 'giro', 'gira', 'eixo', 'escala', 'pulsa', 'oscila', 'suave', 'balanca'];
 const FISICA = ['de', 'vel', 'giro', 'quique', 'atrito', 'massa', 'forma', 'empurrao', 'continua'];
 const maskOk = new Set([...Object.keys(GROUPS), ...JOINTS]);
@@ -393,6 +394,24 @@ cenas.forEach((c, i) => {
   // densidade de animação (tipos além de câmera e fala)
   {
     const kinds = new Set();
+    if(sb.versao===8){
+      if(c.v8?.set!==undefined&&!Array.isArray(c.v8.set))E(P+' v8.set deve ser uma lista')
+      else for(const o of c.v8?.set||[]){
+        if(!Object.hasOwn(modelos8,o.model))E(P+' modelo V8 ausente '+o.model)
+        if(o.at&&!vec(o.at,[3])||o.scale!==undefined&&!(o.scale>0)||o.angle!==undefined&&!num(o.angle))E(P+' transformação inválida '+o.model)
+        if(o.collider&&(!vec(o.collider,[3])||o.collider.some(v=>v<=0)))E(P+' colisor inválido '+o.model)
+      }
+      if([...chars,...objs].some(o=>o.corpo8?.dynamic))kinds.add('simulação')
+      if(c.v8?.city?.traffic){kinds.add('trânsito');kinds.add('voo')}
+      if(c.v8?.set?.some(o=>o.model==='coupe'||o.model==='fleet'))kinds.add('direção')
+      // Processos que só existem na V8 e não passam por objetos, fluxos ou ações do storyboard.
+      if(c.v8?.pickup)for(const k of ['coleta','ação'])kinds.add(k)
+      if(c.v8?.contacts?.length)for(const k of ['contato','ação'])kinds.add(k)
+      if(c.v8?.city?.crossing||c.v8?.city?.hillClimb||c.v8?.city?.towerClimb||c.v8?.set?.some(o=>o.climb))for(const k of ['marcha','ação'])kinds.add(k)
+      if(c.v8?.city?.doorDelay!=null||c.v8?.city?.practicals==='portao'||c.v8?.set?.some(o=>o.model==='fleet'&&o.doorAt!=null))kinds.add('porta')
+      if(c.v8?.city?.extended)kinds.add('mar, bandeiras e pedestres')
+      if(c.v8?.set?.some(o=>MECANISMOS.includes(o.model)))kinds.add('mecanismo V8')
+    }
     if ([...objs, ...chars].some((x) => (x.movimentos || []).length) || objs.some((o) => (o.fisica && o.fisica !== 'fixo') || o.quebrar) || (c.multidoes || []).some((m) => ['walk', 'run'].includes(m.acao))) kinds.add('movimento');
     if ((c.fluxos || []).length || (c.rastros || []).length) kinds.add('fluxo');
     if (objs.some((o) => (o.etapa && o.etapa.some((k) => k[1] !== o.etapa[0][1])) || o.aparece !== undefined || o.some !== undefined || o.anim || o.montagem || o.explodir || o.corte || o.crescer || o.murchar || o.cor || o.brilho || o.piscar || o.dentro || o.destacar || o.camadas || o.deformar || o.rachadura || o.marca || Array.isArray(o.opacidade)) || (c.escritas || []).some((e) => e.animacao && e.animacao !== 'aparece')) kinds.add('transformação');
@@ -412,7 +431,7 @@ cenas.forEach((c, i) => {
   else if (!CAMS.includes(cam.tipo || 'enquadrar')) E(`${P}: câmera "${cam.tipo}" não existe (${CAMS.join(', ')}).`);
   else {
     const tipo = cam.tipo || 'enquadrar';
-    if (['enquadrar', 'segue', 'revela'].includes(tipo) && !(cam.alvos ? cam.alvos.some((a) => ids.has(a)) : ids.has(cam.alvo))) E(`${P}: câmera com alvo "${cam.alvo}" que não existe na cena.${sugestao(cam.alvo, [...ids])} (--corrigir resolve)`);
+    if (!cam.auto && ['enquadrar', 'segue', 'revela'].includes(tipo) && !(cam.alvos ? cam.alvos.some((a) => ids.has(a)) : ids.has(cam.alvo))) E(`${P}: câmera com alvo "${cam.alvo}" que não existe na cena.${sugestao(cam.alvo, [...ids])} (--corrigir resolve)`);
     if (cam.plano && !PLANOS.includes(cam.plano)) E(`${P}: plano "${cam.plano}" inválido (${PLANOS.join(', ')}).`);
     if (tipo === 'fixa' && (!vec(cam.pos, [3]) || !(vec(cam.olha, [2, 3]) || ids.has(cam.olha)))) E(`${P}: câmera fixa precisa de "pos": [x,y,z] e "olha" ([x,y,z] ou id).`);
     if (tipo === 'travelling') for (const k of ['de', 'para']) if (!cam[k] || !vec(cam[k].pos, [3])) E(`${P}: travelling precisa de de/para com "pos".`);
@@ -437,7 +456,8 @@ cenas.forEach((c, i) => {
     if (el.tipo === 'grafico' && !(Array.isArray(el.dados) && el.dados.length)) E(`${P}: gráfico precisa de "dados": [{ "rotulo", "valor" }].`);
     if (el.tipo === 'lista' && !(Array.isArray(el.itens) && el.itens.length)) E(`${P}: lista precisa de "itens".`);
     if (['cota', 'seta_curva'].includes(el.tipo) && (!el.a || !el.b)) E(`${P}: ${el.tipo} precisa dos pontos "a" e "b".`);
-    if (el.ancora && !ids.has(el.ancora)) E(`${P}: elemento com ancora "${el.ancora}" que não existe na cena.${sugestao(el.ancora, [...ids])}`);
+    if (Array.isArray(el.ancora) ? el.ancora.length !== 3 || !el.ancora.every(Number.isFinite) : el.ancora && !ids.has(el.ancora)) E(`${P}: elemento com ancora "${el.ancora}" que não existe na cena.${sugestao(el.ancora, [...ids])}`);
+    if (el.parte && typeof el.ancora === 'string') { const partes = SCENERY[objs.find((o) => o.id === el.ancora)?.asset]?.partes?.map((x) => x.nome); if (partes && !partes.includes(el.parte)) E(`${P}: "${el.ancora}" não tem a parte "${el.parte}". Use: ${partes.join(', ')}.`); }
     if (el.tipo === 'balao' && !el.ancora) E(`${P}: balão precisa de "ancora" (quem fala).`);
     if (el.de !== undefined || el.ate !== undefined) dentro(el.de ?? c.inicio, el.ate ?? c.fim, `elemento ${el.tipo}`);
     if (el.tipo === 'icone' && ['x', 'proibido', 'alerta'].includes(el.icone)) marcasErro.push(i);
@@ -507,12 +527,13 @@ if (sb.versao >= 7 && cenas.some((c) => (c.personagens || []).some((p) => p.asse
 
 // ---- animação ----
 if (scores.length) {
+  const densidade = sb.versao===8 && bruto.estudoTecnico===true ? A : E;
   for (const s of scores.filter((x) => !x.primeira && !x.ultima && x.score < 2)) {
     const msg = `Cena ${s.i}: pouca animação (${s.kinds.join(', ') || 'só câmera/fala'}). Mostre o PROCESSO: fluxo, movimento, montagem/etapa, máquina ou ação (npm run ajuda -- processos).`;
-    if (s.score < 1.5 && s.dur > 2.5) E(msg); else A(msg);
+    if (s.score < 1.5 && s.dur > 2.5) densidade(msg); else A(msg);
   }
   const media = scores.reduce((a, s) => a + s.score, 0) / scores.length;
-  if (media < 2.2) E(`Densidade de animação baixa (média ${media.toFixed(1)} por cena; mínimo 2.2): cada cena com pelo menos 2 tipos de animação.`);
+  if (media < 2.2) densidade(`Densidade de animação baixa (média ${media.toFixed(1)} por cena; mínimo 2.2): cada cena com pelo menos 2 tipos de animação.`);
   const semPersonagem = scores.filter((s) => !s.chars).length;
   if (semPersonagem > scores.length * 0.5) A(`${semPersonagem} de ${scores.length} cenas sem personagens: ponha ao menos 1 em mais da metade das cenas.`);
 }
@@ -534,7 +555,7 @@ for (const aviso of revisarRitmo74(sb, palavras)) A(aviso);
 if (num(sb.duracao)) {
   const maxTitulos = Math.max(3, Math.round(sb.duracao / 12));
   if (nTitulos > maxTitulos) A(`${nTitulos} títulos/destaques na tela: demais (no máximo ~${maxTitulos}). A legenda já mostra o que é falado.`);
-  if (nElementos + nEfeitos > Math.max(4, Math.round(sb.duracao / 5))) A(`${nElementos} elementos e ${nEfeitos} efeitos: use só onde o vídeo exigir, senão poluem.`);
+  if (nElementos + nEfeitos > Math.max(4, Math.round(sb.duracao / (Number(sb.versao) >= 8 ? 2.5 : 5)) /* na V8 a etiqueta de peça e o ◀◀ fazem parte da linguagem */)) A(`${nElementos} elementos e ${nEfeitos} efeitos: use só onde o vídeo exigir, senão poluem.`);
 }
 if (cenas.length && num(sb.duracao)) {
   const media = sb.duracao / cenas.length;

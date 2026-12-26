@@ -1,3 +1,4 @@
+import {applyHooks} from "./v8/narrative.js"
 // Padrões inteligentes: transforma um storyboard CURTO no storyboard completo que o motor desenha.
 // É JS puro (sem Three.js): o player (navegador), o validador e o render (Node) usam a mesma expansão.
 //
@@ -36,15 +37,15 @@ const num = (x) => typeof x === 'number' && Number.isFinite(x);
 const lista = (x) => (x === undefined || x === null ? [] : Array.isArray(x) ? x : [x]);
 
 // "+1.2" | "-0.5" | "50%" | "inicio" | "fim" | número → segundos absolutos
-export function tempoAbs(v, ini, fim) {
+export function tempoAbs(v, ini, fim, casas = 4) {
   if (num(v)) return v;
   if (typeof v !== 'string') return v;
   const s = v.trim();
   if (s === 'inicio') return ini;
   if (s === 'fim') return fim;
   if (/^[+-]?\d+(\.\d+)?%$/.test(s)) return ini + (fim - ini) * (parseFloat(s) / 100);
-  if (/^\+\d*(\.\d+)?$/.test(s) || /^\+\d+(\.\d+)?$/.test(s)) return +(ini + parseFloat(s.slice(1))).toFixed(4);
-  if (/^-\d+(\.\d+)?$/.test(s)) return +(fim - parseFloat(s.slice(1))).toFixed(4);
+  if (/^\+\d*(\.\d+)?$/.test(s) || /^\+\d+(\.\d+)?$/.test(s)) return +(ini + parseFloat(s.slice(1))).toFixed(casas);
+  if (/^-\d+(\.\d+)?$/.test(s)) return +(fim - parseFloat(s.slice(1))).toFixed(casas);
   return v;
 }
 
@@ -216,7 +217,8 @@ export function prepararStoryboard(entrada, { frases = [], palavras = [], canal 
   sb.versao ??= 2;
   sb.formato = { largura: 1080, altura: 1920, fps: 30, ...(sb.formato || {}) };
   sb.ambiente ||= {};
-  sb.legendas = { destaques: sb.versao >= 2, ...(sb.legendas || {}) };
+  // V8 sem voz: quem lê precisa da frase, não de uma palavra solta por vez.
+  sb.legendas = { destaques: sb.versao >= 2, ...(sb.versao >= 8 ? { posicaoY: 0.755, fixa: true } : {}), ...(sb.versao >= 8 && sb.audio === false ? { palavrasPorBloco: 4 } : {}), ...(sb.legendas || {}) };
   sb.cenas ||= [];
   // V7: objetos que a biblioteca não tinha, descritos em peças no próprio storyboard (viram assets comuns)
   if (sb.versao >= 7 && Array.isArray(sb.objetosNovos)) {
@@ -242,6 +244,7 @@ export function prepararStoryboard(entrada, { frases = [], palavras = [], canal 
   }
   if (!sb.cenas.length) sb.cenas.push({});
   tempoDasCenas(sb.cenas, frases, sb.duracao);
+  if (sb.versao >= 8 && sb.cenas.some(c => c.gancho8)) applyHooks(sb, palavras);
   // V7: cenário escolhido à mão na cena não é trocado pelo "lugar do objeto" do diretor
   if (sb.versao >= 7) for (const c of sb.cenas) if (c.ambiente?.fundo) c._fundoMao = true;
   // V3: lê a fala/nota de cada cena e escolhe cenário, horário e (se vazia) um protagonista
@@ -279,6 +282,12 @@ export function prepararStoryboard(entrada, { frases = [], palavras = [], canal 
   sb.cenas.forEach((c, i) => {
     expandirReceitas(c, avisos, receitas);
     if (sb.versao >= 5 && !comDiretor && c.camera) c._camMao = true;
+    // Preserva o instante de contato da simulação até a mixagem por amostra.
+    if (c.v8 && Array.isArray(c.sons)) for (const evento of c.sons) {
+      if (evento && typeof evento.em === 'string') evento.em = tempoAbs(evento.em, c.inicio, c.fim, 8);
+    }
+    // Contatos V8 contam o tempo desde o início da cena, não do filme.
+    if (c.v8?.contacts) resolverTempos(c.v8.contacts, 0, c.fim - c.inicio);
     resolverTempos(c, c.inicio, c.fim);
     if (c.mundo === false) fixos = [];
     else if (fixos.length) {
@@ -322,7 +331,8 @@ export function prepararStoryboard(entrada, { frases = [], palavras = [], canal 
     }
     if (c.vida === false) delete c.vida;
     // V4: detalhamento automático (número 0..1.5; false desliga). A cena vence o vídeo.
-    if (sb.versao >= 7) { // V7: todo cenário é detalhado (padrão 1, mínimo 0.8)
+    if (sb.versao === 8 && c.v8?.city) delete c.detalhe; // a cidade V8 traz os próprios detalhes (engine/v8/art/rua.js)
+    else if (sb.versao === 7 || sb.versao === 8) { // V7 e V8: todo cenário é detalhado (padrão 1, mínimo 0.8)
       const d = c.detalhe ?? sb.detalhe ?? DETALHE_V7;
       c.detalhe = Math.min(1.5, Math.max(DETALHE_MIN_V7, Number(d) || 0));
     } else if (sb.versao >= 4) { const d = c.detalhe ?? sb.detalhe ?? DETALHE_PADRAO; if (d === false || !(Number(d) > 0)) delete c.detalhe; else c.detalhe = Math.min(1.5, Number(d)); }

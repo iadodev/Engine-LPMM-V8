@@ -1,3 +1,4 @@
+import {serveVideo} from './v8/media.mjs'
 // Servidor estático mínimo (sem dependências). Uso: npm run preview
 // Também é importado pelo render (tools/render.mjs) com startServer(0) para usar uma porta livre.
 import http from 'node:http';
@@ -33,6 +34,7 @@ export function startServer(port = 5173) {
     if (file !== root && !file.startsWith(root + path.sep)) { res.writeHead(403).end('forbidden'); return; }
     // Segredos nunca são servidos.
     if (/(^|[\\/])(\.env|\.voz)([\\/]|$)/.test(path.relative(root, file))) { res.writeHead(403).end('forbidden'); return; }
+    if(path.extname(file).toLowerCase()==='.mp4')return serveVideo(req,res,file)
     fs.readFile(file, (err, data) => {
       if (err) { res.writeHead(404).end('not found'); return; }
       res.writeHead(200, { 'Content-Type': types[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' });

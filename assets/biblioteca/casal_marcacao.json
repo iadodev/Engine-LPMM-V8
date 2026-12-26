@@ -1,0 +1,176 @@
+{
+ "id": "casal_marcacao",
+ "nome": "Estacas e linha do terreno",
+ "categoria": "obra",
+ "descricao": "Piquetes com fita vermelha e barbante marcando os 12 × 30 m",
+ "cores": {
+  "principal": "#ffeb3b"
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.07,
+   "altura": 1,
+   "pos": [
+    -5.9,
+    0,
+    -14.8
+   ],
+   "cor": "#8a5a33"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.085,
+   "altura": 0.24,
+   "pos": [
+    -5.9,
+    0.78,
+    -14.8
+   ],
+   "cor": "#e53935"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.07,
+   "altura": 1,
+   "pos": [
+    5.9,
+    0,
+    -14.8
+   ],
+   "cor": "#8a5a33"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.085,
+   "altura": 0.24,
+   "pos": [
+    5.9,
+    0.78,
+    -14.8
+   ],
+   "cor": "#e53935"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.07,
+   "altura": 1,
+   "pos": [
+    -5.9,
+    0,
+    14.8
+   ],
+   "cor": "#8a5a33"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.085,
+   "altura": 0.24,
+   "pos": [
+    -5.9,
+    0.78,
+    14.8
+   ],
+   "cor": "#e53935"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.07,
+   "altura": 1,
+   "pos": [
+    5.9,
+    0,
+    14.8
+   ],
+   "cor": "#8a5a33"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.085,
+   "altura": 0.24,
+   "pos": [
+    5.9,
+    0.78,
+    14.8
+   ],
+   "cor": "#e53935"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.07,
+   "altura": 1,
+   "pos": [
+    -5.9,
+    0,
+    0
+   ],
+   "cor": "#8a5a33"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.085,
+   "altura": 0.24,
+   "pos": [
+    -5.9,
+    0.78,
+    0
+   ],
+   "cor": "#e53935"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.07,
+   "altura": 1,
+   "pos": [
+    5.9,
+    0,
+    0
+   ],
+   "cor": "#8a5a33"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.085,
+   "altura": 0.24,
+   "pos": [
+    5.9,
+    0.78,
+    0
+   ],
+   "cor": "#e53935"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     -5.9,
+     0.82,
+     -14.8
+    ],
+    [
+     5.9,
+     0.82,
+     -14.8
+    ],
+    [
+     5.9,
+     0.82,
+     14.8
+    ],
+    [
+     -5.9,
+     0.82,
+     14.8
+    ],
+    [
+     -5.9,
+     0.82,
+     -14.8
+    ]
+   ],
+   "raio": 0.035,
+   "cor": "$principal",
+   "brilho": 0.4
+  }
+ ]
+}

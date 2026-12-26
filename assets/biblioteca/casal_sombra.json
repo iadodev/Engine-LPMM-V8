@@ -1,0 +1,48 @@
+{
+ "id": "casal_sombra",
+ "nome": "Sombra da casa no pátio",
+ "categoria": "casas",
+ "descricao": "Sombra azulada que a casa faz sobre o pátio (deitada no chão)",
+ "cores": {
+  "principal": "#0b1a3a"
+ },
+ "pecas": [
+  {
+   "forma": "extrusao",
+   "pontos": [
+    [
+     -0.25,
+     2
+    ],
+    [
+     5.65,
+     2
+    ],
+    [
+     5.65,
+     -6.6
+    ],
+    [
+     -0.25,
+     -6.6
+    ]
+   ],
+   "profundidade": 0.01,
+   "pos": [
+    0,
+    0.47,
+    0
+   ],
+   "cor": "$principal",
+   "giro": [
+    -90,
+    0,
+    0
+   ],
+   "opacidade": 0.5
+  }
+ ],
+ "ancoragem": {
+  "yMin": 0.465
+ }
+}

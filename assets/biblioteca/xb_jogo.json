@@ -1,0 +1,117 @@
+{
+ "id": "xb_jogo",
+ "nome": "Caixa de jogo original",
+ "categoria": "objetos",
+ "descricao": "Estojo de jogo gigante de 70 × 100 cm de pé (frente +Z): capa verde com montanha, lombada e selo; base em y=0",
+ "cores": {
+  "principal": "#2e9e4f"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.7,
+    1,
+    0.1
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "#eef2f3"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.62,
+    0.78,
+    0.012
+   ],
+   "pos": [
+    0,
+    0.07,
+    0.053
+   ],
+   "cor": "#2a6fb8"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.62,
+    0.1,
+    0.014
+   ],
+   "pos": [
+    0,
+    0.88,
+    0.053
+   ],
+   "cor": "#5fbf3f"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.62,
+    0.4,
+    0.008
+   ],
+   "pos": [
+    0,
+    0.1,
+    0.064
+   ],
+   "cor": "#3b8f4a"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.24,
+    0.24,
+    0.006
+   ],
+   "pos": [
+    -0.0151,
+    0.4151,
+    0.062
+   ],
+   "cor": "#8d9aa6",
+   "giro": [
+    0,
+    0,
+    45
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.07,
+   "pos": [
+    0.17,
+    0.72,
+    0.062
+   ],
+   "cor": "#ffd54f",
+   "achatar": [
+    1,
+    1,
+    0.15
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.11,
+   "altura": 0.03,
+   "pos": [
+    0.19,
+    0.19,
+    0.06
+   ],
+   "cor": "#2e9e4f",
+   "giro": [
+    90,
+    0,
+    0
+   ]
+  }
+ ]
+}

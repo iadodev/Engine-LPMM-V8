@@ -123,6 +123,7 @@ pub struct ConfigPos {
     pub bokeh: bool,
     pub grao: f32,
     pub ssr: bool, // V7.2: reflexos em espaco de tela (so V7 + maxima)
+    pub cinema: bool, // V8 visual.cinema: foco pela lente e cor de filme
 }
 
 impl ConfigPos {
@@ -153,7 +154,7 @@ impl ConfigPos {
             self.qualidade,
             self.perfil.as_deref().unwrap_or("nenhum"),
             self.amostras_msaa,
-            if self.bokeh { "bokeh ligado" } else { "sem bokeh" },
+            if self.cinema { "foco de cinema" } else if self.bokeh { "bokeh ligado" } else { "sem bokeh" },
             if self.grao > 0.0 {
                 format!("grao {}", self.grao)
             } else {
@@ -244,7 +245,11 @@ pub fn config_do_manifesto(manifesto: &Valor) -> ConfigPos {
     let ssr = qualidade == "maxima"
         && versao >= 7.0
         && std::env::var("MM_RUST_SSR").map(|v| v.trim() != "0").unwrap_or(true);
+    let cinema = versao >= 8.0
+        && qualidade != "basica"
+        && sb.and_then(|s| s.get("cinema")).and_then(|v| v.as_bool()).unwrap_or(false);
     ConfigPos {
+        cinema,
         ssr,
         qualidade,
         perfil,
@@ -255,7 +260,7 @@ pub fn config_do_manifesto(manifesto: &Valor) -> ConfigPos {
         reduzir_ao_bruto: versao >= 7.0 && qualidade == "maxima",
         bloom_em_cores: versao >= 7.0,
         // palco.js: o bokeh so existe dentro do composer (nao na basica)
-        bokeh: qualidade != "basica" && profundidade,
+        bokeh: qualidade != "basica" && (profundidade || cinema),
         grao,
     }
 }
@@ -656,8 +661,21 @@ fn fs_gtao(s: SaidaFs) -> @location(0) vec4<f32> {{
 }
 
 // Denoise de Poisson do three (PoissonDenoiseShader), amostras geradas.
-fn shader_denoise() -> String {
-    let amostras: Vec<String> = amostras_poisson()
+// V8: o ruido do GTAO e um ladrilho de 5x5; a media dos 5x5 vizinhos o cancela
+// por inteiro. O Poisson girado deixava redemoinhos nas paredes lisas.
+fn shader_denoise(v8: bool) -> String {
+    let pontos: Vec<(f32, f32, f32)> = if v8 {
+        (0..25).filter(|i| *i != 12).map(|i| ((i % 5 - 2) as f32, (i / 5 - 2) as f32, 0.0)).collect()
+    } else {
+        amostras_poisson().to_vec()
+    };
+    let total = pontos.len();
+    let desloca = if v8 {
+        "amostra.xy / vec2<f32>(textureDimensions(t_ao))"
+    } else {
+        "rotacao * (amostra.xy * (1.0 + amostra.z * (u.phis.w - 1.0)) / u.resolucao.xy)"
+    };
+    let amostras: Vec<String> = pontos
         .iter()
         .map(|(x, y, z)| format!("vec3<f32>({x:.7}, {y:.7}, {z:.7})"))
         .collect();
@@ -674,7 +692,7 @@ struct UniformeDenoise {{
 @group(0) @binding(3) var t_profundidade: texture_depth_2d;
 @group(0) @binding(4) var t_ruido: texture_2d<f32>;
 @group(0) @binding(5) var amostragem: sampler;
-const DISCO: array<vec3<f32>, 16> = array<vec3<f32>, 16>({});
+const DISCO: array<vec3<f32>, {total}> = array<vec3<f32>, {total}>({});
 
 fn view_z(profundidade: f32) -> f32 {{
     return -u.proj.z * u.proj.w / (profundidade * (u.proj.z - u.proj.w) + u.proj.w);
@@ -705,9 +723,9 @@ fn fs_denoise(s: SaidaFs) -> @location(0) vec4<f32> {{
     let rotacao = mat2x2<f32>(vetor_ruido.x, -vetor_ruido.y, vetor_ruido.x, vetor_ruido.y);
     var peso_total = 1.0;
     var denoised = centro;
-    for (var i = 0; i < 16; i++) {{
+    for (var i = 0; i < {total}; i++) {{
         let amostra = DISCO[i];
-        let desloca = rotacao * (amostra.xy * (1.0 + amostra.z * (u.phis.w - 1.0)) / u.resolucao.xy);
+        let desloca = {desloca};
         let uv_amostra = s.uv + desloca;
         let pixel_amostra = pixel_de(uv_amostra);
         let cor_amostra = textureSampleLevel(t_ao, amostragem, uv_amostra, 0.0).rrr;
@@ -758,7 +776,7 @@ fn fs_copia(s: SaidaFs) -> @location(0) vec4<f32> {
 // Bloom: high-pass de luminancia, blur gaussiano separavel e composicao
 // dos 5 mips (UnrealBloomPass do three).
 const SHADER_BLOOM_CLARO: &str = r#"
-struct UniformeClaro { params: vec4<f32> }; // x: limiar, y: largura suave
+struct UniformeClaro { params: vec4<f32> }; // x: limiar, y: largura suave, w: 1 = so o excesso do limiar (V7)
 @group(0) @binding(0) var<uniform> u: UniformeClaro;
 @group(0) @binding(1) var t_cor: texture_2d<f32>;
 @group(0) @binding(2) var amostragem: sampler;
@@ -767,7 +785,10 @@ fn fs_claro(s: SaidaFs) -> @location(0) vec4<f32> {
     let texel = textureSampleLevel(t_cor, amostragem, s.uv, 0.0);
     let v = dot(texel.rgb, vec3<f32>(0.2126, 0.7152, 0.0722));
     let alfa = smoothstep(u.params.x, u.params.x + u.params.y, v);
-    return mix(vec4<f32>(0.0), texel, alfa);
+    // V7: espalha so o que passa do limiar. Com o valor inteiro, parede clara
+    // iluminada (1,3 a 1,5 na tela toda) virava neblina na qualidade alta.
+    let ganho = mix(1.0, max(v - u.params.x, 0.0) / max(v, 1e-4), u.params.w);
+    return mix(vec4<f32>(0.0), texel, alfa) * ganho;
 }
 "#;
 
@@ -820,6 +841,65 @@ fn fs_composicao(s: SaidaFs) -> @location(0) vec4<f32> {
 "#;
 
 // Bokeh: 41 taps do BokehShader do three (aneis 1/0,9/0,7/0,4).
+/// Foco pela lente: quanto mais fechado o plano, mais o fundo desfoca (como na camera de verdade).
+/// Devolve (meia faixa nitida em metros, desfoque maximo em fracao da altura).
+pub fn lente_de_cinema(p: &ParamsQuadro) -> (f32, f32) {
+    let largura = 2.0 * p.foco * (p.fov_graus.to_radians() * 0.5).tan() * p.aspecto;
+    ((largura * 0.6).max(0.9), (0.011 / largura.max(0.1)).clamp(0.0008, 0.0044))
+}
+
+/// Foco de cinema (V8). Mesmos bindings do bokeh. params.y = meia faixa nitida, params.z = desfoque maximo.
+/// Espiral de Vogel com a mistura por circulo de confusao: o assunto nitido nao vaza sobre o fundo desfocado.
+/// shortcut: objeto perto demais da lente desfoca so por dentro da silhueta; separar em camadas se um plano pedir.
+fn shader_cinema() -> String {
+    format!(
+        r#"{VS_FS}
+struct UniformeBokeh {{
+    params: vec4<f32>, // x: foco, y: meia faixa nitida (m), z: desfoque max (fracao da altura), w: aspecto
+    proj: vec4<f32>,   // x: near, y: far
+}};
+@group(0) @binding(0) var<uniform> u: UniformeBokeh;
+@group(0) @binding(1) var t_cor: texture_2d<f32>;
+@group(0) @binding(2) var t_profundidade: texture_depth_2d;
+@group(0) @binding(3) var amostragem: sampler;
+const TAPS: i32 = 40;
+
+fn distancia(uv: vec2<f32>) -> f32 {{
+    let tamanho = vec2<f32>(textureDimensions(t_profundidade));
+    let pixel = clamp(vec2<i32>(uv * tamanho), vec2<i32>(0), vec2<i32>(tamanho) - 1);
+    let p = textureLoad(t_profundidade, pixel, 0);
+    return u.proj.x * u.proj.y / (p * (u.proj.x - u.proj.y) + u.proj.y);
+}}
+// circulo de confusao: zero na faixa nitida, tende ao maximo no horizonte
+fn circulo(z: f32) -> f32 {{
+    let fora = max(abs(z - u.params.x) - u.params.y, 0.0);
+    return u.params.z * clamp(1.6 * fora / max(z, 0.1), 0.0, 1.0);
+}}
+
+@fragment
+fn fs_bokeh(s: SaidaFs) -> @location(0) vec4<f32> {{
+    let altura = f32(textureDimensions(t_cor).y);
+    let centro = textureSampleLevel(t_cor, amostragem, s.uv, 0.0).rgb;
+    let z = distancia(s.uv);
+    let raio = circulo(z);
+    if (raio * altura < 0.6) {{ return vec4<f32>(centro, 1.0); }}
+    var soma = centro;
+    for (var i = 1; i <= TAPS; i++) {{
+        let r = sqrt(f32(i) / f32(TAPS)) * raio;
+        let a = f32(i) * 2.39996323;
+        let uv = s.uv + vec2<f32>(cos(a) / u.params.w, sin(a)) * r;
+        let zt = distancia(uv);
+        var ct = circulo(zt);
+        if (zt > z) {{ ct = min(ct, raio * 2.0); }}
+        let m = smoothstep(r - 0.6 / altura, r + 0.6 / altura, ct);
+        soma += mix(soma / f32(i), min(textureSampleLevel(t_cor, amostragem, uv, 0.0).rgb, vec3<f32>(12.0)), m);
+    }}
+    return vec4<f32>(soma / f32(TAPS + 1), 1.0);
+}}
+"#
+    )
+}
+
 fn shader_bokeh() -> String {
     let anel = |escala: f32, pontos: &[(f32, f32)]| -> Vec<String> {
         pontos
@@ -1076,6 +1156,14 @@ fn fs_saida(s: SaidaFs) -> @location(0) vec4<f32> {
         cor = (cor - 0.5) * 1.08 + 0.5;
         let dist = distance(s.uv, vec2<f32>(0.5));
         cor *= 1.0 - 0.18 * smoothstep(0.38, 0.9, dist);
+        if (u.tela.w > 0.5) {
+            // filme: sombra puxa para o azul, luz para o ambar, borda mais escura
+            let luz = clamp(dot(cor, vec3<f32>(0.2126, 0.7152, 0.0722)), 0.0, 1.0);
+            let sombra = (1.0 - luz) * (1.0 - luz);
+            cor += vec3<f32>(-0.022, 0.002, 0.030) * sombra + vec3<f32>(0.030, 0.010, -0.026) * luz * luz;
+            cor = mix(cor, cor * cor * (3.0 - 2.0 * cor), 0.16);
+            cor *= 1.0 - 0.12 * smoothstep(0.30, 0.80, dist);
+        }
     }
     if (u.params.z > 0.0) {
         let pixel = vec2<u32>(s.uv * vec2<f32>(u.params.w, u.tela.x));
@@ -1745,7 +1833,7 @@ impl Pos {
                 device, "pos-gtao", layout_gtao.as_ref().unwrap(), &modulo_gtao,
                 "fs_gtao", wgpu::TextureFormat::R16Float, None,
             ));
-            let modulo_denoise = modulo(device, "pos-denoise", shader_denoise());
+            let modulo_denoise = modulo(device, "pos-denoise", shader_denoise(config.versao >= 8));
             pipeline_denoise = Some(pipeline_fs(
                 device, "pos-denoise", layout_denoise.as_ref().unwrap(), &modulo_denoise,
                 "fs_denoise", wgpu::TextureFormat::R16Float, None,
@@ -1947,7 +2035,10 @@ impl Pos {
                     entrada_amostragem(3),
                 ],
             ));
-            let modulo_bokeh = modulo(device, "pos-bokeh", shader_bokeh());
+            let modulo_bokeh = modulo(
+                device, "pos-bokeh",
+                if config.cinema { shader_cinema() } else { shader_bokeh() },
+            );
             pipeline_bokeh = Some(pipeline_fs(
                 device, "pos-bokeh", layout_bokeh.as_ref().unwrap(), &modulo_bokeh,
                 "fs_bokeh", wgpu::TextureFormat::Rgba16Float, None,
@@ -2162,7 +2253,7 @@ impl Pos {
                         bloom.limiar,
                         BLOOM_LARGURA_SUAVE,
                         if claro_fundido { GTAO_INTENSIDADE } else { 0.0 },
-                        0.0,
+                        if self.config.versao >= 7 { 1.0 } else { 0.0 },
                     ]),
                 );
                 let mut entradas = vec![
@@ -2476,10 +2567,14 @@ impl Pos {
                 &mut self.uniforme_bokeh,
                 device,
                 queue,
-                &bytes_f32(&[
+                &bytes_f32(&if self.config.cinema {
+                    let (margem, desfoque) = lente_de_cinema(params);
+                    [params.foco, margem, desfoque, params.aspecto,
+                     params.near, params.far, 0.0, 0.0]
+                } else { [
                     params.foco, BOKEH_ABERTURA, BOKEH_DESFOQUE_MAX, params.aspecto,
                     params.near, params.far, 0.0, 0.0,
-                ]),
+                ] }),
                 |buffer| grupo(
                     device,
                     &layout_bokeh,
@@ -2514,7 +2609,7 @@ impl Pos {
                     0.0
                 },
                 if fundir && self.config.bloom.is_some() { 1.0 } else { 0.0 },
-                0.0,
+                if self.config.cinema { 1.0 } else { 0.0 }, // tela.w: cor de filme
             ]);
             dados.extend_from_slice(&params.semente_grao.to_le_bytes());
             dados.extend_from_slice(&[0u8; 12]); // alinhamento do uniforme
@@ -2859,7 +2954,12 @@ mod testes {
         assert!(shader_gtao(10).contains("AMOSTRAS: i32 = 10"));
         assert!(shader_gtao(16).contains("PASSOS: i32 = (AMOSTRAS + DIRECOES - 1) / DIRECOES"));
         assert!(shader_bokeh().contains("cor /= 41.0"));
-        assert!(shader_denoise().contains("array<vec3<f32>, 16>"));
+        // cinema: so V8, liga o foco sozinho e nao funde a saida
+        let c = config(r#"{"storyboard":{"versao":8,"perfil":"alto","cinema":true}}"#);
+        assert!(c.cinema && c.bokeh);
+        let c = config(r#"{"storyboard":{"versao":7,"perfil":"alto","cinema":true}}"#);
+        assert!(!c.cinema && !c.bokeh);
+        assert!(shader_denoise(false).contains("array<vec3<f32>, 16>"));
     }
 
     #[test]
@@ -2894,6 +2994,8 @@ mod testes {
         let claro = shader_claro_fundido();
         assert!(claro.contains("@binding(3) var t_ao"), "{claro}");
         assert!(claro.contains("texel_bruto.rgb * mix"), "{claro}");
+        // V7: so o excesso do limiar entra no bloom (params.w liga; V1-V6 com 0 = saida congelada)
+        assert!(claro.contains("max(v - u.params.x, 0.0) / max(v, 1e-4), u.params.w)"), "{claro}");
     }
 
     #[test]
@@ -2903,12 +3005,14 @@ mod testes {
             ("cena-pos", SHADER_CENA_POS.to_string()),
             ("gtao-10", shader_gtao(10)),
             ("gtao-16", shader_gtao(16)),
-            ("denoise", shader_denoise()),
+            ("denoise", shader_denoise(false)),
+            ("denoise-v8", shader_denoise(true)),
             ("mistura-ao", format!("{VS_FS}{SHADER_MISTURA_AO}")),
             ("bloom-claro", format!("{VS_FS}{SHADER_BLOOM_CLARO}")),
             ("bloom-blur", format!("{VS_FS}{SHADER_BLOOM_BLUR}")),
             ("bloom-composicao", format!("{VS_FS}{SHADER_BLOOM_COMPOSICAO}")),
             ("bokeh", shader_bokeh()),
+            ("cinema", shader_cinema()),
             ("saida", format!("{VS_FS}{SHADER_SAIDA}")),
             ("saida-fundida", format!("{VS_FS}{}", shader_saida_fundida())),
             ("bloom-claro-fundido", format!("{VS_FS}{}", shader_claro_fundido())),

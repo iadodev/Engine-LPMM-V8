@@ -1,0 +1,269 @@
+{
+ "id": "pastel_nata",
+ "nome": "Pastel de nata",
+ "categoria": "alimentos",
+ "descricao": "Pastel de nata com massa folhada, creme amarelo queimado (8 cm)",
+ "cores": {
+  "principal": "#c98a3f"
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.028,
+   "altura": 0.03,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.04
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.033,
+   "altura": 0.006,
+   "pos": [
+    0,
+    0.028,
+    0
+   ],
+   "cor": "#f7d24a"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.0081,
+   "pos": [
+    0.012,
+    0.034,
+    0.0026
+   ],
+   "cor": "#8a4a1c",
+   "achatar": [
+    1,
+    0.25,
+    1
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.0103,
+   "pos": [
+    0.0129,
+    0.034,
+    0.0099
+   ],
+   "cor": "#8a4a1c",
+   "achatar": [
+    1,
+    0.25,
+    1
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.0078,
+   "pos": [
+    -0.0156,
+    0.034,
+    -0.016
+   ],
+   "cor": "#8a4a1c",
+   "achatar": [
+    1,
+    0.25,
+    1
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.0089,
+   "pos": [
+    0.0173,
+    0.034,
+    0.0155
+   ],
+   "cor": "#8a4a1c",
+   "achatar": [
+    1,
+    0.25,
+    1
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.0088,
+   "pos": [
+    0.0074,
+    0.034,
+    -0.01
+   ],
+   "cor": "#8a4a1c",
+   "achatar": [
+    1,
+    0.25,
+    1
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.008,
+   "pos": [
+    0.038,
+    0.03,
+    0
+   ],
+   "cor": "#e0a457"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.008,
+   "pos": [
+    0.0351,
+    0.03,
+    0.0145
+   ],
+   "cor": "#e0a457"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.008,
+   "pos": [
+    0.0269,
+    0.03,
+    0.0269
+   ],
+   "cor": "#e0a457"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.008,
+   "pos": [
+    0.0145,
+    0.03,
+    0.0351
+   ],
+   "cor": "#e0a457"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.008,
+   "pos": [
+    0,
+    0.03,
+    0.038
+   ],
+   "cor": "#e0a457"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.008,
+   "pos": [
+    -0.0145,
+    0.03,
+    0.0351
+   ],
+   "cor": "#e0a457"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.008,
+   "pos": [
+    -0.0269,
+    0.03,
+    0.0269
+   ],
+   "cor": "#e0a457"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.008,
+   "pos": [
+    -0.0351,
+    0.03,
+    0.0145
+   ],
+   "cor": "#e0a457"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.008,
+   "pos": [
+    -0.038,
+    0.03,
+    0
+   ],
+   "cor": "#e0a457"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.008,
+   "pos": [
+    -0.0351,
+    0.03,
+    -0.0145
+   ],
+   "cor": "#e0a457"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.008,
+   "pos": [
+    -0.0269,
+    0.03,
+    -0.0269
+   ],
+   "cor": "#e0a457"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.008,
+   "pos": [
+    -0.0145,
+    0.03,
+    -0.0351
+   ],
+   "cor": "#e0a457"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.008,
+   "pos": [
+    0,
+    0.03,
+    -0.038
+   ],
+   "cor": "#e0a457"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.008,
+   "pos": [
+    0.0145,
+    0.03,
+    -0.0351
+   ],
+   "cor": "#e0a457"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.008,
+   "pos": [
+    0.0269,
+    0.03,
+    -0.0269
+   ],
+   "cor": "#e0a457"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.008,
+   "pos": [
+    0.0351,
+    0.03,
+    -0.0145
+   ],
+   "cor": "#e0a457"
+  }
+ ]
+}

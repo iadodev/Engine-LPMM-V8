@@ -1,0 +1,218 @@
+{
+ "id": "documento_retorno",
+ "nome": "Documento de viagem",
+ "categoria": "objetos",
+ "descricao": "Folha de 0,62 × 0,86 m de pé (centro na origem, frente +Z): faixa verde e amarela, brasão, foto, linhas e espaço para carimbo",
+ "cores": {
+  "principal": "#fffdf4"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.62,
+    0.86,
+    0.012
+   ],
+   "pos": [
+    0,
+    -0.43,
+    0
+   ],
+   "cor": "$principal",
+   "arredondar": 0.004
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.62,
+    0.11,
+    0.006
+   ],
+   "pos": [
+    0,
+    0.32,
+    0.008
+   ],
+   "cor": "#009b3a"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.62,
+    0.02,
+    0.006
+   ],
+   "pos": [
+    0,
+    0.3,
+    0.008
+   ],
+   "cor": "#fedf00"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.04,
+   "altura": 0.006,
+   "pos": [
+    0,
+    0.375,
+    0.01
+   ],
+   "cor": "#fedf00",
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "lados": 20
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.022,
+   "altura": 0.005,
+   "pos": [
+    0,
+    0.375,
+    0.015
+   ],
+   "cor": "#002776",
+   "giro": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.46,
+    0.026,
+    0.005
+   ],
+   "pos": [
+    0,
+    0.249,
+    0.008
+   ],
+   "cor": "#37474f"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.34,
+    0.018,
+    0.005
+   ],
+   "pos": [
+    0,
+    0.213,
+    0.008
+   ],
+   "cor": "#607d8b"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.17,
+    0.22,
+    0.006
+   ],
+   "pos": [
+    -0.19,
+    -0.05,
+    0.008
+   ],
+   "cor": "#b3e5fc"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.05,
+   "pos": [
+    -0.19,
+    0.085,
+    0.012
+   ],
+   "cor": "#e0ae74",
+   "achatar": [
+    1,
+    1.1,
+    0.3
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.052,
+   "pos": [
+    -0.19,
+    0.115,
+    0.013
+   ],
+   "cor": "#8e3ff0",
+   "achatar": [
+    1,
+    0.6,
+    0.3
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.12,
+    0.07,
+    0.006
+   ],
+   "pos": [
+    -0.19,
+    -0.045,
+    0.012
+   ],
+   "cor": "#1fb39c",
+   "arredondar": 0.002
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.34,
+    0.012,
+    0.004
+   ],
+   "pos": [
+    0.1,
+    -0.026,
+    0.008
+   ],
+   "cor": "#90a4ae",
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0,
+     0.05,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.5,
+    0.012,
+    0.004
+   ],
+   "pos": [
+    0,
+    -0.346,
+    0.008
+   ],
+   "cor": "#b0bec5",
+   "repetir": {
+    "n": 5,
+    "passo": [
+     0,
+     0.05,
+     0
+    ]
+   }
+  }
+ ]
+}

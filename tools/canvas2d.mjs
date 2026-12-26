@@ -442,7 +442,7 @@ function cobertura(poligonos, largura, altura) {
       if (x1 > maxX) maxX = x1;
       if (y1 < minY) minY = y1;
       if (y1 > maxY) maxY = y1;
-      if (y1 !== y2) arestas.push([x1, y1, x2, y2, arestas.length, Math.min(y1, y2), Math.max(y1, y2)]);
+      if (y1 !== y2) arestas.push([x1, y1, x2, y2, arestas.length, Math.min(y1, y2), Math.max(y1, y2), 0]);
     }
   }
   const x0 = Math.max(0, Math.floor(minX));
@@ -493,10 +493,6 @@ function cobertura(poligonos, largura, altura) {
   const ordenadas = [...arestas].sort((a, b) => a[5] - b[5]);
   let proxima = 0;
   const ativas = [];
-  // cruzamentos reaproveitados entre sub-linhas (antes: array novo +
-  // filter novo a cada sub-linha; valores e ordem de soma identicos)
-  const cruzamentos = [];
-  const poolCruzamentos = [];
   for (let linha = y0; linha < y1; linha++) {
     for (let s = 0; s < SUB; s++) {
       const y = linha + (s + 0.5) / SUB;
@@ -511,25 +507,22 @@ function cobertura(poligonos, largura, altura) {
         ativas.length = vivas;
       }
       if (!ativas.length) continue;
-      cruzamentos.length = 0;
-      for (const [ex1, ey1, ex2, ey2, ordem] of ativas) {
-        let cruzamento = poolCruzamentos[cruzamentos.length];
-        if (!cruzamento) {
-          cruzamento = [0, 0, 0];
-          poolCruzamentos.push(cruzamento);
-        }
-        cruzamento[0] = ex1 + ((y - ey1) / (ey2 - ey1)) * (ex2 - ex1);
-        cruzamento[1] = ey2 > ey1 ? 1 : -1;
-        cruzamento[2] = ordem;
-        cruzamentos.push(cruzamento);
+      // as ativas ficam ordenadas pelo cruzamento: de uma sub-linha para a outra quase não trocam de lugar, e a
+      // ordenação por inserção (x, depois ordem: a mesma ordem total) sai bem mais barata que um sort por sub-linha
+      for (let i = 0; i < ativas.length; i++) {
+        const a = ativas[i];
+        const x = a[0] + ((y - a[1]) / (a[3] - a[1])) * (a[2] - a[0]);
+        a[7] = x;
+        let j = i - 1;
+        for (; j >= 0 && (ativas[j][7] > x || (ativas[j][7] === x && ativas[j][4] > a[4])); j--) ativas[j + 1] = ativas[j];
+        ativas[j + 1] = a;
       }
-      cruzamentos.sort((a, b) => (a[0] - b[0]) || (a[2] - b[2]));
       let enrolamento = 0;
-      for (let i = 0; i < cruzamentos.length - 1; i++) {
-        enrolamento += cruzamentos[i][1];
+      for (let i = 0; i < ativas.length - 1; i++) {
+        enrolamento += ativas[i][3] > ativas[i][1] ? 1 : -1;
         if (enrolamento === 0) continue;
-        const xa = Math.max(x0, cruzamentos[i][0]);
-        const xb = Math.min(x1, cruzamentos[i + 1][0]);
+        const xa = Math.max(x0, ativas[i][7]);
+        const xb = Math.min(x1, ativas[i + 1][7]);
         if (xb <= xa) continue;
         const base = (linha - y0) * w - x0;
         const primeiro = Math.floor(xa);

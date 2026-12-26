@@ -19,6 +19,7 @@
 import * as THREE from 'three';
 import { makeScenery, compartilhar } from '../assets/index.js';
 import { placaTexto } from '../assets/scenery/texto.js';
+import { temTelha, telhas } from '../assets/scenery/kit.js';
 import { plantar } from './vegetacao.js';
 import { estadoSemaforo } from './vida.js';
 import { semente } from './util.js';
@@ -347,6 +348,10 @@ function casaBarata(J, x, z, w, d, andares, giro, rnd, y0 = Y_CALCADA) {
   B.quad(p3(A, yb), p3(Bq, yb), p3(r2, yt), p3(r1, yt), t, [s, 1, c]);
   B.quad(p3(C, yb), p3(D, yb), p3(r1, yt), p3(r2, yt), t, [-s, 1, -c]);
   B.triN(p3(Bq, yb), p3(C, yb), p3(r2, yt), t, [c, 1, -s]); B.triN(p3(D, yb), p3(A, yb), p3(r1, yt), t, [-c, 1, s]);
+  if (Math.hypot(x, z) < 70 && temTelha(t)) { // V8: telha a telha só nas casas que a câmera alcança
+    const [a, b, cc, dd, m, n] = [p3(A, yb), p3(Bq, yb), p3(C, yb), p3(D, yb), p3(r1, yt), p3(r2, yt)]; const base = new THREE.Color(t); const tons = {};
+    telhas([[a, b, n, m], [cc, dd, m, n], [b, cc, n, n], [dd, a, m, m]], [[m, n], [a, m], [dd, m], [b, n], [cc, n]], (tom, p, q, v) => B.tri(p, q, v, tons[Math.round(tom * 12)] ??= `#${base.clone().multiplyScalar(Math.round(tom * 12) / 12).getHexString()}`));
+  }
   B.quad(p3(A, yb), p3(Bq, yb), p3(C, yb), p3(D, yb), '#6d4c41', [0, -1, 0]);
   return { x, z, w, d, h: yt - y0, giro };
 }

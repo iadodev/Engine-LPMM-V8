@@ -1,4 +1,5 @@
 {
+ "ancoragem": {"origem": "nível do mar", "yMin": -0.036},
  "id": "espuma_mar",
  "nome": "Linha de espuma da onda",
  "categoria": "natureza",

@@ -1,0 +1,224 @@
+{
+ "id": "casal_paredes_baixas",
+ "nome": "Paredes em corte da casa em L",
+ "categoria": "casas",
+ "descricao": "A casa por dentro: paredes cortadas a 1,1 m e divisórias dos quartos",
+ "cores": {
+  "principal": "#f4efe6"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    11.58,
+    1.1,
+    0.18
+   ],
+   "pos": [
+    0,
+    0.1,
+    -7.5
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.18,
+    1.1,
+    15
+   ],
+   "pos": [
+    -5.7,
+    0.1,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    5.58,
+    1.1,
+    0.18
+   ],
+   "pos": [
+    -3,
+    0.1,
+    7.5
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.18,
+    1.1,
+    9.6
+   ],
+   "pos": [
+    -0.3,
+    0.1,
+    2.7
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    6,
+    1.1,
+    0.18
+   ],
+   "pos": [
+    2.7,
+    0.1,
+    -2.1
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.18,
+    1.1,
+    5.4
+   ],
+   "pos": [
+    5.7,
+    0.1,
+    -4.8
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    11.6,
+    0.05,
+    0.2
+   ],
+   "pos": [
+    0,
+    1.195,
+    -7.5
+   ],
+   "cor": "#5d4037"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.2,
+    0.05,
+    15.02
+   ],
+   "pos": [
+    -5.7,
+    1.195,
+    0
+   ],
+   "cor": "#5d4037"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    5.6,
+    0.05,
+    0.2
+   ],
+   "pos": [
+    -3,
+    1.195,
+    7.5
+   ],
+   "cor": "#5d4037"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.2,
+    0.05,
+    9.62
+   ],
+   "pos": [
+    -0.3,
+    1.195,
+    2.7
+   ],
+   "cor": "#5d4037"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    6.02,
+    0.05,
+    0.2
+   ],
+   "pos": [
+    2.7,
+    1.195,
+    -2.1
+   ],
+   "cor": "#5d4037"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.2,
+    0.05,
+    5.42
+   ],
+   "pos": [
+    5.7,
+    1.195,
+    -4.8
+   ],
+   "cor": "#5d4037"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    3.4,
+    1.1,
+    0.14
+   ],
+   "pos": [
+    -4,
+    0.1,
+    -2.1
+   ],
+   "cor": "#e8ddc8"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    3.4,
+    1.1,
+    0.14
+   ],
+   "pos": [
+    -4,
+    0.1,
+    2.5
+   ],
+   "cor": "#e8ddc8"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.14,
+    1.1,
+    0.14
+   ],
+   "pos": [
+    -3,
+    0.1,
+    -4.9
+   ],
+   "cor": "#e8ddc8"
+  }
+ ],
+ "ancoragem": {
+  "yMin": 0.1
+ }
+}

@@ -10,7 +10,7 @@
 
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { register, SCENERY, MODELOS_V7, rbox } from './kit.js';
+import { register, SCENERY, MODELOS_V7, rbox, versaoDoCenario } from './kit.js';
 import { compartilhar } from '../characters/helpers.js';
 import { placaTexto } from './texto.js';
 import { prepararPodaV72 } from '../../engine/vegetacao_v72.js';
@@ -280,6 +280,8 @@ function banco(m, { x, z, piso, cor, larg = 0.56, lugares = 1, enc = 12, cabeca 
     }
   });
 }
+// pega das mãos no aro (esquerda, direita), na posição "dez e dez"
+const maosNoAro = (x, y, z, raio, incl) => [1, -1].map((s) => [x + s * raio * 0.9, y + raio * 0.436 * Math.cos(incl), z + raio * 0.436 * Math.sin(incl)]);
 function volante(m, x, y, z, raio, incl, cor = '#1f2226') {
   m.com(matriz(x, y, z, incl), () => {
     m.add('fosco', new THREE.TorusGeometry(raio, 0.024, 5, 16), cor);
@@ -335,7 +337,7 @@ function prepararCarro(o) {
   c.assentos = [];
   for (const f of c.fileiras) {
     const pos = f.lugares || (f.tipo === 'frente' ? [c.xs, -c.xs] : f.n === 2 ? [0.42, -0.42] : [0.5, 0, -0.5]);
-    pos.forEach((x, i) => c.assentos.push({ pos: [x, c.piso, f.z], giro: 0, altura: ALTURA_ASSENTO, borda: 0.35, tipo: 'banco_carro', nome: f.tipo === 'frente' ? (i ? 'passageiro' : 'motorista') : `fileira${c.fileiras.indexOf(f) + 1}_${i + 1}`, ...(f.tipo === 'frente' && !i ? { motorista: true } : {}) }));
+    pos.forEach((x, i) => c.assentos.push({ pos: [x, c.piso, f.z], giro: 0, altura: ALTURA_ASSENTO, borda: 0.35, tipo: 'banco_carro', nome: f.tipo === 'frente' ? (i ? 'passageiro' : 'motorista') : `fileira${c.fileiras.indexOf(f) + 1}_${i + 1}`, ...(f.tipo === 'frente' && !i ? { motorista: true, maos: maosNoAro(x, c.piso + 0.815, f.z + 0.47, 0.18, -0.45) } : {}) }));
   }
   return c;
 }
@@ -969,7 +971,7 @@ function fazerOnibus(g, p, o) {
   // ---------- assentos (sempre os mesmos para o mesmo tipo) ----------
   const assentos = [];
   const novo = (x, y, z, nome, extra = {}) => assentos.push({ pos: [x, y, z], giro: 0, altura: ALTURA_ASSENTO, borda: 0.27, tipo: 'banco_carro', nome, ...extra });
-  novo(0.72, piso, zMot, 'motorista', { motorista: true, borda: 0.35 });
+  novo(0.72, piso, zMot, 'motorista', { motorista: true, borda: 0.35, maos: maosNoAro(0.72, piso + 0.74, zMot + 0.46, 0.25, 1.08) });
   if (urbano) novo(0.82, yPodT, zCob, 'cobrador', { giro: -90, borda: 0.35 });
   const caixas = urbano ? [eT] : [eF, eT];
   const podioBanco = !dois;
@@ -1336,7 +1338,7 @@ function cfgCabine(o = {}) {
     L: Lc, W: 2.45, r: 0.52, lw: 0.32, sol: 0.74, piso: 1.22, cint: 1.88, teto: 3.05, ombro: 0.05, tumble: 3 * DEG,
     zPara: Lc / 2 - 0.12, zTopo: Lc / 2 - 0.32, zFimTeto: -Lc / 2 + 0.04, zVigia: -Lc / 2 + 0.05,
     frente: [[Lc / 2, 0.74], [Lc / 2, 1.72], [Lc / 2 - 0.05, 1.84], [Lc / 2 - 0.12, 1.88]], traseira: [[-Lc / 2 + 0.05, 1.88], [-Lc / 2 + 0.05, 0.74]],
-    eixos: [Lc / 2 - 0.85], colunas: o.colunas || [], fileiras: o.fileiras || [{ tipo: 'frente', z: Lc / 2 - 1.12 }], xs: 0.55, semVigia: true,
+    eixos: [Lc / 2 - (versaoDoCenario() >= 8 ? 1.42 : 0.85)], colunas: o.colunas || [], fileiras: o.fileiras || [{ tipo: 'frente', z: Lc / 2 - 1.12 }], xs: 0.55, semVigia: true,
     frisos: [Lc / 2 - 0.2, -Lc / 2 + 0.25], macanetas: [-Lc / 2 + 0.45], painelDist: 0.6, semConsole: true, yFarol: 0.98, fimCabine: -Lc / 2 + 0.2,
     quadro: 0.08, ...o,
   };
@@ -1346,11 +1348,18 @@ function fazerCaminhao(g, p, { L = 10, corCab, carga, chave, cab = {}, eixosT = 
   const c = prepararCarro(cfg);
   const zCab = L / 2 - c.L / 2;
   const eT = eixosT || [-L / 2 + 2.3, -L / 2 + 3.55];
-  corpo(g, `caminhao|${chave}|${corCab}|${JSON.stringify(p)}`, (m) => {
+  const v8 = versaoDoCenario() >= 8; const zEstribo = c.L / 2 - 0.62;
+  corpo(g, `caminhao|${chave}|${corCab}|${v8}|${JSON.stringify(p)}`, (m) => {
     m.com(matriz(0, 0, zCab), () => {
       desenharCarro(m, c, corCab);
       // degraus, para-sol, luzes do teto, defletor
-      m.espelhado(() => { m.caixa('fosco', '#3a3f46', 0.3, 0.05, 0.5, c.W / 2 - 0.1, 0.55, c.L / 2 - 0.85 + 0.75); m.caixa('fosco', '#3a3f46', 0.3, 0.05, 0.5, c.W / 2 - 0.1, 0.95, c.L / 2 - 0.85 + 0.75); });
+      if (v8) m.espelhado(() => {
+        for (const y of [0.38, 0.78]) { m.caixa('fosco', '#3a3f46', 0.32, 0.05, 0.46, c.W / 2 - 0.08, y, zEstribo, 0, 0, 0, 0.01); m.caixa('fosco', '#8d949c', 0.05, 0.012, 0.42, c.W / 2 + 0.03, y + 0.03, zEstribo); }
+        for (const s of [-0.21, 0.21]) m.caixa('fosco', '#24272c', 0.05, 0.5, 0.03, c.W / 2 - 0.2, 0.58, zEstribo + s);
+        m.cil('fosco', '#cfd4da', 0.017, 0.017, 1.0, c.W / 2 + 0.035, 1.75, c.L / 2 - 0.3, 0, 0, 0, 8); // pega-mão
+        for (const y of [1.27, 2.23]) m.caixa('fosco', '#cfd4da', 0.06, 0.03, 0.03, c.W / 2 + 0.01, y, c.L / 2 - 0.3);
+      });
+      else m.espelhado(() => { m.caixa('fosco', '#3a3f46', 0.3, 0.05, 0.5, c.W / 2 - 0.1, 0.55, c.L / 2 - 0.85 + 0.75); m.caixa('fosco', '#3a3f46', 0.3, 0.05, 0.5, c.W / 2 - 0.1, 0.95, c.L / 2 - 0.85 + 0.75); });
       m.caixa('pintura', corCab, c.W - 0.1, 0.06, 0.25, 0, c.teto + 0.02, c.zTopo + 0.12, 0.2, 0, 0, 0.02);
       for (const x of [-0.6, -0.3, 0, 0.3, 0.6]) m.caixa('fosco', '#f5a623', 0.1, 0.05, 0.06, x, c.teto + 0.03, c.zTopo + 0.18);
       m.espelhado(() => {
@@ -1374,7 +1383,8 @@ function fazerCaminhao(g, p, { L = 10, corCab, carga, chave, cab = {}, eixosT = 
   for (const s of [-1, 1]) farol(g, 0.36, 0.16, 0.06, s * (c.W / 2 - 0.36), c.yFarol, L / 2 + 0.012);
   for (const s of [-1, 1]) roda(g, s * (c.W / 2 - 0.22), c.r, zCab + c.eixos[0], c.r, 0.32);
   for (const e of eT) for (const s of [-1, 1]) roda(g, s * (c.W / 2 - 0.36), c.r, e, c.r, 0.28, true);
-  g.userData.assentos = c.assentos.map((a) => ({ ...a, pos: [a.pos[0], a.pos[1], a.pos[2] + zCab] }));
+  g.userData.assentos = c.assentos.map((a) => ({ ...a, pos: [a.pos[0], a.pos[1], a.pos[2] + zCab], ...(a.maos ? { maos: a.maos.map(([x, y, z]) => [x, y, z + zCab]) } : {}),
+    ...(v8 && a.pos[2] > c.L / 2 - 1.3 ? { subida: { x: c.W / 2 - 0.04, z: zEstribo + zCab, degraus: [0.405, 0.805], pega: [c.W / 2 + 0.035, [1.4, 2.05], c.L / 2 - 0.3 + zCab] } } : {}) }));
   g.userData.interiorV7 = true;
   depois?.(g, c, zCab);
   return { c, zCab };
@@ -1391,6 +1401,19 @@ const cargaBau = (cor, faixa) => (m, c, zCab) => {
   for (const s of [-1, 1]) { m.cil('fosco', '#9aa1a9', 0.02, 0.02, y1 - y0 - 0.4, s * 0.4, (y0 + y1) / 2 + 0.05, z1 - 0.02, 0, 0, 0, 6); m.caixa('fosco', '#9aa1a9', 0.1, 0.04, 0.05, s * 0.3, 2.0, z1 - 0.03); }
 };
 MODELOS_V7.caminhao_bau = (g, p) => fazerCaminhao(g, p, { corCab: '#eceff1', chave: 'bau', desenharCarga: cargaBau('#eceff1', '#1e88e5') });
+// prancha com travas e um contêiner de 20 pés em cima ("carga": false deixa só a prancha, com o piso em y = 1,12)
+const CARGA_CONTEINER = { z: -1.1, y: 1.12 };
+MODELOS_V7.caminhao_conteiner = (g, p) => fazerCaminhao(g, p, {
+  corCab: p.cor || '#d32f2f', chave: `conteiner${p.carga}${p.cor_carga}`, desenharCarga: (m, c, zCab) => {
+    const z0 = zCab - c.L / 2 - 0.25; const z1 = -4.9; const { y, z } = CARGA_CONTEINER; const cor = p.cor_carga || '#1e88e5';
+    m.caixa('fosco', '#3a3f46', c.W, 0.1, z0 - z1, 0, y - 0.06, (z0 + z1) / 2);
+    m.espelhado(() => { for (const s of [-1, 1]) m.caixa('fosco', '#f5a623', 0.16, 0.06, 0.16, 1.1, y + 0.02, z + s * 2.92); m.caixa('fosco', '#f5a623', 0.03, 0.05, z0 - z1 - 0.2, c.W / 2 + 0.005, y - 0.06, (z0 + z1) / 2); });
+    if (p.carga === false) return;
+    m.caixa('pintura', cor, 2.4, 2.6, 6.06, 0, y + 1.3, z, 0, 0, 0, 0.03);
+    m.espelhado(() => { for (let k = 0; k < 14; k++) m.caixa('pintura', cor, 0.05, 2.3, 0.16, 1.21, y + 1.3, z - 2.75 + k * 0.42); });
+    for (const x of [-0.75, -0.25, 0.25, 0.75]) m.cil('fosco', '#cfd5db', 0.025, 0.025, 2.3, x, y + 1.3, z - 3.05, 0, 0, 0, 6);
+  } });
+register('caminhao_conteiner', { category: 'transporte', label: 'Caminhão de contêiner', description: 'Caminhão de cabine avançada com contêiner na prancha (porto, importação); "carga": false deixa a prancha vazia. Rodas giram ao andar.', params: { cor: ['#d32f2f', 'cor da cabine'], cor_carga: ['#1e88e5', 'cor do contêiner'], carga: [true, 'com contêiner'] }, make(g, p) { MODELOS_V7.caminhao_conteiner(g, p); } });
 MODELOS_V7.caminhao_tanque = (g, p) => fazerCaminhao(g, p, {
   corCab: '#1565c0', chave: `tanque${p.cor}`, desenharCarga: (m, c, zCab) => {
     const z0 = zCab - c.L / 2 - 0.25; const z1 = -4.85; const zc = (z0 + z1) / 2; const comp = z0 - z1 - 0.6;
@@ -1570,8 +1593,8 @@ function fazerMoto(g, p, { scooter = false } = {}) {
   rodaRaios(g, 0.7, 0.32, 0.09, '#c9ced6', '#24262a', 10);
   rodaRaios(g, -0.7, 0.32, 0.1, '#c9ced6', '#24262a', 10);
   g.userData.assentos = scooter
-    ? [{ pos: [0, 0.3, -0.25], giro: 0, altura: 0.53, nome: 'piloto', motorista: true, pernas: 'abertas', inclina: 0.1 }]
-    : [{ pos: [0, 0, -0.08], giro: 0, altura: 0.83, nome: 'piloto', motorista: true, pernas: 'abertas', inclina: 0.3 }, { pos: [0, 0, -0.64], giro: 0, altura: 0.89, nome: 'garupa', pernas: 'abertas', inclina: 0.08 }];
+    ? [{ pos: [0, 0.3, -0.25], giro: 0, altura: 0.53, nome: 'piloto', motorista: true, pernas: 'abertas', inclina: 0.1, maos: [[0.36, 1.1, 0.48], [-0.36, 1.1, 0.48]] }]
+    : [{ pos: [0, 0, -0.08], giro: 0, altura: 0.83, nome: 'piloto', motorista: true, pernas: 'abertas', inclina: 0.3, maos: [[0.36, 1.1, 0.48], [-0.36, 1.1, 0.48]], pesEm: [0.2, 0.435, -0.06] }, { pos: [0, 0, -0.64], giro: 0, altura: 0.89, nome: 'garupa', pernas: 'abertas', inclina: 0.08, pesEm: [0.18, 0.565, -0.55] }];
   g.userData.interiorV7 = true;
 }
 MODELOS_V7.moto = (g, p) => fazerMoto(g, p);
@@ -1579,26 +1602,38 @@ MODELOS_V7.scooter = (g, p) => fazerMoto(g, p, { scooter: true });
 function fazerBicicleta(g, p, { esc = 1, rodinhas = false } = {}) {
   const cor = p.cor || '#e53935';
   const raiz = new THREE.Group(); raiz.scale.setScalar(esc); g.add(raiz);
-  corpo(raiz, `bici|${cor}|${rodinhas}`, (m) => {
+  const gira = versaoDoCenario() >= 8;
+  corpo(raiz, `bici|${cor}|${rodinhas}|${gira}`, (m) => {
     const R = 0.36; const zt = -0.56; const zf = 0.56;
-    const sel = [0, 0.86, -0.2]; const mov = [0, 0.36, 0]; const cab = [0, 0.95, 0.42];
-    tubo(m, cor, [0, R, zt], mov); tubo(m, cor, mov, [0, 0.83, -0.16]); tubo(m, cor, [0, R, zt], [0, 0.82, -0.17]);
-    tubo(m, cor, [0, 0.82, -0.16], [0, 0.9, 0.4]); tubo(m, cor, mov, [0, 0.88, 0.4]);
+    const baixa = gira ? 0.12 : 0; const sel = [0, 0.86 - baixa, -0.2]; const mov = [0, 0.36, 0]; const cab = [0, 0.95, 0.42];
+    tubo(m, cor, [0, R, zt], mov); tubo(m, cor, mov, [0, 0.83 - baixa, -0.16]); tubo(m, cor, [0, R, zt], [0, 0.82 - baixa, -0.17]);
+    tubo(m, cor, [0, 0.82 - baixa, -0.16], [0, 0.9, 0.4]); tubo(m, cor, mov, [0, 0.88, 0.4]);
     tubo(m, '#c9ced6', [0, 0.97, 0.43], [0, R, zf], 0.02, 'fosco');
-    tubo(m, '#c9ced6', [0, 0.83, -0.16], sel, 0.016, 'fosco');
-    m.caixa('fosco', '#2b2e33', 0.16, 0.05, 0.27, 0, 0.885, -0.22, 0, 0, 0, 0.02);
+    tubo(m, '#c9ced6', [0, 0.83 - baixa, -0.16], sel, 0.016, 'fosco');
+    m.caixa('fosco', '#2b2e33', 0.16, 0.05, 0.27, 0, 0.885 - baixa, -0.22, 0, 0, 0, 0.02);
     tubo(m, '#c9ced6', [0, 0.97, 0.43], [0, 1.15, 0.38], 0.016, 'fosco');
     tubo(m, '#2b2e33', [-0.3, 1.15, 0.38], [0.3, 1.15, 0.38], 0.016, 'fosco');
     m.espelhado(() => m.cil('fosco', '#1a1c20', 0.022, 0.022, 0.1, 0.32, 1.15, 0.38, 0, 0, Math.PI / 2, 6));
     // coroa, pedivela, pedais e corrente
     m.cil('fosco', '#8d949c', 0.1, 0.1, 0.02, 0.06, 0.36, 0, 0, 0, Math.PI / 2, 14);
-    m.espelhado(() => { tubo(m, '#3a3f46', [0.08, 0.36, 0], [0.1, 0.2, 0.06], 0.014, 'fosco'); m.caixa('fosco', '#1a1c20', 0.1, 0.025, 0.06, 0.15, 0.2, 0.06); });
+    if (!gira) m.espelhado(() => { tubo(m, '#3a3f46', [0.08, 0.36, 0], [0.1, 0.2, 0.06], 0.014, 'fosco'); m.caixa('fosco', '#1a1c20', 0.1, 0.025, 0.06, 0.15, 0.2, 0.06); });
     tubo(m, '#3a3f46', [0.06, 0.46, 0], [0.06, 0.4, zt], 0.006, 'fosco'); tubo(m, '#3a3f46', [0.06, 0.26, 0], [0.06, 0.32, zt], 0.006, 'fosco');
     if (rodinhas) m.espelhado(() => { tubo(m, '#8d949c', [0.02, R, zt], [0.24, 0.12, zt - 0.05], 0.012, 'fosco'); m.cil('fosco', '#24262a', 0.1, 0.1, 0.05, 0.25, 0.1, zt - 0.05, 0, 0, Math.PI / 2, 10); });
   });
   rodaRaios(raiz, 0.56, 0.36, 0.045, '#c9ced6', '#24262a', 12);
   rodaRaios(raiz, -0.56, 0.36, 0.045, '#c9ced6', '#24262a', 12);
-  g.userData.assentos = [{ pos: [0, 0, -0.2 * esc], giro: 0, altura: 0.91 * esc, nome: 'ciclista', motorista: true, pernas: 'abertas', inclina: 0.45 }];
+  if (gira) { // V8: pedivela com braços opostos; quem anima gira o eixo e os pés seguem "pedal-L"/"pedal-R"
+    const eixo = new THREE.Group(); eixo.name = 'pedivela'; eixo.position.set(0, 0.36, 0); raiz.add(eixo);
+    for (const s of [1, -1]) {
+      const m = new Montador(); tubo(m, '#3a3f46', [0.08 * s, 0, 0], [0.1 * s, 0, 0.1 * s], 0.014, 'fosco');
+      for (const [mat, geo] of m.fundir()) eixo.add(new THREE.Mesh(geo, materialV72(mat)));
+      const pedal = new THREE.Group(); pedal.name = s > 0 ? 'pedal-L' : 'pedal-R'; pedal.position.set(0.15 * s, 0, 0.1 * s);
+      const p2 = new Montador(); p2.caixa('fosco', '#1a1c20', 0.1, 0.025, 0.08, 0, 0, 0);
+      for (const [mat, geo] of p2.fundir()) pedal.add(new THREE.Mesh(geo, materialV72(mat)));
+      eixo.add(pedal);
+    }
+  }
+  g.userData.assentos = [{ pos: [0, 0, -0.2 * esc], giro: 0, altura: (gira ? 0.79 : 0.91) * esc, nome: 'ciclista', motorista: true, pernas: 'abertas', inclina: 0.45, maos: [[0.32 * esc, 1.15 * esc, 0.38 * esc], [-0.32 * esc, 1.15 * esc, 0.38 * esc]] }];
   g.userData.interiorV7 = true;
 }
 MODELOS_V7.bicicleta = (g, p) => fazerBicicleta(g, p);

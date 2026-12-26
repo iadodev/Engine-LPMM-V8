@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biblioteca 3D · LPMM V8</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f7f0de;background:#101e21;font:15px/1.55 "Segoe UI",sans-serif}
+header,main{max-width:1300px;margin:auto;padding:18px 28px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #355056}
+a{color:#ffcd79;text-decoration:none}strong,small{letter-spacing:.12em;font-weight:600;font-size:12px;text-transform:uppercase}small{color:#99bec0}
+main{display:grid;grid-template-columns:290px minmax(0,1fr);gap:28px}h1{font:normal 37px/1.14 Georgia;margin:12px 0 14px}
+input,select,button{background:#193138;color:inherit;border:1px solid #44646b;padding:10px;border-radius:8px;font:inherit}
+input,select{width:100%;margin-bottom:10px}button{cursor:pointer}button:hover,button:focus-visible{border-color:#efbe74}
+#list{height:55vh}option{padding:7px}option:checked{background:#ffcb7e;color:#152c2e}
+#stage{background:#d9e0dc;position:relative;overflow:hidden;border-radius:14px;height:min(65vh,750px)}
+canvas{display:block;touch-action:none;width:100%;height:100%}
+#badges{pointer-events:none;position:absolute;top:16px;left:0;right:0;display:flex;justify-content:space-around}
+#badges b{font:600 13px "Segoe UI";padding:5px 13px;background:#102229da;color:#fff3df;border-radius:18px}
+nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}button[aria-pressed=true]{background:#ffcb7e;color:#1c3036}
+#status{color:#bad0ce;min-height:24px}#caption{margin:3px 0 10px;color:#b9d1ce}
+@media(max-width:760px){main{grid-template-columns:1fr;padding:12px;gap:4px}header{padding:12px;font-size:13px;flex-wrap:wrap;gap:7px}h1{font-size:29px;margin:5px 0}#list{height:45px}#stage{height:min(51vh,520px)}button,input,select{padding:7px}aside{display:grid;grid-template-columns:1fr 1fr;gap:6px}input,select{margin:0}aside small,#list{grid-column:1/-1}}
+</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<header><strong>LPMM V8 &nbsp; / &nbsp; Biblioteca</strong><a href="/benchmarks/biblioteca/bosque/filme/video.mp4">Árvores ↗</a><a href="/benchmarks/biblioteca/filme/video.mp4">Mostruário ↗</a><a href="/">Estúdio</a></header>
+<main><aside>
+<small id="total">Catálogo 3D</small>
+<input type="search" id="search" placeholder="Procurar objetos" aria-label="Procurar objetos">
+<select id="filter" aria-label="Categoria"></select><select id="list" size="16" aria-label="Objetos"></select>
+</aside>
+<section><h1 id="title">Carregando modelos</h1><p id="caption"></p>
+<div id="stage"><canvas></canvas><div id="badges"></div></div>
+<nav><button id="compare">Comparar com V7</button><button id="spin" aria-pressed="false">Girar</button><button hidden id="variation">Outra forma</button><button hidden id="wind" aria-pressed="false">Vento</button><button id="reset">Reenquadrar</button><button id="copy">Copiar configuração</button></nav>
+<div id="status" role="status"></div>
+<small>Arraste para girar · Use a roda ou a pinça para aproximar</small>
+</section></main>
+<script type="module" src="./biblioteca-v8.js"></script></html>

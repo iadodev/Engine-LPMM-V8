@@ -64,7 +64,16 @@ export async function testarBibliotecaV7() {
   for (const d of lidos) {
     exige(conferirObjetoNovo(d).length === 0, `biblioteca: ${d.id} com erro`);
     exige(SCENERY[d.id]?.objetoNovo, `biblioteca: ${d.id} não virou asset`);
-    try { const g = makeScenery(d.id); const bb = new THREE.Box3().setFromObject(g); exige(Math.abs(bb.min.y) < 0.01, `biblioteca: ${d.id} não está no chão (${bb.min.y.toFixed(3)})`); } catch (e) { falhas.push(`biblioteca: ${d.id} não monta (${e.message})`); }
+    try {
+      const g = makeScenery(d.id)
+      const bb = new THREE.Box3().setFromObject(g,true)
+      // O pivô de montagem de uma asa ou casco é relativo à cabine ou à água.
+      const expected = d.ancoragem?.yMin ?? 0
+      exige(Math.abs(bb.min.y - expected) < 0.01, `biblioteca: ${d.id} mudou de pivô (${bb.min.y.toFixed(3)})`)
+      const grounded = new THREE.Box3().setFromObject(makeScenery(d.id,{baseNoChao:true}),true)
+      exige(Math.abs(grounded.min.y)<.0001, `biblioteca: ${d.id} não está no chão (${grounded.min.y})`)
+      exige(Math.abs(bb.max.y-bb.min.y-grounded.max.y)<.0001, `biblioteca: ${d.id} deformado ao apoiar`)
+    } catch (e) { falhas.push(`biblioteca: ${d.id} não monta (${e.message})`); }
   }
 
   // 5. guardar: o vídeo grava o objeto novo e o módulo (numa pasta de teste)

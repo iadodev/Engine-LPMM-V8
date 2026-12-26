@@ -1,4 +1,5 @@
 {
+ "ancoragem": {"origem": "linha da praia", "yMin": -0.8},
  "id": "mar_praia",
  "nome": "Mar raso da praia",
  "categoria": "natureza",

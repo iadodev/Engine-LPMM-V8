@@ -1,0 +1,60 @@
+{
+ "id": "tampao_ralo",
+ "nome": "Tampão de ralo",
+ "categoria": "objetos",
+ "descricao": "Tampão de borracha vermelha de 4 m para \"ralo_gigante\" (encaixa em y=0,15), com argola e corrente",
+ "cores": {
+  "principal": "#e53935"
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 1.78,
+   "altura": 0.5,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "raioTopo": 2,
+   "lados": 36
+  },
+  {
+   "forma": "cilindro",
+   "raio": 2.12,
+   "altura": 0.12,
+   "pos": [
+    0,
+    0.5,
+    0
+   ],
+   "cor": "#ff6659",
+   "lados": 36
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.5,
+   "altura": 0.16,
+   "pos": [
+    0,
+    0.62,
+    0
+   ],
+   "cor": "#b71c1c",
+   "raioTopo": 0.42
+  },
+  {
+   "forma": "toro",
+   "raio": 0.3,
+   "espessura": 0.07,
+   "pos": [
+    0,
+    1.02,
+    0
+   ],
+   "cor": "#cfd8dc",
+   "metal": 0.6
+  }
+ ]
+}

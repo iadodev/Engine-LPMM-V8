@@ -23,11 +23,12 @@
 // "chaves" que vem do jardim, atravessa a janela aberta e para dentro do cômodo (expandirCameraJanela).
 
 import * as THREE from 'three';
-import { SCENERY, rng, makeScenery, definirVersaoCenario, versaoDoCenario } from './kit.js';
+import { SCENERY, rng, makeScenery, definirVersaoCenario, versaoDoCenario, temTelha, telhas, quatroAguas } from './kit.js';
 import { desempatar } from './desempate72.js';
 import { placaTexto } from './texto.js';
 import { compartilhar } from '../characters/helpers.js';
 import { assentosDoAsset, SENTAVEL } from '../../engine/assentos.js';
+import { acabamento } from '../../engine/v8/art/moradas.js'; // V8: calha, medidor, ar-condicionado, antena, maçaneta
 
 const DEG = Math.PI / 180;
 
@@ -924,7 +925,7 @@ function casa72(g, s, p) {
   // por dentro: lajes, pisos, paredes internas, escada, móveis, luz
   if (s.interior !== false) interiorCasa(M, s, pl, r);
   // forro (teto do último andar) e telhado
-  M.caixa('interior|opaco', s.obra ? '#b9b4aa' : '#f4f1ea', pl.xi0, yTop, pl.zi0, pl.xi1, yTop + FORRO, pl.zi1);
+  M.caixa('interior|opaco', s.obra ? '#b9b4aa' : '#f4f1ea', pl.xi0, yTop, pl.zi0, pl.xi1, yTop + (s.telhado === 'quatro_aguas' && temTelha(s.telha || '#c8623a') ? 0.02 : FORRO), pl.zi1); // V8: grosso, o forro furava a telha perto da parede
   telhado(M, s, yTop, r);
   // anexos: varanda, garagem, muro, chaminé
   anexos(M, s, pl, yTop, r);
@@ -1087,6 +1088,14 @@ function pintarComodo(M, c, pl, s) {
   void s;
 }
 
+// V8: telhas de verdade por cima da água lisa
+function cobrirDeTelhas(M, cor, aguas, linhas) {
+  if (!temTelha(cor)) return;
+  const base = new THREE.Color(cor); const tons = new Map();
+  telhas(aguas, linhas, (tom, a, b, c) => { const k = Math.round(tom * 20) / 20; if (!tons.has(k)) tons.set(k, `#${base.clone().multiplyScalar(k).getHexString()}`); M.tri('telhado|opaco', tons.get(k), a, b, c, false); });
+}
+// cantos de cima de uma água em caixa: beiral no lado q do z local, cumeeira no outro
+const cantosDaAgua = (m, X, Y, Z, q) => [[-X, q], [X, q], [X, -q], [-X, -q]].map(([x, z]) => new THREE.Vector3(x, Y, z * Z).applyMatrix4(m).toArray());
 function telhado(M, s, yTop, r) {
   const { L, P } = s; const tel = s.telha || '#c8623a'; const k = 'telhado|opaco'; const kc = 'casca|opaco';
   const over = s.beiral ?? 0.45; const t = 0.12;
@@ -1122,9 +1131,11 @@ function telhado(M, s, yTop, r) {
       [[Lx, yb, Sz], [Lx, yb, -Sz], [rl, yt, 0]], [[-Lx, yb, -Sz], [-Lx, yb, Sz], [-rl, yt, 0]],
     ]) M.tri(k, tel, a, bb, c);
     M.caixa(k, tel, -rl - 0.15, yt - 0.06, -0.12, rl + 0.15, yt + 0.06, 0.12);
+    cobrirDeTelhas(M, tel, ...quatroAguas(Lx, Sz, rl, yb, yt));
     // testeira (bordas do beiral) e forro do beiral
-    M.caixa(kc, '#f4f1ea', -L / 2, yTop - 0.001, P / 2, L / 2, yTop + 0.06, P / 2 + over * 0.9);
-    M.caixa(kc, '#f4f1ea', -L / 2, yTop - 0.001, -P / 2 - over * 0.9, L / 2, yTop + 0.06, -P / 2);
+    const yf = temTelha(tel) ? yb - 0.06 : yTop; // V8: o forro fica embaixo da água, sem furar a telha
+    M.caixa(kc, '#f4f1ea', -L / 2, yf - 0.001, P / 2, L / 2, yf + 0.06, P / 2 + over * 0.9);
+    M.caixa(kc, '#f4f1ea', -L / 2, yf - 0.001, -P / 2 - over * 0.9, L / 2, yf + 0.06, -P / 2);
     return;
   }
   // duas águas (cumeeira em x; "chale": íngreme), meia água
@@ -1139,6 +1150,7 @@ function telhado(M, s, yTop, r) {
     const len = (S + 2 * ov) / Math.cos(ang);
     const m = rot(new THREE.Matrix4().makeRotationX(ang).setPosition(0, yTop + h / 2 + t / 2 + 0.02, 0));
     M.caixaM(k, tel, A + ov * 2, t, len, m);
+    cobrirDeTelhas(M, tel, [cantosDaAgua(m, A / 2 + ov, t / 2, len / 2, 1)], []);
     for (const sx of [-1, 1]) {
       const x = sx * (A / 2 - 0.001);
       const pts = ridgeZ ? null : [[x, yTop, S / 2], [x, yTop, -S / 2], [x, yTop + h + 0.02, -S / 2]];
@@ -1153,6 +1165,7 @@ function telhado(M, s, yTop, r) {
   for (const sg of [-1, 1]) {
     const m = rot(new THREE.Matrix4().makeRotationX(sg * ang).setPosition(dx, yTop + (h - ov * Math.tan(ang)) / 2 + t / 2 + 0.005, (sg * (S / 2 + ov)) / 2));
     M.caixaM(k, tel, LA, t, len, m);
+    if (!s.neve) cobrirDeTelhas(M, tel, [cantosDaAgua(m, LA / 2, t / 2, len / 2, sg)], sg > 0 ? [[-1, 1].map((q) => new THREE.Vector3(dx + q * LA / 2, yTop + h + t + 0.02, 0).applyMatrix4(rot(new THREE.Matrix4())).toArray())] : []);
     if (s.neve) {
       const mn = rot(new THREE.Matrix4().makeRotationX(sg * ang).setPosition(dx, yTop + (h - ov * Math.tan(ang)) / 2 + t + 0.06, (sg * (S / 2 + ov)) / 2));
       M.caixaM(k, '#f5f9fc', LA - 0.1, 0.1, len - 0.2, mn);
@@ -1196,7 +1209,8 @@ function anexos(M, s, pl, yTop, r) {
     M.caixa(k, s.moldura || '#ffffff', cx - largV / 2, ycob, P / 2 + fund - 0.32, cx + largV / 2, ycob + 0.16, P / 2 + fund - 0.08);
     const ang = Math.atan2(0.3, fund);
     const m = new THREE.Matrix4().makeRotationX(ang).setPosition(cx, ycob + 0.16 + 0.15 + 0.06, P / 2 + fund / 2 + 0.05);
-    M.caixaM(k, s.varanda === 'deck' ? tel : tel, largV + 0.3, 0.1, (fund + 0.3) / Math.cos(ang), m);
+    M.caixaM(k, tel, largV + 0.3, 0.1, (fund + 0.3) / Math.cos(ang), m);
+    cobrirDeTelhas(M, tel, [cantosDaAgua(m, largV / 2 + 0.15, 0.05, (fund + 0.3) / Math.cos(ang) / 2, 1)], []);
     // guarda-corpo (palafita / deck) e escada até o chão
     if (s.palafita) {
       for (let x = cx - largV / 2 + 0.1; x <= cx + largV / 2 - 0.05; x += 0.4) M.caixa(k, '#ffffff', x - 0.03, b - 0.02, P / 2 + fund - 0.06, x + 0.03, b + 0.85, P / 2 + fund);
@@ -1794,7 +1808,7 @@ export const MODELOS_V72 = {
   casa_praia: casa((p) => ({ L: 6, P: 6, andares: 1, cor: p.cor, cor2: '#2a8fbf', madeira: true, telha: '#8d6e63', palafita: 1.3, telhado: 'duas_aguas', varanda: 'deck', rede: true, semente: p.semente })),
   chale: casa((p) => ({ L: 6, P: 6.4, andares: 1, cor: p.cor, cor2: '#5d4037', madeira: true, telha: '#4e342e', telhado: 'chale', cumeeira: 'z', neve: p.neve, chamine: true })),
   casa_madeira: casa((p) => ({ L: 6, P: 6, andares: 1, cor: p.cor, cor2: '#8d6e4a', madeira: true, telha: p.telhado, telhado: 'duas_aguas', varanda: 'simples' })),
-  casa_tijolo: casa(() => ({ L: 7, P: 6.4, andares: 1, cor: '#b5653f', telha: '#5d4037', moldura: '#f4f1ea', telhado: 'quatro_aguas', tijolo: true })),
+  casa_tijolo: casa((p) => ({ L: 7, P: 6.4, andares: 1, cor: '#b5653f', telha: (versaoDoCenario() >= 8 && p.telhado) || '#5d4037', moldura: '#f4f1ea', telhado: 'quatro_aguas', tijolo: true })),
   sobrado_moderno: casa((p) => ({ L: 7.6, P: 6.6, andares: 2, cor: p.cor, cor2: p.detalhe, porta: p.detalhe, telhado: 'laje', moderna: true, garagem: p.detalhe, semCaixa: true })),
   casa_palafita: casa((p) => ({ L: 5.2, P: 5.4, andares: 1, cor: p.principal, cor2: '#90a4ae', madeira: true, telha: '#78909c', palafita: 1.4, telhado: 'duas_aguas', varanda: 'deck', veneziana: '#4fc3f7' })),
   casa_sobrado: casa((p) => ({ L: 9, P: 8, andares: 2, cor: p.principal, telha: '#a1452c', moldura: '#ffffff', telhado: 'quatro_aguas', varanda: 'colunas', chamine: true, faixa: '#ffffff' })),
@@ -1869,7 +1883,7 @@ function ligar() {
     }
     if (!modelo) continue;
     const orig = def.make;
-    def.make = function make(g, p) { if (!p.v72) return orig.call(this, g, p); const r = modelo(g, p); desempatar(g); return r; }; // V7.2: sem faces coplanares piscando
+    def.make = function make(g, p) { if (!p.v72) return orig.call(this, g, p); const r = modelo(g, p); if (versaoDoCenario() >= 8) acabamento(g, id, p); desempatar(g); return r; }; // V7.2: sem faces coplanares piscando
     def.v72 = true;
     // parâmetros só do modelo V7 (o make antigo os ignora): janela aberta (n), interior (false = só a casca), lodInterior (m; 0 = padrão)
     def.params = { ...(def.params || {}), janelaAberta: -1, portaAberta: false, interior: true, lodInterior: 0 };
@@ -1930,6 +1944,7 @@ export function ligarLodV72(cena, obj) {
     if (f === faixa) return;
     faixa = f;
     ud.interior.visible = f < 2;
+    if (ud.acabamento) ud.acabamento.visible = f < 2; // V8: calha e medidor não se veem de longe
     const lampada = f === 1 && acesos.length > 0;
     for (const m of internos) m.visible = !lampada;
     for (const m of acesos) m.visible = lampada;

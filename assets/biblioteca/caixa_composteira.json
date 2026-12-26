@@ -1,0 +1,147 @@
+{
+ "id": "caixa_composteira",
+ "nome": "Caixa da composteira",
+ "categoria": "natureza",
+ "descricao": "Cercado de tábuas de 3,9 × 3,1 × 1,7 m aberto na frente, para pôr \"pilha_compostagem\" dentro",
+ "cores": {
+  "principal": "#b98552"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.08,
+    0.26,
+    2.9
+   ],
+   "pos": [
+    -1.85,
+    0.12,
+    0
+   ],
+   "cor": "#b98552",
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0,
+     0.38,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.18,
+    1.7,
+    0.18
+   ],
+   "pos": [
+    -1.85,
+    -0.05,
+    1.45
+   ],
+   "cor": "#7d522c"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.18,
+    1.7,
+    0.18
+   ],
+   "pos": [
+    -1.85,
+    -0.05,
+    -1.45
+   ],
+   "cor": "#7d522c"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.08,
+    0.26,
+    2.9
+   ],
+   "pos": [
+    1.85,
+    0.12,
+    0
+   ],
+   "cor": "#b98552",
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0,
+     0.38,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.18,
+    1.7,
+    0.18
+   ],
+   "pos": [
+    1.85,
+    -0.05,
+    1.45
+   ],
+   "cor": "#7d522c"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.18,
+    1.7,
+    0.18
+   ],
+   "pos": [
+    1.85,
+    -0.05,
+    -1.45
+   ],
+   "cor": "#7d522c"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    3.7,
+    0.26,
+    0.08
+   ],
+   "pos": [
+    0,
+    0.12,
+    -1.48
+   ],
+   "cor": "#b98552",
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0,
+     0.38,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    3.7,
+    0.28,
+    0.08
+   ],
+   "pos": [
+    0,
+    0.02,
+    1.48
+   ],
+   "cor": "#b98552"
+  }
+ ]
+}

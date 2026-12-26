@@ -14,6 +14,7 @@
 // rotearCenaV7; o inspetor usa colisoesV7 ("personagem atravessando objeto").
 
 import * as THREE from 'three';
+import { paredes8 } from './v8/ocupacao.js';
 
 // meio corpo (escala 1): o que conta como "atravessar" (inspetor, empurrar o "pos")
 export const RAIO_CORPO = 0.22;
@@ -69,6 +70,38 @@ export function pegadaDeObjeto(o, extra = {}) {
 // sólido no chão? (tapete, rua e piso não; prateleira de parede e luminária do teto também não)
 const solida = (p) => p && p.y1 > 0.25 && p.y0 < 1.3 && p.hx * p.hz > 4e-4 && Math.max(p.hx, p.hz) < 20;
 
+// V8: só o que está na altura do corpo barra alguém. Da árvore fica o tronco, do toldo ficam os pés, da placa fica o poste.
+// p.malhas() devolve [[geometria, matriz do mundo], ...]. Devolve null quando não há nada entre o joelho e a cabeça.
+export function naAlturaDoCorpo(p) {
+  if (!p.malhas || p.y1 - p.y0 < 1.9) return p;
+  if (p.corpo8 !== undefined) return p.corpo8;
+  const lo = Math.max(p.y0, 0) + 0.25; const hi = lo + 1.4; const v = [0, 1, 2].map(() => new THREE.Vector3());
+  let x0 = Infinity; let x1 = -Infinity; let z0 = Infinity; let z1 = -Infinity;
+  const ponto = (x, z) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); };
+  for (const [geo, M] of p.malhas()) {
+    const pos = geo.attributes.position; const ix = geo.index; const n = ix ? ix.count : pos.count;
+    for (let k = 0; k < n; k += 3) {
+      for (let q = 0; q < 3; q++) v[q].fromBufferAttribute(pos, ix ? ix.getX(k + q) : k + q).applyMatrix4(M);
+      for (let q = 0; q < 3; q++) {
+        const a = v[q]; const b = v[(q + 1) % 3];
+        if (a.y >= lo && a.y <= hi) ponto(a.x, a.z);
+        for (const y of [lo, hi]) if ((a.y - y) * (b.y - y) < 0) { const u = (y - a.y) / (b.y - a.y); ponto(a.x + (b.x - a.x) * u, a.z + (b.z - a.z) * u); }
+      }
+    }
+  }
+  p.corpo8 = x1 < x0 ? null : { ...p, malhas: null, ...pegada((x0 + x1) / 2, (z0 + z1) / 2, (x1 - x0) / 2, (z1 - z0) / 2, 0, p.y0, p.y1, {}) };
+  return p.corpo8;
+}
+const malhasDe = (o) => () => { const l = []; o.traverse((m) => { if (m.isMesh && !m.isInstancedMesh && (m.visible || m.userData.lote) && !m.userData.ehContorno) l.push([m.geometry, m.matrixWorld]); }); return l; };
+// cada cópia de uma malha instanciada (arbusto, fardo, poste) vira uma pegada própria
+export function pegadasDeInstancias(o, extra = {}) {
+  if (o.count > 4000) return [];
+  if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+  const box = o.geometry.boundingBox.clone(); const M = new THREE.Matrix4(); const lista = [];
+  if (box.max.y - box.min.y < 0.25) return lista; // grama, flores, pedrinhas
+  for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M); M.premultiply(o.matrixWorld); const p = pegadaDaMatriz(box, M, extra); if (p.hx < 4 && p.hz < 4 && solida(p)) { const N = M.clone(); p.malhas = () => [[o.geometry, N]]; lista.push(p); } }
+  return lista;
+}
 // peças do cenário montado (grupo "fundo:…"): móveis do cômodo (e os kits fundidos), bancos, árvores, postes…
 export function obstaculosDoFundo(g) {
   if (!g) return [];
@@ -77,17 +110,12 @@ export function obstaculosDoFundo(g) {
   const interno = !!g.userData.ctx?.dim;
   g.updateMatrixWorld(true);
   const add = (p) => { if (solida(p)) lista.push(p); };
-  const M = new THREE.Matrix4(); const box = new THREE.Box3();
   const visitar = (o, dentroMovel) => {
     if (o.isLight || o.isCamera || o.isPoints || o.isLine) return;
     const nome = /^cenario:/.test(o.name) ? o.name.slice(8) : null;
-    if (nome) { add(pegadaDeObjeto(o, { tipo: 'cenario', nome })); return; }
+    if (nome) { add(pegadaDeObjeto(o, { tipo: 'cenario', nome, malhas: malhasDe(o) })); return; }
     if (o.isInstancedMesh) {
-      if (!(o.userData.mantemSombra || dentroMovel) || o.count > 4000) return;
-      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
-      box.copy(o.geometry.boundingBox);
-      if (box.max.y - box.min.y < 0.25) return; // grama, flores, pedrinhas
-      for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M); M.premultiply(o.matrixWorld); const p = pegadaDaMatriz(box, M, { tipo: 'cenario', nome: 'peca' }); if (p.hx < 4 && p.hz < 4) add(p); }
+      if (o.userData.mantemSombra || dentroMovel) lista.push(...pegadasDeInstancias(o, { tipo: 'cenario', nome: 'peca' }));
       return;
     }
     if (o.isMesh) {
@@ -264,7 +292,7 @@ export function polilinhaSp(pts) {
 }
 
 // ---------- a cena inteira ----------
-const sentadoEm = (def, t) => !!def.assento || (def.acoes || []).some((a) => SENTA.test(a.clip || '') && (a.de ?? -Infinity) <= t + 1e-3 && t < (a.ate ?? Infinity));
+export const sentadoEm = (def, t) => !!def.assento || (def.acoes || []).some((a) => SENTA.test(a.clip || '') && (a.de ?? -Infinity) <= t + 1e-3 && t < (a.ate ?? Infinity));
 const vaiSentar = (def, t) => (def.acoes || []).some((a) => SENTA.test(a.clip || '') && Math.abs((a.de ?? -Infinity) - t) < 1.2);
 const grandeDemais = (o) => !o.circ && o.hx > 2.5 && o.hz > 2.5; // casa, palco, arquibancada: entra/sobe de propósito
 
@@ -307,7 +335,13 @@ const alto = (p) => Math.abs(p[1] || 0) > 0.3;
 // calcula as rotas de todos os personagens da cena. op: { fundo, refazer(ent), trajeto(ent, t) }
 // Grava em cada personagem ent.rotasV7 (por movimento: { b, sp, olha }) e, se empurrado, ent.pos0.
 export function rotearCenaV7(cena, { fundo = null, refazer, trajeto }) {
-  const estat = obstaculosEstaticos(cena, fundo);
+  // V8: o palco (cidade, casas, máquinas) também barra, em qualquer altura do terreno
+  const v8 = cena.ctx?.versao >= 8;
+  const deQuem = Object.values(cena.ents).filter((e) => v8 && e.tipo === 'personagem' && e.def.desviar !== false && !e.def.assento);
+  const fixos = obstaculosEstaticos(cena, fundo);
+  const estat = [...(v8 ? fixos.map(naAlturaDoCorpo).filter(Boolean) : fixos), ...paredes8(cena, deQuem.map((e) => [e.pos0, ...(e.segs || []).filter((s) => Math.abs(s.b[1] - s.a[1]) < 0.3).map((s) => s.b)]), limitesDoFundo(fundo) ? null : fundo)];
+  const noAlto = (p) => !v8 && alto(p);
+  const acima = (o, y) => v8 && o.y0 > y + 1.3;
   const lim = limitesDoFundo(fundo);
   const chars = Object.values(cena.ents).filter((e) => e.tipo === 'personagem' && e.def.desviar !== false);
   const ini = cena.def.inicio ?? 0; const fim = cena.def.fim ?? ini + 5;
@@ -319,8 +353,8 @@ export function rotearCenaV7(cena, { fundo = null, refazer, trajeto }) {
   const meio = lim ? [(lim[0] + lim[2]) / 2, (lim[1] + lim[3]) / 2] : [todos.reduce((a, e) => a + e.pos0[0], 0) / todos.length, todos.reduce((a, e) => a + e.pos0[2], 0) / todos.length];
   for (const C of chars) {
     const r = raiosDe(C); const p = C.pos0;
-    if (alto(p) || sentadoEm(C.def, ini)) continue;
-    const obs = estat.filter((o) => ativo(o, ini, ini + 0.1) && !grandeDemais(o) && !(o.y1 <= (p[1] || 0) + 0.05));
+    if (noAlto(p) || sentadoEm(C.def, ini)) continue;
+    const obs = estat.filter((o) => ativo(o, ini, ini + 0.1) && !grandeDemais(o) && !(o.y1 <= (p[1] || 0) + 0.05) && !acima(o, p[1] || 0));
     const dentro = obs.filter((o) => distPegada(o, p[0], p[2]) < r.corpo);
     if (!dentro.length) continue;
     // sai pela frente do móvel: o lado virado para o meio do cômodo (ou da cena), nunca a fresta entre ele e a parede
@@ -344,10 +378,10 @@ export function rotearCenaV7(cena, { fundo = null, refazer, trajeto }) {
     C.rotasV7 = [];
     for (let i = 0; i < C.segs.length; i++) {
       const sg = C.segs[i]; const m = sg.m;
-      if (sg.sp || sg.altura || m.desviar === false || alto(sg.a) || alto(sg.b) || sg.len < 0.05) continue;
+      if (sg.sp || sg.altura || m.desviar === false || noAlto(sg.a) || noAlto(sg.b) || (v8 && Math.abs(sg.b[1] - sg.a[1]) > 0.3) || sg.len < 0.05) continue;
       const [ax, , az] = sg.a; let [bx, by, bz] = sg.b;
       const outros = chars.filter((D) => D !== C).map((D) => paradoEm(D, m.de, m.ate)).filter(Boolean);
-      const obs = [...estat.filter((o) => ativo(o, m.de, m.ate) && !(o.y1 <= (sg.a[1] || 0) + 0.05)), ...outros];
+      const obs = [...estat.filter((o) => ativo(o, m.de, m.ate) && !(o.y1 <= (sg.a[1] || 0) + 0.05) && !acima(o, sg.a[1] || 0)), ...outros];
       // fim dentro de algo (e não vai sentar ali, nem entrar numa casa/palco): lugar livre na frente, do lado de quem chega
       const senta = vaiSentar(C.def, m.ate);
       let olha = null;

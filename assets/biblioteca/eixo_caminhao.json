@@ -1,4 +1,5 @@
 {
+ "ancoragem": {"origem": "centro da roda", "yMin": -0.5},
  "id": "eixo_caminhao",
  "nome": "Eixo de caminhão",
  "categoria": "transporte",

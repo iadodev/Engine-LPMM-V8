@@ -1,0 +1,71 @@
+{
+ "id": "xb_martelo",
+ "nome": "Martelo do banimento",
+ "categoria": "ferramentas",
+ "descricao": "Martelo de juiz gigante: cabeça de 1 m no alto do cabo, pivô na base do cabo (y=0); gire em Z para bater",
+ "cores": {
+  "principal": "#2e9e4f"
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.08,
+   "altura": 1.5,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "#8d5524"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.27,
+   "altura": 1.1,
+   "pos": [
+    -0.55,
+    1.6,
+    0
+   ],
+   "cor": "#5d4037",
+   "giro": [
+    0,
+    0,
+    -90
+   ],
+   "lados": 16
+  },
+  {
+   "forma": "toro",
+   "raio": 0.27,
+   "espessura": 0.035,
+   "pos": [
+    -0.4,
+    1.6,
+    0
+   ],
+   "cor": "#ffd54f",
+   "giro": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "forma": "toro",
+   "raio": 0.27,
+   "espessura": 0.035,
+   "pos": [
+    0.4,
+    1.6,
+    0
+   ],
+   "cor": "#ffd54f",
+   "giro": [
+    0,
+    90,
+    0
+   ]
+  }
+ ]
+}

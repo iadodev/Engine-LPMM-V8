@@ -1,0 +1,39 @@
+{
+ "id": "jorro_agua",
+ "nome": "Água da torneira",
+ "categoria": "efeitos",
+ "descricao": "Fio curto de água (0,4 m) que desce da boca da bica_agua (origem no topo)",
+ "cores": {},
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.045,
+   "altura": 0.42,
+   "pos": [
+    0,
+    -0.42,
+    0
+   ],
+   "cor": "#3fb0f2",
+   "raioTopo": 0.028,
+   "opacidade": 0.85,
+   "lados": 10
+  },
+  {
+   "forma": "toro",
+   "raio": 0.085,
+   "espessura": 0.018,
+   "pos": [
+    0,
+    -0.41,
+    0
+   ],
+   "cor": "#d6f2ff",
+   "giro": [
+    90,
+    0,
+    0
+   ]
+  }
+ ]
+}

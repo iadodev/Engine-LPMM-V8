@@ -1,4 +1,5 @@
 {
+ "ancoragem": {"origem": "ponto de montagem", "yMin": -0.03},
  "id": "tag_pedagio",
  "nome": "Tag de pedágio",
  "categoria": "tecnologia",

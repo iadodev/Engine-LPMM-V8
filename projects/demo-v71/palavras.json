@@ -1,0 +1,397 @@
+[
+ {
+  "palavra": "Agora",
+  "inicio": 0.1,
+  "fim": 0.383
+ },
+ {
+  "palavra": "dá",
+  "inicio": 0.383,
+  "fim": 0.667
+ },
+ {
+  "palavra": "para",
+  "inicio": 0.667,
+  "fim": 0.95
+ },
+ {
+  "palavra": "achatar",
+  "inicio": 0.95,
+  "fim": 1.233
+ },
+ {
+  "palavra": "um",
+  "inicio": 1.233,
+  "fim": 1.517
+ },
+ {
+  "palavra": "objeto",
+  "inicio": 1.517,
+  "fim": 1.8
+ },
+ {
+  "palavra": "de",
+  "inicio": 1.8,
+  "fim": 2.083
+ },
+ {
+  "palavra": "uma",
+  "inicio": 2.083,
+  "fim": 2.367
+ },
+ {
+  "palavra": "vez,",
+  "inicio": 2.367,
+  "fim": 2.65
+ },
+ {
+  "palavra": "como",
+  "inicio": 2.65,
+  "fim": 2.933
+ },
+ {
+  "palavra": "esta",
+  "inicio": 2.933,
+  "fim": 3.217
+ },
+ {
+  "palavra": "caixa.",
+  "inicio": 3.217,
+  "fim": 3.5
+ },
+ {
+  "palavra": "Murchar",
+  "inicio": 3.9,
+  "fim": 4.278
+ },
+ {
+  "palavra": "também:",
+  "inicio": 4.278,
+  "fim": 4.656
+ },
+ {
+  "palavra": "a",
+  "inicio": 4.656,
+  "fim": 5.033
+ },
+ {
+  "palavra": "almofada",
+  "inicio": 5.033,
+  "fim": 5.411
+ },
+ {
+  "palavra": "perde",
+  "inicio": 5.411,
+  "fim": 5.789
+ },
+ {
+  "palavra": "o",
+  "inicio": 5.789,
+  "fim": 6.167
+ },
+ {
+  "palavra": "ar",
+  "inicio": 6.167,
+  "fim": 6.544
+ },
+ {
+  "palavra": "e",
+  "inicio": 6.544,
+  "fim": 6.922
+ },
+ {
+  "palavra": "enruga.",
+  "inicio": 6.922,
+  "fim": 7.3
+ },
+ {
+  "palavra": "A",
+  "inicio": 7.7,
+  "fim": 7.962
+ },
+ {
+  "palavra": "geladeira",
+  "inicio": 7.962,
+  "fim": 8.223
+ },
+ {
+  "palavra": "se",
+  "inicio": 8.223,
+  "fim": 8.485
+ },
+ {
+  "palavra": "parte",
+  "inicio": 8.485,
+  "fim": 8.746
+ },
+ {
+  "palavra": "ao",
+  "inicio": 8.746,
+  "fim": 9.008
+ },
+ {
+  "palavra": "meio",
+  "inicio": 9.008,
+  "fim": 9.269
+ },
+ {
+  "palavra": "e",
+  "inicio": 9.269,
+  "fim": 9.531
+ },
+ {
+  "palavra": "cada",
+  "inicio": 9.531,
+  "fim": 9.792
+ },
+ {
+  "palavra": "metade",
+  "inicio": 9.792,
+  "fim": 10.054
+ },
+ {
+  "palavra": "cai",
+  "inicio": 10.054,
+  "fim": 10.315
+ },
+ {
+  "palavra": "para",
+  "inicio": 10.315,
+  "fim": 10.577
+ },
+ {
+  "palavra": "um",
+  "inicio": 10.577,
+  "fim": 10.838
+ },
+ {
+  "palavra": "lado.",
+  "inicio": 10.838,
+  "fim": 11.1
+ },
+ {
+  "palavra": "E",
+  "inicio": 11.5,
+  "fim": 11.878
+ },
+ {
+  "palavra": "lascar:",
+  "inicio": 11.878,
+  "fim": 12.256
+ },
+ {
+  "palavra": "só",
+  "inicio": 12.256,
+  "fim": 12.633
+ },
+ {
+  "palavra": "a",
+  "inicio": 12.633,
+  "fim": 13.011
+ },
+ {
+  "palavra": "quina",
+  "inicio": 13.011,
+  "fim": 13.389
+ },
+ {
+  "palavra": "da",
+  "inicio": 13.389,
+  "fim": 13.767
+ },
+ {
+  "palavra": "mesa",
+  "inicio": 13.767,
+  "fim": 14.144
+ },
+ {
+  "palavra": "sai",
+  "inicio": 14.144,
+  "fim": 14.522
+ },
+ {
+  "palavra": "voando.",
+  "inicio": 14.522,
+  "fim": 14.9
+ },
+ {
+  "palavra": "Marcas",
+  "inicio": 15.3,
+  "fim": 15.609
+ },
+ {
+  "palavra": "em",
+  "inicio": 15.609,
+  "fim": 15.918
+ },
+ {
+  "palavra": "PNG:",
+  "inicio": 15.918,
+  "fim": 16.227
+ },
+ {
+  "palavra": "queimado,",
+  "inicio": 16.227,
+  "fim": 16.536
+ },
+ {
+  "palavra": "ferrugem,",
+  "inicio": 16.536,
+  "fim": 16.845
+ },
+ {
+  "palavra": "mofo,",
+  "inicio": 16.845,
+  "fim": 17.155
+ },
+ {
+  "palavra": "mancha",
+  "inicio": 17.155,
+  "fim": 17.464
+ },
+ {
+  "palavra": "de",
+  "inicio": 17.464,
+  "fim": 17.773
+ },
+ {
+  "palavra": "água",
+  "inicio": 17.773,
+  "fim": 18.082
+ },
+ {
+  "palavra": "e",
+  "inicio": 18.082,
+  "fim": 18.391
+ },
+ {
+  "palavra": "sujeira.",
+  "inicio": 18.391,
+  "fim": 18.7
+ },
+ {
+  "palavra": "Seis",
+  "inicio": 19.1,
+  "fim": 19.525
+ },
+ {
+  "palavra": "cômodos",
+  "inicio": 19.525,
+  "fim": 19.95
+ },
+ {
+  "palavra": "novos,",
+  "inicio": 19.95,
+  "fim": 20.375
+ },
+ {
+  "palavra": "como",
+  "inicio": 20.375,
+  "fim": 20.8
+ },
+ {
+  "palavra": "a",
+  "inicio": 20.8,
+  "fim": 21.225
+ },
+ {
+  "palavra": "cozinha",
+  "inicio": 21.225,
+  "fim": 21.65
+ },
+ {
+  "palavra": "de",
+  "inicio": 21.65,
+  "fim": 22.075
+ },
+ {
+  "palavra": "restaurante.",
+  "inicio": 22.075,
+  "fim": 22.5
+ },
+ {
+  "palavra": "E",
+  "inicio": 22.9,
+  "fim": 23.325
+ },
+ {
+  "palavra": "a",
+  "inicio": 23.325,
+  "fim": 23.75
+ },
+ {
+  "palavra": "sala",
+  "inicio": 23.75,
+  "fim": 24.175
+ },
+ {
+  "palavra": "de",
+  "inicio": 24.175,
+  "fim": 24.6
+ },
+ {
+  "palavra": "servidores,",
+  "inicio": 24.6,
+  "fim": 25.025
+ },
+ {
+  "palavra": "cheia",
+  "inicio": 25.025,
+  "fim": 25.45
+ },
+ {
+  "palavra": "de",
+  "inicio": 25.45,
+  "fim": 25.875
+ },
+ {
+  "palavra": "luzinhas.",
+  "inicio": 25.875,
+  "fim": 26.3
+ },
+ {
+  "palavra": "Na",
+  "inicio": 26.7,
+  "fim": 27.078
+ },
+ {
+  "palavra": "festa,",
+  "inicio": 27.078,
+  "fim": 27.456
+ },
+ {
+  "palavra": "o",
+  "inicio": 27.456,
+  "fim": 27.833
+ },
+ {
+  "palavra": "mascote",
+  "inicio": 27.833,
+  "fim": 28.211
+ },
+ {
+  "palavra": "assopra",
+  "inicio": 28.211,
+  "fim": 28.589
+ },
+ {
+  "palavra": "as",
+  "inicio": 28.589,
+  "fim": 28.967
+ },
+ {
+  "palavra": "velas",
+  "inicio": 28.967,
+  "fim": 29.344
+ },
+ {
+  "palavra": "do",
+  "inicio": 29.344,
+  "fim": 29.722
+ },
+ {
+  "palavra": "bolo.",
+  "inicio": 29.722,
+  "fim": 30.1
+ }
+]

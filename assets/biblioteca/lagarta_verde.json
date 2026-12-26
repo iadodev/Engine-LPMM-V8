@@ -1,0 +1,262 @@
+{
+ "id": "lagarta_verde",
+ "nome": "Lagarta",
+ "categoria": "animais",
+ "descricao": "Lagarta verde de 1 m ao longo de Z (cabeça em +Z) com perninhas, pintas e antenas (reduza com \"escala\")",
+ "cores": {
+  "principal": "#8bc34a"
+ },
+ "pecas": [
+  {
+   "forma": "esfera",
+   "raio": 0.16,
+   "pos": [
+    0,
+    0.17,
+    -0.42
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.035,
+   "pos": [
+    0,
+    0.33,
+    -0.42
+   ],
+   "cor": "#f9a825"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.16,
+   "pos": [
+    0,
+    0.22,
+    -0.25
+   ],
+   "cor": "#9ccc65"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.035,
+   "pos": [
+    0,
+    0.38,
+    -0.25
+   ],
+   "cor": "#f9a825"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.16,
+   "pos": [
+    0,
+    0.17,
+    -0.08
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.035,
+   "pos": [
+    0,
+    0.33,
+    -0.08
+   ],
+   "cor": "#f9a825"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.16,
+   "pos": [
+    0,
+    0.22,
+    0.09
+   ],
+   "cor": "#9ccc65"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.035,
+   "pos": [
+    0,
+    0.38,
+    0.09
+   ],
+   "cor": "#f9a825"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.16,
+   "pos": [
+    0,
+    0.17,
+    0.26
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.035,
+   "pos": [
+    0,
+    0.33,
+    0.26
+   ],
+   "cor": "#f9a825"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.2,
+   "pos": [
+    0,
+    0.26,
+    0.46
+   ],
+   "cor": "#7cb342"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.065,
+   "pos": [
+    -0.08,
+    0.33,
+    0.6
+   ],
+   "cor": "#ffffff",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.16,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.034,
+   "pos": [
+    -0.08,
+    0.33,
+    0.65
+   ],
+   "cor": "#1b1b1b",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.16,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "toro",
+   "raio": 0.05,
+   "espessura": 0.012,
+   "pos": [
+    0,
+    0.21,
+    0.63
+   ],
+   "cor": "#33691e",
+   "giro": [
+    0,
+    0,
+    180
+   ],
+   "arco": 180
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.015,
+   "altura": 0.1755,
+   "pos": [
+    -0.07,
+    0.42,
+    0.46
+   ],
+   "cor": "#33691e",
+   "giro": [
+    13.1859,
+    2.3361,
+    20.0089
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.015,
+   "altura": 0.1755,
+   "pos": [
+    0.07,
+    0.42,
+    0.46
+   ],
+   "cor": "#33691e",
+   "giro": [
+    13.1859,
+    -2.3361,
+    -20.0089
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.035,
+   "pos": [
+    -0.13,
+    0.59,
+    0.5
+   ],
+   "cor": "#f9a825",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.26,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.03,
+   "altura": 0.1,
+   "pos": [
+    -0.1,
+    0,
+    -0.42
+   ],
+   "cor": "#33691e",
+   "repetir": {
+    "n": 5,
+    "passo": [
+     0,
+     0,
+     0.17
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.03,
+   "altura": 0.1,
+   "pos": [
+    0.1,
+    0,
+    -0.42
+   ],
+   "cor": "#33691e",
+   "repetir": {
+    "n": 5,
+    "passo": [
+     0,
+     0,
+     0.17
+    ]
+   }
+  }
+ ]
+}

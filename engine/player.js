@@ -5,6 +5,7 @@
 // URL: /engine/player.html?projeto=projects/exemplo            (visualizar no navegador, com controles)
 //      /engine/player.html?projeto=projects/exemplo&render=1   (usado pelo render, sem controles)
 
+import {planeNear} from './v8/depth.js'
 import * as THREE from 'three';
 import { setEnvironmentTime } from '../assets/index.js';
 import { criarLegendas } from './legendas.js';
@@ -154,7 +155,7 @@ const ponto3d = (cena, p, t) => {
   if (p.ancora && !p.desloca) {
     const ent = cena.ents[p.ancora];
     const tr = trajeto(ent, t);
-    return new THREE.Vector3(tr.x, tr.y + (ent.baseY || 0) + ent.tamanho[1] * (p.alturaRel ?? 0.5), tr.z);
+    return new THREE.Vector3(tr.x, tr.y + (ent.baseY || 0) + ent.tamanho[1] * (p.alturaRel ?? 0.5), tr.z).add(ent.leva8 || { x: 0, y: 0, z: 0 });
   }
   return resolverPonto(cena, p, t, new THREE.Vector3());
 };
@@ -182,13 +183,13 @@ function aplicarAmbiente(cena) {
   const clima = amb.clima || 'limpo';
   const fundo = amb.fundo ?? 'campo';
   const temRua = (cena.def.objetos || []).some((o) => o.asset === 'rua_reta' || o.asset === 'cruzamento');
-  const v3 = !!cena.def.vida;
+  const v3 = !!cena.def.vida || sb.versao >= 8; // V8: parque, obra e praia completos mesmo sem figurantes
   const v4 = sb.versao >= 4;
-  const chave = JSON.stringify([horario, clima, fundo, amb.chao, amb.decoracao, amb.nuvens, amb.sol, temRua, v3, cena.def.vida?.vegetacao, v4, amb.variacao, amb.horizonte, amb.corte, amb.buraco, amb.povoado, amb.raios, ...(sb.versao >= 7 && (amb.ciclo || Array.isArray(amb.horario)) ? [amb.horario, amb.ciclo] : [])]); // V7: cena fixa depois de uma que anoitece não herda a noite
+  const chave = JSON.stringify([horario, clima, fundo, amb.chao, amb.decoracao, amb.nuvens, amb.sol, temRua, v3, cena.def.vida?.vegetacao, v4, amb.variacao, amb.horizonte, amb.corte, amb.buraco, amb.povoado, amb.raios, cena.def.v8?.city?.cinematic, ...(sb.versao >= 7 && (amb.ciclo || Array.isArray(amb.horario)) ? [amb.horario, amb.ciclo] : [])]); // V7: cena fixa depois de uma que anoitece não herda a noite
   if (chave === ambAtual) return;
   ambAtual = chave;
   setEnvironmentTime(scene, env, horario);
-  ambInfo = fundos.aplicar(env, { fundo, chao: amb.chao, clima, horario, nuvens: amb.nuvens, sol: amb.sol, v3, v4, v5: sb.versao >= 5, horizonte: amb.horizonte, v6: sb.versao >= 6, v7: sb.versao >= 7, corte: amb.corte, buraco: amb.buraco, povoado: amb.povoado, raios: amb.raios, variacao: amb.variacao || 0, vegetacao: (cena.def.vida?.vegetacao ?? 1) * (v4 && perfil ? perfil.vegetacao : 1) });
+  ambInfo = fundos.aplicar(env, { terrenoProprio: cena.def.v8?.city?.cinematic, fundo, chao: amb.chao, clima, horario, nuvens: amb.nuvens, sol: amb.sol, v3, v4, v5: sb.versao >= 5, horizonte: amb.horizonte, v6: sb.versao >= 6, v7: sb.versao >= 7, v8: sb.versao >= 8, corte: amb.corte, buraco: amb.buraco, povoado: amb.povoado, raios: amb.raios, variacao: amb.variacao || 0, vegetacao: (cena.def.vida?.vegetacao ?? 1) * (v4 && perfil ? perfil.vegetacao : 1) });
   elevSol = ELEV[horario] ?? 1;
   if (sb.versao >= 7) fundos.estrelas.material.opacity = 1; // o horário dinâmico de outra cena deixa as estrelas apagadas
   fundos.noite(horario === 'noite' ? 1 : 0);
@@ -209,7 +210,7 @@ function aplicarAmbiente(cena) {
   if (ambInfo.espaco) { scene.background = new THREE.Color('#05060f'); scene.fog.near = 400; }
   const decorar = amb.decoracao !== false && ambInfo.chao === 'grama' && !temRua && !ambInfo.interno;
   if (ambInfo.fixo && ambInfo.chao !== 'grama') fundos.chaoMesh.material.color.set(ambInfo.chao === 'terra' ? '#9c7a52' : ambInfo.chao === 'areia' ? '#e6d3a1' : ambInfo.chao !== 'concreto' && CHAO[ambInfo.chao] ? CHAO[ambInfo.chao] : '#bdbdb7');
-  fundos.decoracao.visible = decorar;
+  fundos.decoracao.visible = decorar && !cena.def.v8?.city?.cinematic;
 }
 
 window.renderAt = (tReal) => {
@@ -245,6 +246,9 @@ window.renderAt = (tReal) => {
   cam = efeitos.ajustarCamera(cena, t, cam);
   camera.position.copy(cam.pos);
   camera.lookAt(cam.look);
+  const cityCinema = cena.def.v8?.city?.cinematic === true;
+  const near = planeNear(cena.def,sb.versao);
+  if (camera.near !== near) { camera.near = near; camera.updateProjectionMatrix(); }
   if (camera.fov !== cam.fov) { camera.fov = cam.fov; camera.updateProjectionMatrix(); }
   const distCam = cam.pos.distanceTo(cam.look);
   palco.definirFoco?.(distCam);
@@ -254,6 +258,7 @@ window.renderAt = (tReal) => {
   Object.assign(env.sun.shadow.camera, { left: -area, right: area, top: area, bottom: -area, far: area * 5 });
   env.sun.shadow.camera.updateProjectionMatrix();
   if (ambInfo?.clima !== 'neblina') scene.fog.far = Math.max(520, distCam * 6);
+  if (cityCinema && ambInfo?.clima !== 'neblina') { scene.fog.near = 46; scene.fog.far = 196; }
   fundos.atualizar(t, cam.pos, cam.look, ambInfo);
   if (sb.versao >= 7) aplicarSubmerso(scene, cena, cam.pos); // V7: câmera debaixo d'água
   camera.updateMatrixWorld();
@@ -267,7 +272,7 @@ window.renderAt = (tReal) => {
     if (fase < 0.16 && Number(fx.style.opacity) < 0.5) { fx.style.background = '#eef4ff'; fx.style.opacity = String(fase < 0.05 || fase > 0.1 ? 0.55 : 0.15); }
   }
   const baseLegenda = sb.legendas?.posicaoY ?? 0.68;
-  const posLegenda = String(baseLegenda + (tituloVisivel ? 0.05 : 0));
+  const posLegenda = String(baseLegenda + (tituloVisivel && !sb.legendas?.fixa ? 0.05 : 0));
   if (legendaEl.dataset.pos !== posLegenda) { legendaEl.dataset.pos = posLegenda; legendaEl.style.setProperty('--pos-legenda', posLegenda); }
   if (legendas) legendas.atualizar(t);
 

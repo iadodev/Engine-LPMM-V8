@@ -1,0 +1,154 @@
+{
+ "id": "botijao_gas",
+ "nome": "Botijão de gás",
+ "categoria": "interior",
+ "descricao": "Botijão de gás de cozinha de 13 kg (0,4 × 0,5 m) com alça e registro",
+ "cores": {
+  "principal": "#1e88e5"
+ },
+ "pecas": [
+  {
+   "forma": "perfil",
+   "pontos": [
+    [
+     0.01,
+     0.03
+    ],
+    [
+     0.13,
+     0.04
+    ],
+    [
+     0.19,
+     0.1
+    ],
+    [
+     0.2,
+     0.22
+    ],
+    [
+     0.19,
+     0.34
+    ],
+    [
+     0.12,
+     0.4
+    ],
+    [
+     0.01,
+     0.41
+    ]
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "lados": 24
+  },
+  {
+   "forma": "toro",
+   "raio": 0.2,
+   "espessura": 0.012,
+   "pos": [
+    0,
+    0.21,
+    0
+   ],
+   "cor": "#1565c0",
+   "giro": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.14,
+   "altura": 0.05,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "#1565c0"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.03,
+   "altura": 0.07,
+   "pos": [
+    0,
+    0.39,
+    0
+   ],
+   "cor": "#f2c94c"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.02,
+   "altura": 0.08,
+   "pos": [
+    -0.04,
+    0.46,
+    0
+   ],
+   "cor": "#455a64",
+   "giro": [
+    0,
+    0,
+    -90
+   ]
+  },
+  {
+   "forma": "toro",
+   "raio": 0.11,
+   "espessura": 0.016,
+   "pos": [
+    0,
+    0.49,
+    0
+   ],
+   "cor": "$principal",
+   "giro": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.014,
+   "altura": 0.11,
+   "pos": [
+    0.11,
+    0.38,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.014,
+   "altura": 0.11,
+   "pos": [
+    -0.11,
+    0.38,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.014,
+   "altura": 0.11,
+   "pos": [
+    0,
+    0.38,
+    -0.11
+   ],
+   "cor": "$principal"
+  }
+ ]
+}

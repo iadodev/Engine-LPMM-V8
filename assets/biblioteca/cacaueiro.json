@@ -1,0 +1,339 @@
+{
+ "id": "cacaueiro",
+ "nome": "Cacaueiro",
+ "categoria": "vegetacao",
+ "descricao": "Pé de cacau de 3,7 m com os frutos amarelos e laranja presos no tronco",
+ "cores": {
+  "principal": "#3f8f3a"
+ },
+ "pecas": [
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0.08,
+     1,
+     0
+    ],
+    [
+     -0.05,
+     1.8,
+     0.05
+    ]
+   ],
+   "raio": 0.13,
+   "cor": "#6d4c33"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     -0.03,
+     1.5,
+     0
+    ],
+    [
+     -0.7,
+     2.3,
+     0.1
+    ]
+   ],
+   "raio": 0.08,
+   "cor": "#6d4c33"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     -0.03,
+     1.7,
+     0
+    ],
+    [
+     0.75,
+     2.5,
+     0.05
+    ]
+   ],
+   "raio": 0.08,
+   "cor": "#6d4c33"
+  },
+  {
+   "forma": "esfera",
+   "raio": 1,
+   "pos": [
+    0,
+    3,
+    0
+   ],
+   "cor": "#3f8f3a",
+   "achatar": [
+    1,
+    0.72,
+    1
+   ],
+   "lados": 10
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.75,
+   "pos": [
+    -0.95,
+    2.6,
+    0.1
+   ],
+   "cor": "#4a9c42",
+   "achatar": [
+    1,
+    0.72,
+    1
+   ],
+   "lados": 10
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.8,
+   "pos": [
+    0.95,
+    2.7,
+    0.1
+   ],
+   "cor": "#357f33",
+   "achatar": [
+    1,
+    0.72,
+    1
+   ],
+   "lados": 10
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.65,
+   "pos": [
+    0.1,
+    2.7,
+    0.75
+   ],
+   "cor": "#57a84c",
+   "achatar": [
+    1,
+    0.72,
+    1
+   ],
+   "lados": 10
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.7,
+   "pos": [
+    -0.1,
+    2.7,
+    -0.7
+   ],
+   "cor": "#357f33",
+   "achatar": [
+    1,
+    0.72,
+    1
+   ],
+   "lados": 10
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.13,
+   "pos": [
+    0.2,
+    0.75,
+    0.1
+   ],
+   "cor": "#f39c12",
+   "achatar": [
+    0.85,
+    1.5,
+    0.85
+   ],
+   "lados": 10
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.02,
+   "altura": 0.103,
+   "pos": [
+    0.2,
+    0.92,
+    0.1
+   ],
+   "cor": "#5d4037",
+   "giro": [
+    -29.0546,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.13,
+   "pos": [
+    -0.14,
+    1.1,
+    0.12
+   ],
+   "cor": "#d84315",
+   "achatar": [
+    0.85,
+    1.5,
+    0.85
+   ],
+   "lados": 10
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.02,
+   "altura": 0.103,
+   "pos": [
+    -0.14,
+    1.27,
+    0.12
+   ],
+   "cor": "#5d4037",
+   "giro": [
+    -29.0546,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.13,
+   "pos": [
+    0.2,
+    1.35,
+    0.12
+   ],
+   "cor": "#f9a825",
+   "achatar": [
+    0.85,
+    1.5,
+    0.85
+   ],
+   "lados": 10
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.02,
+   "altura": 0.103,
+   "pos": [
+    0.2,
+    1.52,
+    0.12
+   ],
+   "cor": "#5d4037",
+   "giro": [
+    -29.0546,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.13,
+   "pos": [
+    -0.55,
+    1.75,
+    0.22
+   ],
+   "cor": "#ef6c00",
+   "achatar": [
+    0.85,
+    1.5,
+    0.85
+   ],
+   "lados": 10
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.02,
+   "altura": 0.103,
+   "pos": [
+    -0.55,
+    1.92,
+    0.22
+   ],
+   "cor": "#5d4037",
+   "giro": [
+    -29.0546,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.13,
+   "pos": [
+    0.5,
+    1.9,
+    0.2
+   ],
+   "cor": "#f9a825",
+   "achatar": [
+    0.85,
+    1.5,
+    0.85
+   ],
+   "lados": 10
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.02,
+   "altura": 0.103,
+   "pos": [
+    0.5,
+    2.07,
+    0.2
+   ],
+   "cor": "#5d4037",
+   "giro": [
+    -29.0546,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.13,
+   "pos": [
+    -0.1,
+    1.55,
+    0.2
+   ],
+   "cor": "#f39c12",
+   "achatar": [
+    0.85,
+    1.5,
+    0.85
+   ],
+   "lados": 10
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.02,
+   "altura": 0.103,
+   "pos": [
+    -0.1,
+    1.72,
+    0.2
+   ],
+   "cor": "#5d4037",
+   "giro": [
+    -29.0546,
+    0,
+    0
+   ]
+  }
+ ]
+}

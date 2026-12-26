@@ -1,0 +1,523 @@
+{
+ "id": "espuma_proa",
+ "nome": "Espuma da proa",
+ "categoria": "natureza",
+ "descricao": "Espuma baixa em V (2,6 m) na frente de uma jangada que anda para +Z",
+ "cores": {
+  "principal": "#ffffff"
+ },
+ "pecas": [
+  {
+   "forma": "esfera",
+   "raio": 0.2015,
+   "pos": [
+    -0.0976,
+    0.1609,
+    0.2222
+   ],
+   "cor": "#cdebf7",
+   "achatar": [
+    1.2,
+    0.7,
+    1.1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.2083,
+   "pos": [
+    -0.2324,
+    0.1372,
+    0.2489
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1.2,
+    0.7,
+    1.1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1791,
+   "pos": [
+    -0.2653,
+    0.158,
+    0.2842
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1.2,
+    0.7,
+    1.1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1784,
+   "pos": [
+    -0.3512,
+    0.1603,
+    0.2573
+   ],
+   "cor": "#cdebf7",
+   "achatar": [
+    1.2,
+    0.7,
+    1.1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1168,
+   "pos": [
+    -0.4897,
+    0.1467,
+    0.2224
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1.2,
+    0.7,
+    1.1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1292,
+   "pos": [
+    -0.5638,
+    0.1586,
+    0.0412
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1.2,
+    0.7,
+    1.1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1281,
+   "pos": [
+    -0.6041,
+    0.1463,
+    0.0858
+   ],
+   "cor": "#cdebf7",
+   "achatar": [
+    1.2,
+    0.7,
+    1.1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1057,
+   "pos": [
+    -0.6694,
+    0.1366,
+    -0.0019
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1.2,
+    0.7,
+    1.1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1418,
+   "pos": [
+    -0.834,
+    0.0805,
+    -0.0937
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1.2,
+    0.7,
+    1.1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1153,
+   "pos": [
+    -0.8411,
+    0.0941,
+    -0.2035
+   ],
+   "cor": "#cdebf7",
+   "achatar": [
+    1.2,
+    0.7,
+    1.1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1073,
+   "pos": [
+    -1.0216,
+    0.1122,
+    -0.363
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1.2,
+    0.7,
+    1.1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.0811,
+   "pos": [
+    -1.0474,
+    0.1255,
+    -0.3796
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1.2,
+    0.7,
+    1.1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1277,
+   "pos": [
+    -1.1714,
+    0.0951,
+    -0.5158
+   ],
+   "cor": "#cdebf7",
+   "achatar": [
+    1.2,
+    0.7,
+    1.1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.104,
+   "pos": [
+    -1.2925,
+    0.0565,
+    -0.7817
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1.2,
+    0.7,
+    1.1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.109,
+   "pos": [
+    -1.2949,
+    0.0928,
+    -0.9053
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1.2,
+    0.7,
+    1.1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.0848,
+   "pos": [
+    -1.4046,
+    0.0879,
+    -0.986
+   ],
+   "cor": "#cdebf7",
+   "achatar": [
+    1.2,
+    0.7,
+    1.1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1924,
+   "pos": [
+    0.1347,
+    0.134,
+    0.2598
+   ],
+   "cor": "#cdebf7",
+   "achatar": [
+    1.2,
+    0.7,
+    1.1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1408,
+   "pos": [
+    0.1567,
+    0.1258,
+    0.3126
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1.2,
+    0.7,
+    1.1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1543,
+   "pos": [
+    0.2848,
+    0.1205,
+    0.2426
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1.2,
+    0.7,
+    1.1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1699,
+   "pos": [
+    0.3856,
+    0.1385,
+    0.2592
+   ],
+   "cor": "#cdebf7",
+   "achatar": [
+    1.2,
+    0.7,
+    1.1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1596,
+   "pos": [
+    0.4683,
+    0.1609,
+    0.1123
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1.2,
+    0.7,
+    1.1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.157,
+   "pos": [
+    0.4718,
+    0.1091,
+    0.1841
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1.2,
+    0.7,
+    1.1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1368,
+   "pos": [
+    0.6652,
+    0.1565,
+    0.0418
+   ],
+   "cor": "#cdebf7",
+   "achatar": [
+    1.2,
+    0.7,
+    1.1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1564,
+   "pos": [
+    0.7361,
+    0.114,
+    -0.0045
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1.2,
+    0.7,
+    1.1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1755,
+   "pos": [
+    0.7609,
+    0.1065,
+    -0.1597
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1.2,
+    0.7,
+    1.1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1616,
+   "pos": [
+    0.9175,
+    0.124,
+    -0.2274
+   ],
+   "cor": "#cdebf7",
+   "achatar": [
+    1.2,
+    0.7,
+    1.1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1299,
+   "pos": [
+    1.0258,
+    0.0747,
+    -0.3746
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1.2,
+    0.7,
+    1.1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1411,
+   "pos": [
+    1.1116,
+    0.0682,
+    -0.4534
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1.2,
+    0.7,
+    1.1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1051,
+   "pos": [
+    1.2146,
+    0.0764,
+    -0.5402
+   ],
+   "cor": "#cdebf7",
+   "achatar": [
+    1.2,
+    0.7,
+    1.1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1224,
+   "pos": [
+    1.2199,
+    0.0789,
+    -0.7982
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1.2,
+    0.7,
+    1.1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1046,
+   "pos": [
+    1.3474,
+    0.0998,
+    -0.8446
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1.2,
+    0.7,
+    1.1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.108,
+   "pos": [
+    1.4805,
+    0.0745,
+    -1.0731
+   ],
+   "cor": "#cdebf7",
+   "achatar": [
+    1.2,
+    0.7,
+    1.1
+   ],
+   "lados": 8
+  }
+ ]
+}

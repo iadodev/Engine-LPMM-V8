@@ -1,0 +1,239 @@
+{
+ "id": "casal_bussola",
+ "nome": "Rosa dos ventos no chão",
+ "categoria": "objetos",
+ "descricao": "Disco com a seta vermelha do norte apontando para +Z (gire o objeto para mudar o norte)",
+ "cores": {
+  "principal": "#fffdf5"
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 1.7,
+   "altura": 0.06,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "lados": 40
+  },
+  {
+   "forma": "toro",
+   "raio": 1.55,
+   "espessura": 0.07,
+   "pos": [
+    0,
+    0.07,
+    0
+   ],
+   "cor": "#37474f",
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "lados": 40
+  },
+  {
+   "forma": "extrusao",
+   "pontos": [
+    [
+     0,
+     -1.5
+    ],
+    [
+     0.38,
+     0
+    ],
+    [
+     -0.38,
+     0
+    ]
+   ],
+   "profundidade": 0.05,
+   "pos": [
+    0,
+    0.1,
+    0
+   ],
+   "cor": "#e53935",
+   "giro": [
+    -90,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "extrusao",
+   "pontos": [
+    [
+     0,
+     1.5
+    ],
+    [
+     0.38,
+     0
+    ],
+    [
+     -0.38,
+     0
+    ]
+   ],
+   "profundidade": 0.05,
+   "pos": [
+    0,
+    0.1,
+    0
+   ],
+   "cor": "#90a4ae",
+   "giro": [
+    -90,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "extrusao",
+   "pontos": [
+    [
+     0.95,
+     0
+    ],
+    [
+     0,
+     -0.22
+    ],
+    [
+     0,
+     0.22
+    ]
+   ],
+   "profundidade": 0.04,
+   "pos": [
+    0,
+    0.09,
+    0
+   ],
+   "cor": "#546e7a",
+   "giro": [
+    -90,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "extrusao",
+   "pontos": [
+    [
+     -0.95,
+     0
+    ],
+    [
+     0,
+     -0.22
+    ],
+    [
+     0,
+     0.22
+    ]
+   ],
+   "profundidade": 0.04,
+   "pos": [
+    0,
+    0.09,
+    0
+   ],
+   "cor": "#546e7a",
+   "giro": [
+    -90,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.16,
+   "pos": [
+    0,
+    0.13,
+    0
+   ],
+   "cor": "#ffd54f"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     -0.3,
+     0.1,
+     2.75
+    ],
+    [
+     -0.3,
+     0.1,
+     1.95
+    ],
+    [
+     0.3,
+     0.1,
+     2.75
+    ],
+    [
+     0.3,
+     0.1,
+     1.95
+    ]
+   ],
+   "raio": 0.09,
+   "cor": "#d32f2f",
+   "brilho": 0.5
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     -0.28,
+     0.1,
+     -2.05
+    ],
+    [
+     0,
+     0.1,
+     -1.93
+    ],
+    [
+     0.28,
+     0.1,
+     -2.1
+    ],
+    [
+     0,
+     0.1,
+     -2.35
+    ],
+    [
+     -0.28,
+     0.1,
+     -2.6
+    ],
+    [
+     0,
+     0.1,
+     -2.77
+    ],
+    [
+     0.28,
+     0.1,
+     -2.65
+    ]
+   ],
+   "raio": 0.085,
+   "cor": "#546e7a"
+  }
+ ],
+ "ancoragem": {
+  "yMin": -0.03
+ }
+}

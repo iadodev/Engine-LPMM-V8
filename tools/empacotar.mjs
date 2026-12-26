@@ -21,6 +21,7 @@ const FORA = [
   /^projects\/[^/]+\/narracao\.(base|rvc)\.wav$/, /^tools\/dev(\/|$)/,
   // privacidade: a narração com a voz personalizada não vai dentro do kit (o modelo da voz nunca vai: fica em .voz/)
   /^projects\/dia-e-noite\/(narracao\.(wav|mp3)|voz\.json)$/,
+  /^memoria(\/|$)/, // cofre do Obsidian: conversas do criador
   /^package-lock\.json$/, /(^|\/)\.gitignore$/,
 ];
 const trocaAlvo = (arq, bloco) => {

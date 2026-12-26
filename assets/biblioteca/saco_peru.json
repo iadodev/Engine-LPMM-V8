@@ -1,0 +1,70 @@
+{
+ "id": "saco_peru",
+ "nome": "Saco fechado",
+ "categoria": "interior",
+ "descricao": "Saco plástico transparente fechado em volta do peru_ceia (mesma origem)",
+ "cores": {},
+ "pecas": [
+  {
+   "forma": "esfera",
+   "raio": 0.5,
+   "pos": [
+    0,
+    0.4,
+    0.02
+   ],
+   "cor": "#bfe6ff",
+   "achatar": [
+    1.28,
+    0.95,
+    1.22
+   ],
+   "opacidade": 0.2,
+   "lados": 24
+  },
+  {
+   "forma": "cone",
+   "raio": 0.11,
+   "altura": 0.13,
+   "pos": [
+    0,
+    0.82,
+    0
+   ],
+   "cor": "#cfe9fb",
+   "opacidade": 0.6
+  },
+  {
+   "forma": "toro",
+   "raio": 0.05,
+   "espessura": 0.022,
+   "pos": [
+    0,
+    0.9,
+    0
+   ],
+   "cor": "#1e88e5",
+   "giro": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.05,
+   "pos": [
+    0,
+    0.97,
+    0
+   ],
+   "cor": "#cfe9fb",
+   "achatar": [
+    1.3,
+    0.7,
+    1
+   ],
+   "opacidade": 0.7
+  }
+ ]
+}

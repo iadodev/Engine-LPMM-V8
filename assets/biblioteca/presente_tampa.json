@@ -1,0 +1,96 @@
+{
+ "id": "presente_tampa",
+ "nome": "Tampa do presente",
+ "categoria": "objetos",
+ "descricao": "Tampa com laço do presente_natal (origem na base da tampa)",
+ "cores": {
+  "principal": "#e53935",
+  "fita": "#ffd54f"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.99,
+    0.18,
+    0.99
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.16,
+    0.185,
+    0.995
+   ],
+   "pos": [
+    0,
+    -0.0025,
+    0
+   ],
+   "cor": "$fita"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.995,
+    0.185,
+    0.16
+   ],
+   "pos": [
+    0,
+    -0.0025,
+    0
+   ],
+   "cor": "$fita"
+  },
+  {
+   "forma": "toro",
+   "raio": 0.13,
+   "espessura": 0.04,
+   "pos": [
+    -0.14,
+    0.29,
+    0
+   ],
+   "cor": "$fita",
+   "giro": [
+    0,
+    0,
+    35
+   ]
+  },
+  {
+   "forma": "toro",
+   "raio": 0.13,
+   "espessura": 0.04,
+   "pos": [
+    0.14,
+    0.29,
+    0
+   ],
+   "cor": "$fita",
+   "giro": [
+    0,
+    0,
+    -35
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.07,
+   "pos": [
+    0,
+    0.23,
+    0
+   ],
+   "cor": "$fita"
+  }
+ ]
+}

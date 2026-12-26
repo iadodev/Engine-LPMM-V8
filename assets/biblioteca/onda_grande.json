@@ -1,4 +1,5 @@
 {
+ "ancoragem": {"origem": "nível do mar", "yMin": -0.5},
  "id": "onda_grande",
  "nome": "Onda grande",
  "categoria": "natureza",

@@ -1,0 +1,58 @@
+{
+ "id": "alfinete_mapa",
+ "nome": "Alfinete de mapa",
+ "categoria": "escola",
+ "descricao": "Alfinete de mapa de 80 cm, com a ponta na origem",
+ "cores": {
+  "principal": "#e53935"
+ },
+ "pecas": [
+  {
+   "forma": "cone",
+   "raio": 0.15,
+   "altura": 0.5,
+   "pos": [
+    0,
+    0.5,
+    0
+   ],
+   "cor": "$principal",
+   "giro": [
+    0,
+    0,
+    180
+   ],
+   "lados": 18
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.2,
+   "pos": [
+    0,
+    0.56,
+    0
+   ],
+   "cor": "$principal",
+   "lados": 18
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.095,
+   "pos": [
+    0,
+    0.57,
+    0.14
+   ],
+   "cor": "#ffffff",
+   "lados": 14
+  }
+ ],
+ "variantes": {
+  "verde": {
+   "principal": "#2e9e4f"
+  },
+  "laranja": {
+   "principal": "#fb8c00"
+  }
+ }
+}

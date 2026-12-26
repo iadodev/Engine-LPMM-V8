@@ -37,7 +37,7 @@
    "software": false
   }
  ],
- "quando": "2026-12-09T16:47:15.288Z",
+ "quando": "2026-12-23T03:16:47.715Z",
  "ambiente": {
   "navegador": "Chromium sem janela",
   "gpu": "SwiftShader (CPU) se não houver placa",
@@ -77,366 +77,366 @@
    44,
    44
   ],
-  "quadroMs": 43,
-  "cargaMs": 7328
+  "quadroMs": 40,
+  "cargaMs": 6196
  },
  "memoria": {
   "sobDemanda": {
    "serie": [
     {
      "cena": 1,
-     "heapMB": 33.1,
+     "heapMB": 40.7,
      "geometrias": 98,
      "texturas": 11,
      "cenasNaMemoria": 1
     },
     {
      "cena": 2,
-     "heapMB": 52.5,
+     "heapMB": 62.4,
      "geometrias": 171,
      "texturas": 12,
      "cenasNaMemoria": 2
     },
     {
      "cena": 3,
-     "heapMB": 43.2,
+     "heapMB": 56.1,
      "geometrias": 162,
      "texturas": 13,
      "cenasNaMemoria": 2
     },
     {
      "cena": 4,
-     "heapMB": 41.1,
+     "heapMB": 60.7,
      "geometrias": 169,
      "texturas": 19,
      "cenasNaMemoria": 2
     },
     {
      "cena": 5,
-     "heapMB": 40,
+     "heapMB": 58.6,
      "geometrias": 219,
      "texturas": 18,
      "cenasNaMemoria": 2
     },
     {
      "cena": 6,
-     "heapMB": 44.4,
+     "heapMB": 66.6,
      "geometrias": 228,
      "texturas": 20,
      "cenasNaMemoria": 2
     },
     {
      "cena": 7,
-     "heapMB": 43.3,
+     "heapMB": 73.7,
      "geometrias": 186,
      "texturas": 22,
      "cenasNaMemoria": 2
     },
     {
      "cena": 8,
-     "heapMB": 42.3,
+     "heapMB": 76.7,
      "geometrias": 197,
      "texturas": 24,
      "cenasNaMemoria": 2
     },
     {
      "cena": 9,
-     "heapMB": 39.7,
+     "heapMB": 69.8,
      "geometrias": 227,
      "texturas": 21,
      "cenasNaMemoria": 2
     },
     {
      "cena": 10,
-     "heapMB": 51.7,
+     "heapMB": 79.6,
      "geometrias": 286,
      "texturas": 15,
      "cenasNaMemoria": 2
     },
     {
      "cena": 11,
-     "heapMB": 50.4,
+     "heapMB": 79.4,
      "geometrias": 309,
      "texturas": 17,
      "cenasNaMemoria": 2
     },
     {
      "cena": 12,
-     "heapMB": 48.6,
+     "heapMB": 81.4,
      "geometrias": 293,
      "texturas": 21,
      "cenasNaMemoria": 2
     },
     {
      "cena": 13,
-     "heapMB": 61.9,
+     "heapMB": 93.6,
      "geometrias": 292,
      "texturas": 19,
      "cenasNaMemoria": 2
     },
     {
      "cena": 14,
-     "heapMB": 47.1,
+     "heapMB": 80.8,
      "geometrias": 279,
      "texturas": 15,
      "cenasNaMemoria": 2
     },
     {
      "cena": 15,
-     "heapMB": 37.1,
+     "heapMB": 73.7,
      "geometrias": 281,
      "texturas": 16,
      "cenasNaMemoria": 2
     },
     {
      "cena": 16,
-     "heapMB": 36.1,
+     "heapMB": 77.6,
      "geometrias": 287,
      "texturas": 21,
      "cenasNaMemoria": 2
     },
     {
      "cena": 17,
-     "heapMB": 35.6,
+     "heapMB": 74.3,
      "geometrias": 298,
      "texturas": 18,
      "cenasNaMemoria": 2
     },
     {
      "cena": 18,
-     "heapMB": 40.1,
+     "heapMB": 80.2,
      "geometrias": 302,
      "texturas": 20,
      "cenasNaMemoria": 2
     },
     {
      "cena": 19,
-     "heapMB": 38.6,
+     "heapMB": 83.1,
      "geometrias": 256,
      "texturas": 22,
      "cenasNaMemoria": 2
     },
     {
      "cena": 20,
-     "heapMB": 36.4,
+     "heapMB": 79,
      "geometrias": 258,
      "texturas": 21,
      "cenasNaMemoria": 2
     },
     {
      "cena": 21,
-     "heapMB": 33,
+     "heapMB": 71.2,
      "geometrias": 258,
      "texturas": 18,
      "cenasNaMemoria": 2
     },
     {
      "cena": 22,
-     "heapMB": 42.8,
+     "heapMB": 77.9,
      "geometrias": 297,
      "texturas": 14,
      "cenasNaMemoria": 2
     },
     {
      "cena": 23,
-     "heapMB": 41.2,
+     "heapMB": 77.3,
      "geometrias": 310,
      "texturas": 16,
      "cenasNaMemoria": 2
     },
     {
      "cena": 24,
-     "heapMB": 39.3,
+     "heapMB": 78.6,
      "geometrias": 306,
      "texturas": 20,
      "cenasNaMemoria": 2
     }
    ],
    "igualNaVolta": true,
-   "cargaMs": 8541,
+   "cargaMs": 3526,
    "erros": []
   },
   "tudoCarregado": {
    "serie": [
     {
      "cena": 1,
-     "heapMB": 38,
+     "heapMB": 45.7,
      "geometrias": 98,
      "texturas": 11,
      "cenasNaMemoria": 24
     },
     {
      "cena": 2,
-     "heapMB": 55.6,
+     "heapMB": 65.5,
      "geometrias": 171,
      "texturas": 12,
      "cenasNaMemoria": 24
     },
     {
      "cena": 3,
-     "heapMB": 63.7,
+     "heapMB": 76.6,
      "geometrias": 196,
      "texturas": 14,
      "cenasNaMemoria": 24
     },
     {
      "cena": 4,
-     "heapMB": 66.9,
+     "heapMB": 86.5,
      "geometrias": 256,
      "texturas": 21,
      "cenasNaMemoria": 24
     },
     {
      "cena": 5,
-     "heapMB": 72,
+     "heapMB": 92.1,
      "geometrias": 324,
      "texturas": 22,
      "cenasNaMemoria": 24
     },
     {
      "cena": 6,
-     "heapMB": 79.4,
+     "heapMB": 109.4,
      "geometrias": 339,
      "texturas": 30,
      "cenasNaMemoria": 24
     },
     {
      "cena": 7,
-     "heapMB": 82,
+     "heapMB": 118.7,
      "geometrias": 351,
      "texturas": 34,
      "cenasNaMemoria": 24
     },
     {
      "cena": 8,
-     "heapMB": 88.8,
+     "heapMB": 138.2,
      "geometrias": 383,
      "texturas": 44,
      "cenasNaMemoria": 24
     },
     {
      "cena": 9,
-     "heapMB": 91.3,
+     "heapMB": 140.7,
      "geometrias": 419,
      "texturas": 45,
      "cenasNaMemoria": 24
     },
     {
      "cena": 10,
-     "heapMB": 106,
+     "heapMB": 163.7,
      "geometrias": 466,
      "texturas": 48,
      "cenasNaMemoria": 24
     },
     {
      "cena": 11,
-     "heapMB": 107.4,
+     "heapMB": 166.3,
      "geometrias": 503,
      "texturas": 52,
      "cenasNaMemoria": 24
     },
     {
      "cena": 12,
-     "heapMB": 116.3,
+     "heapMB": 181.2,
      "geometrias": 522,
      "texturas": 59,
      "cenasNaMemoria": 24
     },
     {
      "cena": 13,
-     "heapMB": 128.9,
+     "heapMB": 193.8,
      "geometrias": 525,
      "texturas": 60,
      "cenasNaMemoria": 24
     },
     {
      "cena": 14,
-     "heapMB": 120.2,
+     "heapMB": 193,
      "geometrias": 546,
      "texturas": 63,
      "cenasNaMemoria": 24
     },
     {
      "cena": 15,
-     "heapMB": 119.2,
+     "heapMB": 193.5,
      "geometrias": 549,
      "texturas": 66,
      "cenasNaMemoria": 24
     },
     {
      "cena": 16,
-     "heapMB": 121.1,
+     "heapMB": 200.3,
      "geometrias": 554,
      "texturas": 72,
      "cenasNaMemoria": 24
     },
     {
      "cena": 17,
-     "heapMB": 123.8,
+     "heapMB": 203,
      "geometrias": 580,
      "texturas": 73,
      "cenasNaMemoria": 24
     },
     {
      "cena": 18,
-     "heapMB": 129.8,
+     "heapMB": 216.2,
      "geometrias": 590,
      "texturas": 81,
      "cenasNaMemoria": 24
     },
     {
      "cena": 19,
-     "heapMB": 130.4,
+     "heapMB": 216.8,
      "geometrias": 600,
      "texturas": 85,
      "cenasNaMemoria": 24
     },
     {
      "cena": 20,
-     "heapMB": 132.1,
+     "heapMB": 223.2,
      "geometrias": 607,
      "texturas": 91,
      "cenasNaMemoria": 24
     },
     {
      "cena": 21,
-     "heapMB": 132.6,
+     "heapMB": 223.7,
      "geometrias": 615,
      "texturas": 92,
      "cenasNaMemoria": 24
     },
     {
      "cena": 22,
-     "heapMB": 141.2,
+     "heapMB": 235.3,
      "geometrias": 636,
      "texturas": 94,
      "cenasNaMemoria": 24
     },
     {
      "cena": 23,
-     "heapMB": 141.5,
+     "heapMB": 235.5,
      "geometrias": 639,
      "texturas": 97,
      "cenasNaMemoria": 24
     },
     {
      "cena": 24,
-     "heapMB": 151,
+     "heapMB": 249.8,
      "geometrias": 648,
      "texturas": 102,
      "cenasNaMemoria": 24
     }
    ],
    "igualNaVolta": true,
-   "cargaMs": 5558,
+   "cargaMs": 3933,
    "erros": []
   }
  },
  "cenarios": [
   {
    "i": 0,
-   "montagemMs": 18,
-   "quadroMs": 22,
+   "montagemMs": 19,
+   "quadroMs": 20,
    "chamadas": 263,
    "triangulos": 132541,
    "media": 171.4,
@@ -448,8 +448,8 @@
   },
   {
    "i": 1,
-   "montagemMs": 1806,
-   "quadroMs": 32,
+   "montagemMs": 1776,
+   "quadroMs": 30,
    "chamadas": 178,
    "triangulos": 172315,
    "media": 170.1,
@@ -461,21 +461,21 @@
   },
   {
    "i": 2,
-   "montagemMs": 169,
-   "quadroMs": 21,
-   "chamadas": 199,
+   "montagemMs": 159,
+   "quadroMs": 19,
+   "chamadas": 197,
    "triangulos": 178826,
-   "media": 140.7,
-   "desvio": 49.2,
-   "cores": 1121,
-   "hash": "dfe898fd",
+   "media": 140.9,
+   "desvio": 49.4,
+   "cores": 1131,
+   "hash": "bd026506",
    "fundo": "floresta",
    "v4": false
   },
   {
    "i": 3,
-   "montagemMs": 70,
-   "quadroMs": 15,
+   "montagemMs": 78,
+   "quadroMs": 17,
    "chamadas": 57,
    "triangulos": 55479,
    "media": 199.6,
@@ -487,8 +487,8 @@
   },
   {
    "i": 4,
-   "montagemMs": 206,
-   "quadroMs": 23,
+   "montagemMs": 209,
+   "quadroMs": 19,
    "chamadas": 53,
    "triangulos": 125729,
    "media": 186,
@@ -500,8 +500,8 @@
   },
   {
    "i": 5,
-   "montagemMs": 147,
-   "quadroMs": 36,
+   "montagemMs": 144,
+   "quadroMs": 33,
    "chamadas": 51,
    "triangulos": 121981,
    "media": 195.1,
@@ -513,8 +513,8 @@
   },
   {
    "i": 6,
-   "montagemMs": 415,
-   "quadroMs": 19,
+   "montagemMs": 407,
+   "quadroMs": 25,
    "chamadas": 126,
    "triangulos": 209297,
    "media": 168.5,
@@ -526,10 +526,10 @@
   },
   {
    "i": 7,
-   "montagemMs": 348,
-   "quadroMs": 16,
-   "chamadas": 65,
-   "triangulos": 241899,
+   "montagemMs": 611,
+   "quadroMs": 20,
+   "chamadas": 48,
+   "triangulos": 247343,
    "media": 152.9,
    "desvio": 43.3,
    "cores": 977,
@@ -539,8 +539,8 @@
   },
   {
    "i": 8,
-   "montagemMs": 276,
-   "quadroMs": 17,
+   "montagemMs": 391,
+   "quadroMs": 18,
    "chamadas": 49,
    "triangulos": 112083,
    "media": 161.4,
@@ -552,8 +552,8 @@
   },
   {
    "i": 9,
-   "montagemMs": 1530,
-   "quadroMs": 28,
+   "montagemMs": 1464,
+   "quadroMs": 21,
    "chamadas": 54,
    "triangulos": 88675,
    "media": 177.5,
@@ -565,8 +565,8 @@
   },
   {
    "i": 10,
-   "montagemMs": 1701,
-   "quadroMs": 25,
+   "montagemMs": 2386,
+   "quadroMs": 22,
    "chamadas": 122,
    "triangulos": 100263,
    "media": 183.3,
@@ -578,8 +578,8 @@
   },
   {
    "i": 11,
-   "montagemMs": 88,
-   "quadroMs": 18,
+   "montagemMs": 81,
+   "quadroMs": 19,
    "chamadas": 208,
    "triangulos": 157717,
    "media": 158.8,
@@ -591,21 +591,21 @@
   },
   {
    "i": 12,
-   "montagemMs": 118,
+   "montagemMs": 113,
    "quadroMs": 16,
    "chamadas": 70,
    "triangulos": 45745,
-   "media": 187.7,
-   "desvio": 39,
-   "cores": 551,
-   "hash": "b7643be8",
+   "media": 187.6,
+   "desvio": 38.9,
+   "cores": 552,
+   "hash": "19aa9659",
    "fundo": "polar",
    "v4": false
   },
   {
    "i": 13,
-   "montagemMs": 204,
-   "quadroMs": 20,
+   "montagemMs": 227,
+   "quadroMs": 19,
    "chamadas": 288,
    "triangulos": 144869,
    "media": 163.7,
@@ -617,9 +617,9 @@
   },
   {
    "i": 14,
-   "montagemMs": 54,
-   "quadroMs": 14,
-   "chamadas": 113,
+   "montagemMs": 59,
+   "quadroMs": 15,
+   "chamadas": 111,
    "triangulos": 179693,
    "media": 150.7,
    "desvio": 38.1,
@@ -630,8 +630,8 @@
   },
   {
    "i": 15,
-   "montagemMs": 89,
-   "quadroMs": 17,
+   "montagemMs": 59,
+   "quadroMs": 16,
    "chamadas": 120,
    "triangulos": 126437,
    "media": 168,
@@ -643,8 +643,8 @@
   },
   {
    "i": 16,
-   "montagemMs": 276,
-   "quadroMs": 15,
+   "montagemMs": 273,
+   "quadroMs": 13,
    "chamadas": 13,
    "triangulos": 19881,
    "media": 34.2,
@@ -656,8 +656,8 @@
   },
   {
    "i": 17,
-   "montagemMs": 102,
-   "quadroMs": 27,
+   "montagemMs": 148,
+   "quadroMs": 48,
    "chamadas": 14,
    "triangulos": 16589,
    "media": 120.5,
@@ -669,8 +669,8 @@
   },
   {
    "i": 18,
-   "montagemMs": 1361,
-   "quadroMs": 28,
+   "montagemMs": 1734,
+   "quadroMs": 35,
    "chamadas": 127,
    "triangulos": 260629,
    "media": 183.6,
@@ -682,8 +682,8 @@
   },
   {
    "i": 19,
-   "montagemMs": 198,
-   "quadroMs": 14,
+   "montagemMs": 191,
+   "quadroMs": 16,
    "chamadas": 100,
    "triangulos": 36965,
    "media": 198.8,
@@ -695,7 +695,7 @@
   },
   {
    "i": 20,
-   "montagemMs": 31,
+   "montagemMs": 27,
    "quadroMs": 28,
    "chamadas": 65,
    "triangulos": 25463,
@@ -708,7 +708,7 @@
   },
   {
    "i": 21,
-   "montagemMs": 107,
+   "montagemMs": 101,
    "quadroMs": 14,
    "chamadas": 47,
    "triangulos": 52329,
@@ -721,8 +721,8 @@
   },
   {
    "i": 22,
-   "montagemMs": 400,
-   "quadroMs": 15,
+   "montagemMs": 414,
+   "quadroMs": 16,
    "chamadas": 130,
    "triangulos": 89517,
    "media": 191.1,
@@ -734,8 +734,8 @@
   },
   {
    "i": 23,
-   "montagemMs": 245,
-   "quadroMs": 20,
+   "montagemMs": 366,
+   "quadroMs": 28,
    "chamadas": 114,
    "triangulos": 263983,
    "media": 163.7,
@@ -747,8 +747,8 @@
   },
   {
    "i": 24,
-   "montagemMs": 135,
-   "quadroMs": 20,
+   "montagemMs": 166,
+   "quadroMs": 24,
    "chamadas": 92,
    "triangulos": 68221,
    "media": 149.1,
@@ -760,8 +760,8 @@
   },
   {
    "i": 25,
-   "montagemMs": 139,
-   "quadroMs": 16,
+   "montagemMs": 159,
+   "quadroMs": 17,
    "chamadas": 104,
    "triangulos": 103829,
    "media": 213.3,
@@ -773,8 +773,8 @@
   },
   {
    "i": 26,
-   "montagemMs": 261,
-   "quadroMs": 41,
+   "montagemMs": 249,
+   "quadroMs": 42,
    "chamadas": 68,
    "triangulos": 274475,
    "media": 188.8,
@@ -786,8 +786,8 @@
   },
   {
    "i": 27,
-   "montagemMs": 346,
-   "quadroMs": 17,
+   "montagemMs": 334,
+   "quadroMs": 15,
    "chamadas": 71,
    "triangulos": 172201,
    "media": 170.4,
@@ -799,8 +799,8 @@
   },
   {
    "i": 28,
-   "montagemMs": 77,
-   "quadroMs": 43,
+   "montagemMs": 78,
+   "quadroMs": 41,
    "chamadas": 138,
    "triangulos": 97463,
    "media": 187.4,
@@ -812,8 +812,8 @@
   },
   {
    "i": 29,
-   "montagemMs": 422,
-   "quadroMs": 16,
+   "montagemMs": 404,
+   "quadroMs": 19,
    "chamadas": 131,
    "triangulos": 280589,
    "media": 170.6,
@@ -825,8 +825,8 @@
   },
   {
    "i": 30,
-   "montagemMs": 446,
-   "quadroMs": 37,
+   "montagemMs": 404,
+   "quadroMs": 36,
    "chamadas": 80,
    "triangulos": 191129,
    "media": 174.8,
@@ -838,8 +838,8 @@
   },
   {
    "i": 31,
-   "montagemMs": 330,
-   "quadroMs": 42,
+   "montagemMs": 322,
+   "quadroMs": 41,
    "chamadas": 135,
    "triangulos": 163807,
    "media": 166.2,
@@ -851,8 +851,8 @@
   },
   {
    "i": 32,
-   "montagemMs": 1530,
-   "quadroMs": 44,
+   "montagemMs": 1405,
+   "quadroMs": 40,
    "chamadas": 76,
    "triangulos": 343697,
    "media": 171.7,
@@ -864,8 +864,8 @@
   },
   {
    "i": 33,
-   "montagemMs": 234,
-   "quadroMs": 18,
+   "montagemMs": 199,
+   "quadroMs": 16,
    "chamadas": 52,
    "triangulos": 174257,
    "media": 207.5,
@@ -877,8 +877,8 @@
   },
   {
    "i": 34,
-   "montagemMs": 284,
-   "quadroMs": 39,
+   "montagemMs": 297,
+   "quadroMs": 40,
    "chamadas": 88,
    "triangulos": 125009,
    "media": 185.2,
@@ -903,8 +903,8 @@
   },
   {
    "i": 36,
-   "montagemMs": 228,
-   "quadroMs": 32,
+   "montagemMs": 223,
+   "quadroMs": 30,
    "chamadas": 35,
    "triangulos": 153549,
    "media": 176.5,
@@ -916,21 +916,21 @@
   },
   {
    "i": 37,
-   "montagemMs": 181,
+   "montagemMs": 153,
    "quadroMs": 31,
    "chamadas": 30,
    "triangulos": 167949,
    "media": 160.9,
-   "desvio": 35.7,
+   "desvio": 35.6,
    "cores": 814,
-   "hash": "c5d36acf",
+   "hash": "ff95d09f",
    "fundo": "porto",
    "v4": true
   },
   {
    "i": 38,
-   "montagemMs": 137,
-   "quadroMs": 94,
+   "montagemMs": 140,
+   "quadroMs": 92,
    "chamadas": 90,
    "triangulos": 5350595,
    "media": 146.1,
@@ -942,8 +942,8 @@
   },
   {
    "i": 39,
-   "montagemMs": 47,
-   "quadroMs": 52,
+   "montagemMs": 44,
+   "quadroMs": 45,
    "chamadas": 137,
    "triangulos": 169381,
    "media": 158.6,
@@ -955,8 +955,8 @@
   },
   {
    "i": 40,
-   "montagemMs": 64,
-   "quadroMs": 40,
+   "montagemMs": 34,
+   "quadroMs": 42,
    "chamadas": 127,
    "triangulos": 122041,
    "media": 178.3,
@@ -968,8 +968,8 @@
   },
   {
    "i": 41,
-   "montagemMs": 105,
-   "quadroMs": 16,
+   "montagemMs": 91,
+   "quadroMs": 15,
    "chamadas": 82,
    "triangulos": 124097,
    "media": 117.2,
@@ -981,8 +981,8 @@
   },
   {
    "i": 42,
-   "montagemMs": 178,
-   "quadroMs": 19,
+   "montagemMs": 161,
+   "quadroMs": 18,
    "chamadas": 95,
    "triangulos": 104535,
    "media": 167.1,
@@ -994,7 +994,7 @@
   },
   {
    "i": 43,
-   "montagemMs": 246,
+   "montagemMs": 226,
    "quadroMs": 18,
    "chamadas": 90,
    "triangulos": 408669,
@@ -1007,7 +1007,7 @@
   },
   {
    "i": 44,
-   "montagemMs": 70,
+   "montagemMs": 65,
    "quadroMs": 15,
    "chamadas": 96,
    "triangulos": 51345,
@@ -1020,7 +1020,7 @@
   },
   {
    "i": 45,
-   "montagemMs": 185,
+   "montagemMs": 166,
    "quadroMs": 20,
    "chamadas": 78,
    "triangulos": 186507,
@@ -1033,8 +1033,8 @@
   },
   {
    "i": 46,
-   "montagemMs": 96,
-   "quadroMs": 19,
+   "montagemMs": 104,
+   "quadroMs": 18,
    "chamadas": 39,
    "triangulos": 39253,
    "media": 176.7,
@@ -1046,7 +1046,7 @@
   },
   {
    "i": 47,
-   "montagemMs": 94,
+   "montagemMs": 85,
    "quadroMs": 16,
    "chamadas": 148,
    "triangulos": 48865,
@@ -1059,8 +1059,8 @@
   },
   {
    "i": 48,
-   "montagemMs": 61,
-   "quadroMs": 29,
+   "montagemMs": 60,
+   "quadroMs": 28,
    "chamadas": 34,
    "triangulos": 228891,
    "media": 187.7,
@@ -1072,7 +1072,7 @@
   },
   {
    "i": 49,
-   "montagemMs": 40,
+   "montagemMs": 37,
    "quadroMs": 15,
    "chamadas": 33,
    "triangulos": 85095,
@@ -1085,8 +1085,8 @@
   },
   {
    "i": 50,
-   "montagemMs": 169,
-   "quadroMs": 13,
+   "montagemMs": 157,
+   "quadroMs": 14,
    "chamadas": 41,
    "triangulos": 44783,
    "media": 151.2,
@@ -1098,8 +1098,8 @@
   },
   {
    "i": 51,
-   "montagemMs": 18,
-   "quadroMs": 28,
+   "montagemMs": 16,
+   "quadroMs": 26,
    "chamadas": 42,
    "triangulos": 38443,
    "media": 195.3,
@@ -1111,8 +1111,8 @@
   },
   {
    "i": 52,
-   "montagemMs": 61,
-   "quadroMs": 28,
+   "montagemMs": 57,
+   "quadroMs": 24,
    "chamadas": 24,
    "triangulos": 78479,
    "media": 185.5,
@@ -1124,8 +1124,8 @@
   },
   {
    "i": 53,
-   "montagemMs": 23,
-   "quadroMs": 26,
+   "montagemMs": 22,
+   "quadroMs": 24,
    "chamadas": 35,
    "triangulos": 37635,
    "media": 190.7,
@@ -1137,8 +1137,8 @@
   },
   {
    "i": 54,
-   "montagemMs": 82,
-   "quadroMs": 15,
+   "montagemMs": 74,
+   "quadroMs": 14,
    "chamadas": 75,
    "triangulos": 28931,
    "media": 209.7,
@@ -1150,8 +1150,8 @@
   },
   {
    "i": 55,
-   "montagemMs": 47,
-   "quadroMs": 25,
+   "montagemMs": 45,
+   "quadroMs": 26,
    "chamadas": 30,
    "triangulos": 45555,
    "media": 189.7,
@@ -1163,8 +1163,8 @@
   },
   {
    "i": 56,
-   "montagemMs": 53,
-   "quadroMs": 15,
+   "montagemMs": 49,
+   "quadroMs": 16,
    "chamadas": 35,
    "triangulos": 32453,
    "media": 69.3,
@@ -1176,8 +1176,8 @@
   },
   {
    "i": 57,
-   "montagemMs": 129,
-   "quadroMs": 20,
+   "montagemMs": 93,
+   "quadroMs": 16,
    "chamadas": 264,
    "triangulos": 86627,
    "media": 194,
@@ -1189,8 +1189,8 @@
   },
   {
    "i": 58,
-   "montagemMs": 14,
-   "quadroMs": 26,
+   "montagemMs": 12,
+   "quadroMs": 22,
    "chamadas": 38,
    "triangulos": 61519,
    "media": 112.8,
@@ -1202,8 +1202,8 @@
   },
   {
    "i": 59,
-   "montagemMs": 53,
-   "quadroMs": 16,
+   "montagemMs": 46,
+   "quadroMs": 15,
    "chamadas": 31,
    "triangulos": 33311,
    "media": 196.3,
@@ -1211,6 +1211,188 @@
    "cores": 667,
    "hash": "eea083f0",
    "fundo": "loja_roupas",
+   "v4": false
+  },
+  {
+   "i": 60,
+   "montagemMs": 75,
+   "quadroMs": 15,
+   "chamadas": 48,
+   "triangulos": 51983,
+   "media": 181.8,
+   "desvio": 48.5,
+   "cores": 884,
+   "hash": "d9079286",
+   "fundo": "sala_de_jantar",
+   "v4": false
+  },
+  {
+   "i": 61,
+   "montagemMs": 310,
+   "quadroMs": 13,
+   "chamadas": 57,
+   "triangulos": 52267,
+   "media": 174.3,
+   "desvio": 55.4,
+   "cores": 872,
+   "hash": "c879473a",
+   "fundo": "home_office",
+   "v4": false
+  },
+  {
+   "i": 62,
+   "montagemMs": 42,
+   "quadroMs": 13,
+   "chamadas": 44,
+   "triangulos": 35349,
+   "media": 194.9,
+   "desvio": 43.2,
+   "cores": 532,
+   "hash": "78512c5d",
+   "fundo": "consultorio_dentista",
+   "v4": false
+  },
+  {
+   "i": 63,
+   "montagemMs": 24,
+   "quadroMs": 25,
+   "chamadas": 50,
+   "triangulos": 46829,
+   "media": 133.6,
+   "desvio": 60.9,
+   "cores": 966,
+   "hash": "cd44bbb9",
+   "fundo": "sala_de_jogos",
+   "v4": false
+  },
+  {
+   "i": 64,
+   "montagemMs": 26,
+   "quadroMs": 26,
+   "chamadas": 44,
+   "triangulos": 31307,
+   "media": 178.1,
+   "desvio": 55,
+   "cores": 693,
+   "hash": "2b253a1f",
+   "fundo": "quarto_casal",
+   "v4": false
+  },
+  {
+   "i": 65,
+   "montagemMs": 62,
+   "quadroMs": 17,
+   "chamadas": 40,
+   "triangulos": 221103,
+   "media": 213,
+   "desvio": 30.1,
+   "cores": 241,
+   "hash": "dc70b327",
+   "fundo": "mercadinho",
+   "v4": false
+  },
+  {
+   "i": 66,
+   "montagemMs": 359,
+   "quadroMs": 15,
+   "chamadas": 169,
+   "triangulos": 127525,
+   "media": 157.1,
+   "desvio": 54,
+   "cores": 1111,
+   "hash": "ea30ba78",
+   "fundo": "cozinha_restaurante",
+   "v4": false
+  },
+  {
+   "i": 67,
+   "montagemMs": 184,
+   "quadroMs": 23,
+   "chamadas": 142,
+   "triangulos": 105175,
+   "media": 165.6,
+   "desvio": 53,
+   "cores": 807,
+   "hash": "9403bc0a",
+   "fundo": "loja_eletronicos",
+   "v4": false
+  },
+  {
+   "i": 68,
+   "montagemMs": 119,
+   "quadroMs": 20,
+   "chamadas": 139,
+   "triangulos": 115235,
+   "media": 140.1,
+   "desvio": 59.1,
+   "cores": 1344,
+   "hash": "f60aa3fa",
+   "fundo": "sala_de_reuniao",
+   "v4": false
+  },
+  {
+   "i": 69,
+   "montagemMs": 88,
+   "quadroMs": 15,
+   "chamadas": 108,
+   "triangulos": 55677,
+   "media": 177.9,
+   "desvio": 56.3,
+   "cores": 1153,
+   "hash": "6abea4d0",
+   "fundo": "vestiario",
+   "v4": false
+  },
+  {
+   "i": 70,
+   "montagemMs": 261,
+   "quadroMs": 30,
+   "chamadas": 184,
+   "triangulos": 92473,
+   "media": 150.4,
+   "desvio": 70.1,
+   "cores": 1010,
+   "hash": "12fb8fff",
+   "fundo": "sala_de_servidores",
+   "v4": false
+  },
+  {
+   "i": 71,
+   "montagemMs": 93,
+   "quadroMs": 14,
+   "chamadas": 109,
+   "triangulos": 99935,
+   "media": 172.9,
+   "desvio": 52.8,
+   "cores": 1520,
+   "hash": "9033bc7d",
+   "fundo": "atelie_costura",
+   "v4": false
+  },
+  {
+   "i": 72,
+   "montagemMs": 193,
+   "quadroMs": 17,
+   "chamadas": 117,
+   "triangulos": 136183,
+   "media": 162.6,
+   "desvio": 48.7,
+   "cores": 804,
+   "hash": "4a678878",
+   "fundo": "cidade_real",
+   "v4": false
+  },
+  {
+   "i": 73,
+   "montagemMs": 293,
+   "quadroMs": 18,
+   "chamadas": 52,
+   "triangulos": 114705,
+   "media": 180.3,
+   "desvio": 27.4,
+   "cores": 846,
+   "hash": "e42c7a79",
+   "fundo": "favela",
    "v4": false
   }
  ],
@@ -1223,20 +1405,20 @@
    "resolucao": "540x960",
    "qualidade": null,
    "perfil": null,
-   "carregamentoMs": 11553,
+   "carregamentoMs": 5067,
    "cenas": 2,
    "duracao": 6,
-   "quadroMedioMs": 304.2,
-   "quadroP95Ms": 1015.1,
-   "quadroMaxMs": 1015.1,
-   "chamadasMedias": 2015,
-   "triangulosMedios": 3272043,
+   "quadroMedioMs": 126.8,
+   "quadroP95Ms": 486.4,
+   "quadroMaxMs": 486.4,
+   "chamadasMedias": 2013,
+   "triangulosMedios": 3271670,
    "malhasNaMemoria": 9035,
    "instancias": 3519,
    "personagens": 168,
    "geometrias": 693,
    "materiais": 235,
-   "heapMB": 65.9,
+   "heapMB": 158,
    "extra": {
     "perfil": null,
     "nivel": 0,
@@ -1244,14 +1426,14 @@
     "adaptativo": false,
     "alvoFps": 30,
     "fps": null,
-    "quadroMs": 4143.5,
-    "ultimoQuadroMs": 87.9,
+    "quadroMs": 721.2,
+    "ultimoQuadroMs": 44.8,
     "chamadas": 2354,
     "triangulos": 3276103,
-    "memoriaMB": 66,
+    "memoriaMB": 158,
     "geometrias": 400,
     "texturas": 196,
-    "carregamentoMs": 10429,
+    "carregamentoMs": 4256,
     "objetos": 50,
     "personagens": 84,
     "particulas": 57,
@@ -1265,50 +1447,98 @@
    "erros": [],
    "porQuadro": [
     [
-     0.38,
-     207,
-     1616,
-     3257135
+     0.19,
+     106,
+     1610,
+     3256375
     ],
     [
-     1.13,
-     194,
+     0.56,
+     104,
+     1604,
+     3255615
+    ],
+    [
+     0.94,
+     103,
+     1628,
+     3259695
+    ],
+    [
+     1.31,
+     106,
      1638,
      3261655
     ],
     [
-     1.88,
-     190,
-     1652,
-     3264311
+     1.69,
+     101,
+     1636,
+     3261055
     ],
     [
-     2.63,
-     209,
-     1682,
-     3272775
+     2.06,
+     99,
+     1664,
+     3267375
     ],
     [
-     3.38,
-     1015,
-     2390,
-     3282191
+     2.44,
+     101,
+     1684,
+     3272335
     ],
     [
-     4.13,
-     204,
+     2.81,
+     99,
+     1690,
+     3273095
+    ],
+    [
+     3.19,
+     486,
      2388,
      3281591
     ],
     [
-     4.88,
-     209,
-     2402,
-     3280583
+     3.56,
+     109,
+     2390,
+     3282191
     ],
     [
-     5.63,
-     207,
+     3.94,
+     102,
+     2390,
+     3282191
+    ],
+    [
+     4.31,
+     102,
+     2382,
+     3280831
+    ],
+    [
+     4.69,
+     103,
+     2404,
+     3281183
+    ],
+    [
+     5.06,
+     102,
+     2396,
+     3279319
+    ],
+    [
+     5.44,
+     103,
+     2354,
+     3276103
+    ],
+    [
+     5.81,
+     103,
      2354,
      3276103
     ]
@@ -1322,20 +1552,20 @@
    "resolucao": "540x960",
    "qualidade": null,
    "perfil": "alto",
-   "carregamentoMs": 12248,
+   "carregamentoMs": 5882,
    "cenas": 2,
    "duracao": 6,
-   "quadroMedioMs": 666.4,
-   "quadroP95Ms": 3825.6,
-   "quadroMaxMs": 3825.6,
-   "chamadasMedias": 2078,
-   "triangulosMedios": 3314446,
+   "quadroMedioMs": 212.5,
+   "quadroP95Ms": 1602.5,
+   "quadroMaxMs": 1602.5,
+   "chamadasMedias": 2079,
+   "triangulosMedios": 3314848,
    "malhasNaMemoria": 9082,
    "instancias": 3618,
    "personagens": 168,
    "geometrias": 764,
    "materiais": 241,
-   "heapMB": 68.7,
+   "heapMB": 162,
    "extra": {
     "perfil": "alto",
     "nivel": 0,
@@ -1343,14 +1573,14 @@
     "adaptativo": false,
     "alvoFps": 30,
     "fps": null,
-    "quadroMs": 4467.6,
-    "ultimoQuadroMs": 139.7,
-    "chamadas": 2543,
-    "triangulos": 3351130,
-    "memoriaMB": 68.7,
+    "quadroMs": 933.3,
+    "ultimoQuadroMs": 46.9,
+    "chamadas": 2545,
+    "triangulos": 3351730,
+    "memoriaMB": 162,
     "geometrias": 450,
     "texturas": 196,
-    "carregamentoMs": 11054,
+    "carregamentoMs": 4999,
     "objetos": 50,
     "personagens": 84,
     "particulas": 57,
@@ -1369,52 +1599,100 @@
    "erros": [],
    "porQuadro": [
     [
-     0.38,
-     184,
-     1579,
-     3271278
+     0.19,
+     173,
+     1581,
+     3271878
     ],
     [
-     1.13,
-     177,
+     0.56,
+     160,
+     1581,
+     3271374
+    ],
+    [
+     0.94,
+     143,
+     1611,
+     3276814
+    ],
+    [
+     1.31,
+     125,
      1609,
-     3276718
+     3277758
     ],
     [
-     1.88,
-     182,
-     1607,
-     3276654
+     1.69,
+     137,
+     1613,
+     3277414
     ],
     [
-     2.63,
-     208,
-     1573,
-     3269038
+     2.06,
+     125,
+     1595,
+     3273558
     ],
     [
-     3.38,
-     3826,
+     2.44,
+     125,
+     1595,
+     3274094
+    ],
+    [
+     2.81,
+     123,
+     1583,
+     3270558
+    ],
+    [
+     3.19,
+     1603,
      2581,
      3359698
     ],
     [
-     4.13,
-     243,
-     2567,
-     3357402
+     3.56,
+     113,
+     2581,
+     3359698
     ],
     [
-     4.88,
-     235,
-     2561,
-     3353650
+     3.94,
+     95,
+     2581,
+     3359138
     ],
     [
-     5.63,
-     277,
-     2543,
-     3351130
+     4.31,
+     93,
+     2551,
+     3355202
+    ],
+    [
+     4.69,
+     92,
+     2569,
+     3355482
+    ],
+    [
+     5.06,
+     104,
+     2553,
+     3352226
+    ],
+    [
+     5.44,
+     96,
+     2533,
+     3350946
+    ],
+    [
+     5.81,
+     94,
+     2545,
+     3351730
     ]
    ]
   },
@@ -1426,20 +1704,20 @@
    "resolucao": "540x960",
    "qualidade": null,
    "perfil": "alto",
-   "carregamentoMs": 11539,
+   "carregamentoMs": 5732,
    "cenas": 2,
    "duracao": 6,
-   "quadroMedioMs": 484.9,
-   "quadroP95Ms": 2631.5,
-   "quadroMaxMs": 2631.5,
-   "chamadasMedias": 2078,
-   "triangulosMedios": 3314446,
+   "quadroMedioMs": 213.7,
+   "quadroP95Ms": 1563,
+   "quadroMaxMs": 1563,
+   "chamadasMedias": 2079,
+   "triangulosMedios": 3314848,
    "malhasNaMemoria": 9082,
    "instancias": 3618,
    "personagens": 168,
    "geometrias": 764,
    "materiais": 241,
-   "heapMB": 68.8,
+   "heapMB": 162,
    "extra": {
     "perfil": "alto",
     "nivel": 0,
@@ -1447,14 +1725,14 @@
     "adaptativo": false,
     "alvoFps": 30,
     "fps": null,
-    "quadroMs": 4106.2,
-    "ultimoQuadroMs": 86.3,
-    "chamadas": 2543,
-    "triangulos": 3351130,
-    "memoriaMB": 68.8,
+    "quadroMs": 919.2,
+    "ultimoQuadroMs": 75.4,
+    "chamadas": 2545,
+    "triangulos": 3351730,
+    "memoriaMB": 162,
     "geometrias": 450,
     "texturas": 196,
-    "carregamentoMs": 10217,
+    "carregamentoMs": 4886,
     "objetos": 50,
     "personagens": 84,
     "particulas": 57,
@@ -1473,52 +1751,100 @@
    "erros": [],
    "porQuadro": [
     [
-     0.38,
-     171,
-     1579,
-     3271278
+     0.19,
+     101,
+     1581,
+     3271878
     ],
     [
-     1.13,
-     170,
+     0.56,
+     96,
+     1581,
+     3271374
+    ],
+    [
+     0.94,
+     97,
+     1611,
+     3276814
+    ],
+    [
+     1.31,
+     95,
      1609,
-     3276718
+     3277758
     ],
     [
-     1.88,
-     183,
-     1607,
-     3276654
+     1.69,
+     93,
+     1613,
+     3277414
     ],
     [
-     2.63,
-     205,
-     1573,
-     3269038
+     2.06,
+     93,
+     1595,
+     3273558
     ],
     [
-     3.38,
-     2632,
+     2.44,
+     93,
+     1595,
+     3274094
+    ],
+    [
+     2.81,
+     112,
+     1583,
+     3270558
+    ],
+    [
+     3.19,
+     1563,
      2581,
      3359698
     ],
     [
-     4.13,
-     184,
-     2567,
-     3357402
-    ],
-    [
-     4.88,
-     166,
-     2561,
-     3353650
-    ],
-    [
-     5.63,
+     3.56,
      170,
-     2543,
-     3351130
+     2581,
+     3359698
+    ],
+    [
+     3.94,
+     176,
+     2581,
+     3359138
+    ],
+    [
+     4.31,
+     175,
+     2551,
+     3355202
+    ],
+    [
+     4.69,
+     145,
+     2569,
+     3355482
+    ],
+    [
+     5.06,
+     140,
+     2553,
+     3352226
+    ],
+    [
+     5.44,
+     145,
+     2533,
+     3350946
+    ],
+    [
+     5.81,
+     124,
+     2545,
+     3351730
     ]
    ]
   },
@@ -1530,20 +1856,20 @@
    "resolucao": "540x960",
    "qualidade": null,
    "perfil": "economico",
-   "carregamentoMs": 7260,
+   "carregamentoMs": 5922,
    "cenas": 2,
    "duracao": 6,
-   "quadroMedioMs": 147.7,
-   "quadroP95Ms": 741,
-   "quadroMaxMs": 741,
+   "quadroMedioMs": 78.5,
+   "quadroP95Ms": 548.8,
+   "quadroMaxMs": 548.8,
    "chamadasMedias": 905,
-   "triangulosMedios": 1612770,
+   "triangulosMedios": 1612857,
    "malhasNaMemoria": 8735,
    "instancias": 3423,
    "personagens": 168,
    "geometrias": 734,
    "materiais": 240,
-   "heapMB": 66.1,
+   "heapMB": 158.9,
    "extra": {
     "perfil": "economico",
     "nivel": 0,
@@ -1551,14 +1877,14 @@
     "adaptativo": false,
     "alvoFps": 30,
     "fps": null,
-    "quadroMs": 2321.9,
-    "ultimoQuadroMs": 65.6,
+    "quadroMs": 843.2,
+    "ultimoQuadroMs": 36.8,
     "chamadas": 1077,
     "triangulos": 1612588,
-    "memoriaMB": 66.1,
+    "memoriaMB": 158.9,
     "geometrias": 423,
     "texturas": 177,
-    "carregamentoMs": 6258,
+    "carregamentoMs": 5012,
     "objetos": 50,
     "personagens": 84,
     "particulas": 49,
@@ -1577,50 +1903,98 @@
    "erros": [],
    "porQuadro": [
     [
-     0.38,
-     82,
-     708,
-     1608618
+     0.19,
+     65,
+     703,
+     1607890
     ],
     [
-     1.13,
-     55,
+     0.56,
+     43,
+     711,
+     1609250
+    ],
+    [
+     0.94,
+     45,
      712,
      1609550
     ],
     [
-     1.88,
-     54,
+     1.31,
+     42,
+     718,
+     1611098
+    ],
+    [
+     1.69,
+     40,
+     725,
+     1612410
+    ],
+    [
+     2.06,
+     47,
+     725,
+     1612410
+    ],
+    [
+     2.44,
+     44,
      722,
-     1611778
+     1612550
     ],
     [
-     2.63,
-     60,
-     728,
-     1613830
+     2.81,
+     41,
+     732,
+     1614510
     ],
     [
-     3.38,
-     741,
-     1095,
-     1615632
-    ],
-    [
-     4.13,
-     54,
+     3.19,
+     549,
      1094,
      1615332
     ],
     [
-     4.88,
-     46,
-     1101,
-     1614828
+     3.56,
+     49,
+     1095,
+     1615632
     ],
     [
-     5.63,
-     90,
+     3.94,
+     50,
+     1095,
+     1615632
+    ],
+    [
+     4.31,
+     37,
+     1091,
+     1614952
+    ],
+    [
+     4.69,
+     49,
+     1102,
+     1615128
+    ],
+    [
+     5.06,
+     49,
+     1098,
+     1614196
+    ],
+    [
+     5.44,
+     52,
+     1077,
+     1612588
+    ],
+    [
+     5.81,
+     55,
      1077,
      1612588
     ]
@@ -1634,20 +2008,20 @@
    "resolucao": "540x960",
    "qualidade": null,
    "perfil": "economico",
-   "carregamentoMs": 29453,
+   "carregamentoMs": 13700,
    "cenas": 2,
    "duracao": 6,
-   "quadroMedioMs": 932.4,
-   "quadroP95Ms": 4740.2,
-   "quadroMaxMs": 4740.2,
+   "quadroMedioMs": 386.7,
+   "quadroP95Ms": 3345.7,
+   "quadroMaxMs": 3345.7,
    "chamadasMedias": 905,
-   "triangulosMedios": 1612770,
+   "triangulosMedios": 1612857,
    "malhasNaMemoria": 8735,
    "instancias": 3423,
    "personagens": 168,
    "geometrias": 734,
    "materiais": 240,
-   "heapMB": 65,
+   "heapMB": 159,
    "extra": {
     "perfil": "economico",
     "nivel": 0,
@@ -1655,14 +2029,14 @@
     "adaptativo": false,
     "alvoFps": 24,
     "fps": null,
-    "quadroMs": 10598.3,
-    "ultimoQuadroMs": 313.2,
+    "quadroMs": 2237.9,
+    "ultimoQuadroMs": 216.3,
     "chamadas": 1077,
     "triangulos": 1612588,
-    "memoriaMB": 65,
+    "memoriaMB": 159,
     "geometrias": 423,
     "texturas": 177,
-    "carregamentoMs": 25553,
+    "carregamentoMs": 11482,
     "objetos": 50,
     "personagens": 84,
     "particulas": 49,
@@ -1681,50 +2055,98 @@
    "erros": [],
    "porQuadro": [
     [
-     0.38,
-     595,
-     708,
-     1608618
+     0.19,
+     366,
+     703,
+     1607890
     ],
     [
-     1.13,
-     344,
+     0.56,
+     162,
+     711,
+     1609250
+    ],
+    [
+     0.94,
+     153,
      712,
      1609550
     ],
     [
-     1.88,
-     332,
+     1.31,
+     202,
+     718,
+     1611098
+    ],
+    [
+     1.69,
+     100,
+     725,
+     1612410
+    ],
+    [
+     2.06,
+     230,
+     725,
+     1612410
+    ],
+    [
+     2.44,
+     92,
      722,
-     1611778
+     1612550
     ],
     [
-     2.63,
-     323,
-     728,
-     1613830
+     2.81,
+     122,
+     732,
+     1614510
     ],
     [
-     3.38,
-     4740,
-     1095,
-     1615632
-    ],
-    [
-     4.13,
-     319,
+     3.19,
+     3346,
      1094,
      1615332
     ],
     [
-     4.88,
-     485,
-     1101,
-     1614828
+     3.56,
+     191,
+     1095,
+     1615632
     ],
     [
-     5.63,
-     321,
+     3.94,
+     282,
+     1095,
+     1615632
+    ],
+    [
+     4.31,
+     233,
+     1091,
+     1614952
+    ],
+    [
+     4.69,
+     130,
+     1102,
+     1615128
+    ],
+    [
+     5.06,
+     202,
+     1098,
+     1614196
+    ],
+    [
+     5.44,
+     158,
+     1077,
+     1612588
+    ],
+    [
+     5.81,
+     218,
      1077,
      1612588
     ]
@@ -1742,12 +2164,12 @@
     "resolucao": "540x960",
     "qualidade": null,
     "perfil": null,
-    "carregamentoMs": 5894,
+    "carregamentoMs": 4255,
     "cenas": 11,
     "duracao": 43.6,
-    "quadroMedioMs": 977.4,
-    "quadroP95Ms": 2560,
-    "quadroMaxMs": 2560,
+    "quadroMedioMs": 604.7,
+    "quadroP95Ms": 1593,
+    "quadroMaxMs": 1593,
     "chamadasMedias": 378,
     "triangulosMedios": 294991,
     "malhasNaMemoria": 1002,
@@ -1755,7 +2177,7 @@
     "personagens": 9,
     "geometrias": 363,
     "materiais": 144,
-    "heapMB": 37.1,
+    "heapMB": 63.6,
     "extra": {
      "perfil": null,
      "nivel": 0,
@@ -1763,14 +2185,14 @@
      "adaptativo": false,
      "alvoFps": 30,
      "fps": null,
-     "quadroMs": 2187.2,
-     "ultimoQuadroMs": 264.5,
+     "quadroMs": 1443.4,
+     "ultimoQuadroMs": 179.9,
      "chamadas": 352,
      "triangulos": 332599,
-     "memoriaMB": 37.1,
+     "memoriaMB": 63.6,
      "geometrias": 225,
      "texturas": 41,
-     "carregamentoMs": 4865,
+     "carregamentoMs": 3280,
      "objetos": 0,
      "personagens": 3,
      "particulas": 139,
@@ -1785,49 +2207,49 @@
     "porQuadro": [
      [
       2.73,
-      136,
+      76,
       465,
       369703
      ],
      [
       8.18,
-      956,
+      608,
       1019,
       364203
      ],
      [
       13.63,
-      2560,
+      1593,
       241,
       170491
      ],
      [
       19.07,
-      1939,
+      1209,
       321,
       182003
      ],
      [
       24.53,
-      336,
+      205,
       371,
       375077
      ],
      [
       29.98,
-      795,
+      427,
       106,
       19563
      ],
      [
       35.43,
-      731,
+      491,
       151,
       546291
      ],
      [
       40.88,
-      367,
+      229,
       352,
       332599
      ]
@@ -1844,12 +2266,12 @@
     "resolucao": "540x960",
     "qualidade": null,
     "perfil": null,
-    "carregamentoMs": 3540,
+    "carregamentoMs": 2557,
     "cenas": 14,
     "duracao": 54.88,
-    "quadroMedioMs": 786.3,
-    "quadroP95Ms": 2704.7,
-    "quadroMaxMs": 2704.7,
+    "quadroMedioMs": 488.4,
+    "quadroP95Ms": 1794.4,
+    "quadroMaxMs": 1794.4,
     "chamadasMedias": 354,
     "triangulosMedios": 240375,
     "malhasNaMemoria": 334,
@@ -1857,7 +2279,7 @@
     "personagens": 1,
     "geometrias": 258,
     "materiais": 91,
-    "heapMB": 32.4,
+    "heapMB": 42.2,
     "extra": {
      "perfil": null,
      "nivel": 0,
@@ -1865,14 +2287,14 @@
      "adaptativo": false,
      "alvoFps": 30,
      "fps": null,
-     "quadroMs": 1007.2,
-     "ultimoQuadroMs": 669.4,
+     "quadroMs": 644,
+     "ultimoQuadroMs": 405.5,
      "chamadas": 98,
      "triangulos": 43815,
-     "memoriaMB": 32.4,
+     "memoriaMB": 42.2,
      "geometrias": 129,
      "texturas": 29,
-     "carregamentoMs": 2405,
+     "carregamentoMs": 1588,
      "objetos": 2,
      "personagens": 1,
      "particulas": 0,
@@ -1887,49 +2309,49 @@
     "porQuadro": [
      [
       3.43,
-      113,
+      53,
       90,
       13751
      ],
      [
       10.29,
-      2705,
+      1794,
       271,
       325007
      ],
      [
       17.15,
-      625,
+      382,
       635,
       496083
      ],
      [
       24.01,
-      444,
+      287,
       86,
       14227
      ],
      [
       30.87,
-      935,
+      545,
       1191,
       393503
      ],
      [
       37.73,
-      381,
+      223,
       221,
       331899
      ],
      [
       44.59,
-      335,
+      179,
       240,
       304711
      ],
      [
       51.45,
-      752,
+      445,
       98,
       43815
      ]
@@ -1946,12 +2368,12 @@
     "resolucao": "540x960",
     "qualidade": null,
     "perfil": null,
-    "carregamentoMs": 6482,
+    "carregamentoMs": 3244,
     "cenas": 8,
     "duracao": 32.5,
-    "quadroMedioMs": 292.1,
-    "quadroP95Ms": 501.6,
-    "quadroMaxMs": 501.6,
+    "quadroMedioMs": 124.4,
+    "quadroP95Ms": 223,
+    "quadroMaxMs": 223,
     "chamadasMedias": 97,
     "triangulosMedios": 152611,
     "malhasNaMemoria": 121,
@@ -1959,7 +2381,7 @@
     "personagens": 2,
     "geometrias": 64,
     "materiais": 49,
-    "heapMB": 14.5,
+    "heapMB": 26.7,
     "extra": {
      "perfil": null,
      "nivel": 0,
@@ -1967,14 +2389,14 @@
      "adaptativo": false,
      "alvoFps": 30,
      "fps": null,
-     "quadroMs": 1889.2,
-     "ultimoQuadroMs": 86.6,
+     "quadroMs": 772.2,
+     "ultimoQuadroMs": 27.8,
      "chamadas": 49,
      "triangulos": 153263,
-     "memoriaMB": 14.5,
+     "memoriaMB": 26.7,
      "geometrias": 21,
      "texturas": 27,
-     "carregamentoMs": 5231,
+     "carregamentoMs": 2342,
      "objetos": 2,
      "personagens": 1,
      "particulas": 0,
@@ -1989,49 +2411,49 @@
     "porQuadro": [
      [
       2.03,
-      172,
+      69,
       55,
       155367
      ],
      [
       6.09,
-      278,
+      145,
       45,
       152727
      ],
      [
       10.16,
-      442,
+      223,
       169,
       224967
      ],
      [
       14.22,
-      275,
+      99,
       163,
       123143
      ],
      [
       18.28,
-      502,
+      194,
       119,
       136991
      ],
      [
       22.34,
-      199,
+      80,
       121,
       117623
      ],
      [
       26.41,
-      224,
+      97,
       53,
       156807
      ],
      [
       30.47,
-      246,
+      87,
       49,
       153263
      ]

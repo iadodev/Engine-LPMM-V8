@@ -1,0 +1,217 @@
+{
+ "id": "pista_pouso",
+ "nome": "Pista de pouso",
+ "categoria": "transporte",
+ "descricao": "Pista de 900 m ao longo de Z (45 m de largura, topo em y=0) com faixas, cabeceira, luzes e gramado",
+ "cores": {
+  "principal": "#454a50"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    900,
+    0.9,
+    1400
+   ],
+   "pos": [
+    0,
+    -0.95,
+    0
+   ],
+   "cor": "#7fb356"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    45,
+    0.08,
+    900
+   ],
+   "pos": [
+    0,
+    -0.08,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.9,
+    0.02,
+    30
+   ],
+   "pos": [
+    0,
+    -0.005,
+    -420
+   ],
+   "cor": "#ffffff",
+   "repetir": {
+    "n": 15,
+    "passo": [
+     0,
+     0,
+     60
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.9,
+    0.02,
+    900
+   ],
+   "pos": [
+    -21.5,
+    -0.005,
+    0
+   ],
+   "cor": "#ffffff",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     43,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.8,
+    0.02,
+    24
+   ],
+   "pos": [
+    -18,
+    -0.004,
+    -435
+   ],
+   "cor": "#ffffff",
+   "repetir": {
+    "n": 5,
+    "passo": [
+     3.4,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.8,
+    0.02,
+    24
+   ],
+   "pos": [
+    4.4,
+    -0.004,
+    -435
+   ],
+   "cor": "#ffffff",
+   "repetir": {
+    "n": 5,
+    "passo": [
+     3.4,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    5,
+    0.02,
+    40
+   ],
+   "pos": [
+    -9,
+    -0.004,
+    -330
+   ],
+   "cor": "#ffffff",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     18,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.35,
+   "pos": [
+    -24,
+    0.3,
+    -440
+   ],
+   "cor": "#fff59d",
+   "brilho": 2,
+   "repetir": {
+    "n": 40,
+    "passo": [
+     0,
+     0,
+     22
+    ]
+   },
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.35,
+   "pos": [
+    24,
+    0.3,
+    -440
+   ],
+   "cor": "#fff59d",
+   "brilho": 2,
+   "repetir": {
+    "n": 40,
+    "passo": [
+     0,
+     0,
+     22
+    ]
+   },
+   "lados": 7
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    18,
+    0.06,
+    900
+   ],
+   "pos": [
+    70,
+    -0.06,
+    0
+   ],
+   "cor": "#5b6066"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.4,
+    0.02,
+    900
+   ],
+   "pos": [
+    70,
+    -0.005,
+    0
+   ],
+   "cor": "#fdd835"
+  }
+ ]
+}

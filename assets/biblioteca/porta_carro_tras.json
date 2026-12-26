@@ -1,4 +1,5 @@
 {
+ "ancoragem": {"origem": "referência do carro", "yMin": 0.345},
  "id": "porta_carro_tras",
  "nome": "Porta traseira do carro",
  "categoria": "veiculos",
@@ -34,7 +35,7 @@
     -0.5
    ],
    "cor": "#9fc3dd",
-   "opacidade": 0.3
+   "opacidade": 0.13
   },
   {
    "forma": "caixa",

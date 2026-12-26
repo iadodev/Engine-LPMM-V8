@@ -1,0 +1,15 @@
+// Seis cenas do jeito PEÇA POR DENTRO, abertas por um desastre com .fail(): o mecanismo anda, a etiqueta dá o nome e alguém fica ao lado para dar o tamanho.
+// Etiquetas em lados opostos (dx, dy) não se cobrem. Peças: docs/API-V8.md, seção 5, "Peças por dentro".
+import {shot,storyboard} from '../../engine/v8/director.js'
+import {gravarProjeto,camera} from '../../tools/v8/projeto.mjs'
+const M={overrides:{held:{L:'none',R:'none'}}},cena=(d,f,fundo,c,monta,luz='dia')=>{const p=shot(d,f).lighting(luz,'limpo',fundo),k=camera({...c,alvo:[c.alvo[0],c.alvo[1]-c.largura*16/90,c.alvo[2]]});p.keys([{t:0,...k},{t:d,...k}]);return monta(p)}
+const cenas=[
+ cena(4.2,'Se você segura a carga na mão, não tem obra. Tem susto.','obra',{alvo:[.1,1.5,0],largura:3.4,giro:18,subida:4},p=>p.object('cx','caixa_madeira',[-.7,2.3,0],{corpo8:false,movimentos:[{de:'+1.3',ate:'+1.75',para:[-.7,0,0],curva:'acelera',desviar:false}]}).model('corda','eslinga',[0,0,0],{attach:'cx',topo:9}).actor('op','construtor',[.75,0,.1],'pull',{...M,giro:-80,acoes:[{clip:'pull',de:'+0',ate:'+1.4'},{clip:'facepalm',de:'+1.4',ate:'+4.2',expressao:'scared'}]}).fail(1.75,{texto:'CAIU',pausa:1.2})),
+ cena(4,'Então você põe um guincho. Esse é o freio.','obra',{alvo:[.3,1.3,0],largura:3.6,giro:16,subida:6},p=>p.model('g','guincho',[-.5,0,0],{}).tag('FREIO','g.freio',.4,3.6,{dx:.16,dy:-.1,cor:'#d23b2e'}).actor('op','construtor',[1.25,0,.1],'thumbs_up',{...M,giro:-30})),
+ cena(4,'Mas o prédio pesa. Então o concreto abraça os ferros.','obra',{alvo:[.4,1.6,0],largura:3.8,giro:20,subida:5},p=>p.model('a','armadura',[0,.2,0],{}).fast(.1,2.2).tag('ESTRIBOS','a.estribo',2.3,3.8,{dx:-.2,dy:-.05}).actor('op','engenheira',[1.3,0,.4],'read_clipboard',{giro:-40})),
+ cena(4,'E a estaca atravessa a terra fofa até a rocha.','campo',{alvo:[0,9.4,0],largura:5.6,giro:16,subida:10},p=>p.model('e','estacas',[0,12,0],{}).tag('TERRA FOFA','e.terra',.3,3.7,{dx:-.02,dy:-.12}).tag('ROCHA','e.rocha',1,3.7,{dx:0,dy:.08})),
+ cena(4,'O tatuzão raspa, tira a terra e fecha o túnel.','campo',{alvo:[0,2,0],largura:7,giro:58,subida:8},p=>p.model('t','tuneladora',[0,0,0],{}).tag('CABEÇA','t.cabeca',.3,3.7,{dx:-.02,dy:-.16}).tag('ANÉIS','t.aneis',1,3.7,{dx:.08,dy:-.1}).actor('op','construtor',[2.6,0,1.6],'explain',{...M,giro:60})),
+ cena(4,'A chave certa levanta cada pino até a linha.','oficina',{alvo:[.2,1.45,0],largura:3,giro:14,subida:4},p=>p.object('mesa','mesa',[0,0,0],{escala:1}).model('f','cilindro',[.1,.8,0],{scale:.9}).tag('PINOS','f.pinos',.3,3.8,{dx:.2,dy:-.14}).tag('LINGUETA','f.lingueta',2.6,3.9,{dx:.12,dy:.08,cor:'#f2b705'}).actor('ana','mulher',[1.02,0,-.55],'point',{...M,giro:-50})),
+ cena(4,'E você, qual peça quer ver por dentro?','campo',{alvo:[0,2.7,-4],largura:9.5,giro:14,subida:5},p=>p.model('g','gol',[0,0,-4],{}).model('p','placar',[-1.4,0,-12],{}).model('r','refletor_estadio',[4.2,0,-10],{}).actor('jog','jogador_futebol',[.6,0,-1],'cheer',{...M}).model('b','bolaFutebol',[.3,.12,-4.4],{}),'noite'),
+]
+gravarProjeto('projects/exemplo-pecas',storyboard('Peças por dentro',...cenas))

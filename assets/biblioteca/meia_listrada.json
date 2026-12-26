@@ -1,0 +1,96 @@
+{
+ "id": "meia_listrada",
+ "nome": "Meia listrada",
+ "categoria": "vestuario",
+ "descricao": "Meia azul com listras brancas, em pé, pé para +Z (35 cm)",
+ "cores": {
+  "principal": "#1e88e5"
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.052,
+   "altura": 0.25,
+   "pos": [
+    0,
+    0.09,
+    0
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.062
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.056,
+   "pos": [
+    0,
+    0.075,
+    0.005
+   ],
+   "cor": "#ffffff"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.1,
+    0.08,
+    0.17
+   ],
+   "pos": [
+    0,
+    0,
+    0.08
+   ],
+   "cor": "$principal",
+   "arredondar": 0.035
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.052,
+   "pos": [
+    0,
+    0.042,
+    0.17
+   ],
+   "cor": "#ffffff",
+   "achatar": [
+    1,
+    0.8,
+    1
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.064,
+   "altura": 0.018,
+   "pos": [
+    0,
+    0.29,
+    0
+   ],
+   "cor": "#ffffff"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.064,
+   "altura": 0.018,
+   "pos": [
+    0,
+    0.245,
+    0
+   ],
+   "cor": "#ffffff"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.064,
+   "altura": 0.018,
+   "pos": [
+    0,
+    0.2,
+    0
+   ],
+   "cor": "#ffffff"
+  }
+ ]
+}

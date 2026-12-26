@@ -1,0 +1,142 @@
+{
+ "id": "rota_mundo_2",
+ "nome": "Rota da conexão até o Japão",
+ "categoria": "viagem",
+ "descricao": "Segundo trecho pontilhado sobre \"mapa_mundo\" (mesma origem), até o alfinete do Japão",
+ "cores": {
+  "principal": "#ff6d00"
+ },
+ "pecas": [
+  {
+   "forma": "esfera",
+   "raio": 0.02,
+   "pos": [
+    0.56,
+    0.2828,
+    0.12
+   ],
+   "cor": "#ff6d00",
+   "brilho": 0.4
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.02,
+   "pos": [
+    0.64,
+    0.3404,
+    0.12
+   ],
+   "cor": "#ff6d00",
+   "brilho": 0.4
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.02,
+   "pos": [
+    0.72,
+    0.3874,
+    0.12
+   ],
+   "cor": "#ff6d00",
+   "brilho": 0.4
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.02,
+   "pos": [
+    0.8,
+    0.4238,
+    0.12
+   ],
+   "cor": "#ff6d00",
+   "brilho": 0.4
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.02,
+   "pos": [
+    0.88,
+    0.4497,
+    0.12
+   ],
+   "cor": "#ff6d00",
+   "brilho": 0.4
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.02,
+   "pos": [
+    0.96,
+    0.465,
+    0.12
+   ],
+   "cor": "#ff6d00",
+   "brilho": 0.4
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.02,
+   "pos": [
+    1.04,
+    0.4697,
+    0.12
+   ],
+   "cor": "#ff6d00",
+   "brilho": 0.4
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.02,
+   "pos": [
+    1.12,
+    0.4638,
+    0.12
+   ],
+   "cor": "#ff6d00",
+   "brilho": 0.4
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.02,
+   "pos": [
+    1.2,
+    0.4474,
+    0.12
+   ],
+   "cor": "#ff6d00",
+   "brilho": 0.4
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.02,
+   "pos": [
+    1.28,
+    0.4204,
+    0.12
+   ],
+   "cor": "#ff6d00",
+   "brilho": 0.4
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.02,
+   "pos": [
+    1.36,
+    0.3828,
+    0.12
+   ],
+   "cor": "#ff6d00",
+   "brilho": 0.4
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.05,
+   "pos": [
+    1.4,
+    0.36,
+    0.12
+   ],
+   "cor": "#b71c1c"
+  }
+ ]
+}

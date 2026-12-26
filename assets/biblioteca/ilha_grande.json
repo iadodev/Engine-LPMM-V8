@@ -1,4 +1,5 @@
 {
+ "ancoragem": {"origem": "nível do mar", "yMin": -31.9},
  "id": "ilha_grande",
  "nome": "Ilha tropical grande",
  "categoria": "natureza",

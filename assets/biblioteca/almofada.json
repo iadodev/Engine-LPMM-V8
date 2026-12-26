@@ -1,5 +1,6 @@
 {
  "id": "almofada",
+ "ancoragem": {"origem": "plano do assento", "yMin": 0.014},
  "nome": "Almofada",
  "categoria": "interior",
  "descricao": "Almofada fofa com faixa, para sofá ou cama",

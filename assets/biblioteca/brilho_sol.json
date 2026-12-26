@@ -1,0 +1,118 @@
+{
+ "id": "brilho_sol",
+ "nome": "Brilho de espelho",
+ "categoria": "objetos",
+ "descricao": "Estrela de luz de 4 pontas (2 m), de frente para ±Z; anime com \"pulsa\" e \"crescer\"",
+ "cores": {
+  "principal": "#fff7cc"
+ },
+ "pecas": [
+  {
+   "forma": "extrusao",
+   "pontos": [
+    [
+     1,
+     0
+    ],
+    [
+     0.071,
+     0.071
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     -0.071,
+     0.071
+    ],
+    [
+     -1,
+     0
+    ],
+    [
+     -0.071,
+     -0.071
+    ],
+    [
+     0,
+     -1
+    ],
+    [
+     0.071,
+     -0.071
+    ]
+   ],
+   "profundidade": 0.02,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "brilho": 2
+  },
+  {
+   "forma": "extrusao",
+   "pontos": [
+    [
+     0.55,
+     0
+    ],
+    [
+     0.057,
+     0.057
+    ],
+    [
+     0,
+     0.55
+    ],
+    [
+     -0.057,
+     0.057
+    ],
+    [
+     -0.55,
+     0
+    ],
+    [
+     -0.057,
+     -0.057
+    ],
+    [
+     0,
+     -0.55
+    ],
+    [
+     0.057,
+     -0.057
+    ]
+   ],
+   "profundidade": 0.03,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "#ffe082",
+   "giro": [
+    0,
+    0,
+    45
+   ],
+   "brilho": 2
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.17,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "#ffffff",
+   "brilho": 2,
+   "lados": 12
+  }
+ ]
+}

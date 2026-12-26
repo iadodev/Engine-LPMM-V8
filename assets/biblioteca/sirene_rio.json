@@ -1,0 +1,132 @@
+{
+ "id": "sirene_rio",
+ "nome": "Sirene de tsunami",
+ "categoria": "urbano",
+ "descricao": "Poste amarelo de 5 m com duas cornetas vermelhas e luz laranja",
+ "cores": {
+  "principal": "#fbc02d"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.7,
+    0.2,
+    0.7
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "#8d8d8d"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.12,
+   "altura": 4.4,
+   "pos": [
+    0,
+    0.2,
+    0
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.09
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.11,
+   "altura": 0.6,
+   "pos": [
+    -0.15,
+    4.45,
+    0
+   ],
+   "cor": "#e53935",
+   "raioTopo": 0.38,
+   "giro": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.11,
+   "altura": 0.6,
+   "pos": [
+    0.15,
+    4.45,
+    0
+   ],
+   "cor": "#e53935",
+   "raioTopo": 0.38,
+   "giro": [
+    0,
+    0,
+    -90
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.4,
+    0.42,
+    0.34
+   ],
+   "pos": [
+    0,
+    4.24,
+    0
+   ],
+   "cor": "#37474f"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.17,
+   "pos": [
+    0,
+    4.86,
+    0
+   ],
+   "cor": "#ff9100",
+   "brilho": 0.8
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.42,
+    0.55,
+    0.06
+   ],
+   "pos": [
+    0,
+    1.325,
+    0.12
+   ],
+   "cor": "#2e7d32"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.3,
+    0.07,
+    0.02
+   ],
+   "pos": [
+    0,
+    1.565,
+    0.16
+   ],
+   "cor": "#ffffff",
+   "repetir": {
+    "n": 3,
+    "passo": [
+     0,
+     0.13,
+     0
+    ]
+   }
+  }
+ ]
+}

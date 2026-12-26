@@ -1,0 +1,153 @@
+{
+ "id": "cisterna_placas",
+ "nome": "Cisterna de placas",
+ "categoria": "natureza",
+ "descricao": "Cisterna redonda branca de 3,6 m (2,2 m de altura) com tampa em cone, alçapão e torneira; frente +Z",
+ "cores": {
+  "principal": "#f5f5f0"
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 1.8,
+   "altura": 2.2,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "lados": 28
+  },
+  {
+   "forma": "cilindro",
+   "raio": 1.95,
+   "altura": 0.22,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "#b9b5aa",
+   "lados": 28
+  },
+  {
+   "forma": "toro",
+   "raio": 1.805,
+   "espessura": 0.025,
+   "pos": [
+    0,
+    0.75,
+    0
+   ],
+   "cor": "#d3d0c5",
+   "giro": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "toro",
+   "raio": 1.805,
+   "espessura": 0.025,
+   "pos": [
+    0,
+    1.45,
+    0
+   ],
+   "cor": "#d3d0c5",
+   "giro": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "toro",
+   "raio": 1.85,
+   "espessura": 0.07,
+   "pos": [
+    0,
+    2.2,
+    0
+   ],
+   "cor": "#dedbd0",
+   "giro": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 1.85,
+   "altura": 0.65,
+   "pos": [
+    0,
+    2.2,
+    0
+   ],
+   "cor": "#e9e6db",
+   "raioTopo": 0.45,
+   "lados": 28
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.48,
+   "altura": 0.1,
+   "pos": [
+    0,
+    2.85,
+    0
+   ],
+   "cor": "#2f8fd0"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.27,
+   "pos": [
+    0,
+    0.5,
+    1.78
+   ],
+   "cor": "#f2b632",
+   "giro": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.045,
+   "altura": 0.1523,
+   "pos": [
+    0,
+    0.5,
+    2.02
+   ],
+   "cor": "#f2b632",
+   "giro": [
+    156.8014,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.2,
+    0.05,
+    0.05
+   ],
+   "pos": [
+    0,
+    0.575,
+    1.95
+   ],
+   "cor": "#e53935"
+  }
+ ]
+}

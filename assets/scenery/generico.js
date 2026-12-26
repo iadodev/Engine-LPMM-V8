@@ -266,7 +266,7 @@ register('escavadeira', {
   category: 'maquinas',
   label: 'Escavadeira',
   description: 'Escavadeira que cava, gira e despeja em ciclo (update). Para mostrar terraplenagem, mineração, obra. Cava na frente (+Z) e despeja à esquerda (-X, uns 5 m); ponha um "monte" lá. Use "fase" = -(início da cena) para o ciclo começar com a cena.',
-  params: { cor: ['#f2c94c', 'cor do corpo'], ciclo: [6, 'segundos por ciclo de escavação'], fase: [0, 'segundos de deslocamento do ciclo (use -início da cena)'] },
+  params: { cor: ['#f2c94c', 'cor do corpo'], ciclo: [6, 'segundos por ciclo de escavação'], fase: [0, 'segundos de deslocamento do ciclo (use -início da cena)'], base: ['esteira', 'esteira ou rodas (quatro rodinhas de carro, para mostrar por que não dá certo)'], braco: ['ciclo', 'ciclo (cava sem parar) ou recolhido (posição de andar)'] },
   variants: { laranja: { cor: '#f28c28' }, rapida: { ciclo: 4 } },
   make(g, p) {
     for (const sx of [-1, 1]) {

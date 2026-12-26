@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { conferirObjetoNovo } from '../assets/scenery/objetos_novos.js';
 
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const PASTA_BIBLIOTECA = path.join(raiz, 'assets', 'biblioteca');
@@ -23,6 +24,8 @@ export function lerBiblioteca(pasta = PASTA_BIBLIOTECA) {
 
 export function gerarModulo(pasta = PASTA_BIBLIOTECA, destino = MODULO) {
   const lista = lerBiblioteca(pasta);
+  const prob = lista.flatMap(conferirObjetoNovo); // um objeto inválido no módulo derrubaria todos os vídeos: nada é gravado
+  if (prob.length) throw new Error(`biblioteca não gerada (o módulo anterior continua valendo): ${prob.join('; ')}`);
   const corpo = [
     '// GERADO por tools/biblioteca.mjs a partir de assets/biblioteca/*.json — não edite à mão.',
     '// V7: objetos que vídeos criaram (objetosNovos) e que ficaram guardados para os próximos.',
@@ -43,7 +46,6 @@ export async function guardarNaBiblioteca(projeto, { pasta = PASTA_BIBLIOTECA, d
   const sb = JSON.parse(fs.readFileSync(path.join(path.resolve(raiz, projeto), 'storyboard.json'), 'utf8'));
   const r = { novos: [], atualizados: [], ignorados: [] };
   if (!(sb.versao >= 7) || !Array.isArray(sb.objetosNovos) || !sb.objetosNovos.length) return r;
-  const { conferirObjetoNovo } = await import(pathToFileURL(path.join(raiz, 'assets', 'scenery', 'objetos_novos.js')).href);
   const { SCENERY } = await import(pathToFileURL(path.join(raiz, 'assets', 'scenery', 'index.js')).href);
   fs.mkdirSync(pasta, { recursive: true });
   for (const d of sb.objetosNovos) {
@@ -72,7 +74,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const l = lerBiblioteca();
     console.log(l.length ? l.map((d) => `${d.id} · ${d.nome || d.id} — ${d.descricao || ''}`).join('\n') : 'A biblioteca ainda está vazia.');
   } else if (cmd === 'gerar') {
-    console.log(`Módulo refeito: ${gerarModulo()} objetos.`);
+    try { console.log(`Módulo refeito: ${gerarModulo()} objetos.`); } catch (e) { console.error(e.message); process.exit(1); }
   } else {
     console.log('Uso: node tools/biblioteca.mjs guardar projects/<nome> | lista | gerar');
     process.exit(1);

@@ -1,0 +1,77 @@
+{
+ "id": "tampa_bolina",
+ "nome": "Tampa da mala usada de bolina",
+ "categoria": "viagem",
+ "descricao": "A tampa vermelha da mala da Parte 1 em pé (0,5 × 0,7 m), de lado para a frente da jangada",
+ "cores": {
+  "principal": "#e53935",
+  "friso": "#b71c1c"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.06,
+    0.7,
+    0.5
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "arredondar": 0.02
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.004,
+    0.62,
+    0.42
+   ],
+   "pos": [
+    0.031,
+    0.04,
+    0
+   ],
+   "cor": "#37474f"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.006,
+    0.02,
+    0.5
+   ],
+   "pos": [
+    -0.031,
+    0.17,
+    0
+   ],
+   "cor": "$friso",
+   "repetir": {
+    "n": 3,
+    "passo": [
+     0,
+     0.17,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.04,
+    0.03,
+    0.14
+   ],
+   "pos": [
+    0,
+    0.705,
+    0
+   ],
+   "cor": "#212121"
+  }
+ ]
+}

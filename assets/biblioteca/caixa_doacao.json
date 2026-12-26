@@ -1,0 +1,549 @@
+{
+ "id": "caixa_doacao",
+ "nome": "Caixa de doação",
+ "categoria": "objetos",
+ "descricao": "Caixa transparente de 50 cm com coração, fenda e moedas dentro; frente +Z",
+ "cores": {
+  "principal": "#e53935"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.56,
+    0.1,
+    0.42
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "arredondar": 0.02
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.5,
+    0.46,
+    0.36
+   ],
+   "pos": [
+    0,
+    0.09,
+    0
+   ],
+   "cor": "#d7f1fb",
+   "opacidade": 0.35
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.56,
+    0.06,
+    0.42
+   ],
+   "pos": [
+    0,
+    0.54,
+    0
+   ],
+   "cor": "$principal",
+   "arredondar": 0.02
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.22,
+    0.015,
+    0.04
+   ],
+   "pos": [
+    0,
+    0.5975,
+    0
+   ],
+   "cor": "#3b1010"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.0126,
+   "pos": [
+    0.1144,
+    0.11,
+    -0.0607
+   ],
+   "cor": "#d9dee2",
+   "giro": [
+    0,
+    0,
+    -18.4349
+   ],
+   "metal": 0.5,
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.0126,
+   "pos": [
+    -0.1522,
+    0.117,
+    -0.0553
+   ],
+   "cor": "#f5c542",
+   "giro": [
+    0,
+    0,
+    -18.4349
+   ],
+   "metal": 0.5,
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.0126,
+   "pos": [
+    0.0846,
+    0.124,
+    -0.0327
+   ],
+   "cor": "#f5c542",
+   "giro": [
+    0,
+    0,
+    -18.4349
+   ],
+   "metal": 0.5,
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.0126,
+   "pos": [
+    -0.0069,
+    0.131,
+    0.0266
+   ],
+   "cor": "#d9dee2",
+   "giro": [
+    0,
+    0,
+    -18.4349
+   ],
+   "metal": 0.5,
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.0126,
+   "pos": [
+    0.1536,
+    0.138,
+    -0.0889
+   ],
+   "cor": "#f5c542",
+   "giro": [
+    0,
+    0,
+    -18.4349
+   ],
+   "metal": 0.5,
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.0126,
+   "pos": [
+    0.1529,
+    0.145,
+    -0.0245
+   ],
+   "cor": "#f5c542",
+   "giro": [
+    0,
+    0,
+    -18.4349
+   ],
+   "metal": 0.5,
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.0126,
+   "pos": [
+    -0.0531,
+    0.152,
+    -0.0565
+   ],
+   "cor": "#d9dee2",
+   "giro": [
+    0,
+    0,
+    -18.4349
+   ],
+   "metal": 0.5,
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.0126,
+   "pos": [
+    -0.0664,
+    0.159,
+    -0.0354
+   ],
+   "cor": "#f5c542",
+   "giro": [
+    0,
+    0,
+    -18.4349
+   ],
+   "metal": 0.5,
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.0126,
+   "pos": [
+    0.1889,
+    0.166,
+    -0.077
+   ],
+   "cor": "#f5c542",
+   "giro": [
+    0,
+    0,
+    -18.4349
+   ],
+   "metal": 0.5,
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.0126,
+   "pos": [
+    0.0582,
+    0.173,
+    0.0153
+   ],
+   "cor": "#d9dee2",
+   "giro": [
+    0,
+    0,
+    -18.4349
+   ],
+   "metal": 0.5,
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.0126,
+   "pos": [
+    0.0413,
+    0.18,
+    -0.0333
+   ],
+   "cor": "#f5c542",
+   "giro": [
+    0,
+    0,
+    -18.4349
+   ],
+   "metal": 0.5,
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.0126,
+   "pos": [
+    -0.0255,
+    0.187,
+    0.113
+   ],
+   "cor": "#f5c542",
+   "giro": [
+    0,
+    0,
+    -18.4349
+   ],
+   "metal": 0.5,
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.0126,
+   "pos": [
+    0.0796,
+    0.194,
+    -0.0813
+   ],
+   "cor": "#d9dee2",
+   "giro": [
+    0,
+    0,
+    -18.4349
+   ],
+   "metal": 0.5,
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.0126,
+   "pos": [
+    -0.1718,
+    0.201,
+    -0.0159
+   ],
+   "cor": "#f5c542",
+   "giro": [
+    0,
+    0,
+    -18.4349
+   ],
+   "metal": 0.5,
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.0126,
+   "pos": [
+    0.1718,
+    0.208,
+    0.0351
+   ],
+   "cor": "#f5c542",
+   "giro": [
+    0,
+    0,
+    -18.4349
+   ],
+   "metal": 0.5,
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.0126,
+   "pos": [
+    0.1284,
+    0.215,
+    0.0282
+   ],
+   "cor": "#d9dee2",
+   "giro": [
+    0,
+    0,
+    -18.4349
+   ],
+   "metal": 0.5,
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.0126,
+   "pos": [
+    0.0881,
+    0.222,
+    -0.0882
+   ],
+   "cor": "#f5c542",
+   "giro": [
+    0,
+    0,
+    -18.4349
+   ],
+   "metal": 0.5,
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.0126,
+   "pos": [
+    -0.131,
+    0.229,
+    -0.0059
+   ],
+   "cor": "#f5c542",
+   "giro": [
+    0,
+    0,
+    -18.4349
+   ],
+   "metal": 0.5,
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.0126,
+   "pos": [
+    -0.1419,
+    0.236,
+    -0.068
+   ],
+   "cor": "#d9dee2",
+   "giro": [
+    0,
+    0,
+    -18.4349
+   ],
+   "metal": 0.5,
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.0126,
+   "pos": [
+    0.0745,
+    0.243,
+    0.0337
+   ],
+   "cor": "#f5c542",
+   "giro": [
+    0,
+    0,
+    -18.4349
+   ],
+   "metal": 0.5,
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.0126,
+   "pos": [
+    0.0615,
+    0.25,
+    0.0004
+   ],
+   "cor": "#f5c542",
+   "giro": [
+    0,
+    0,
+    -18.4349
+   ],
+   "metal": 0.5,
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.0126,
+   "pos": [
+    0.0102,
+    0.257,
+    0.039
+   ],
+   "cor": "#d9dee2",
+   "giro": [
+    0,
+    0,
+    -18.4349
+   ],
+   "metal": 0.5,
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.0126,
+   "pos": [
+    0.1483,
+    0.264,
+    0.0719
+   ],
+   "cor": "#f5c542",
+   "giro": [
+    0,
+    0,
+    -18.4349
+   ],
+   "metal": 0.5,
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.05,
+   "altura": 0.0126,
+   "pos": [
+    0.0967,
+    0.271,
+    -0.0781
+   ],
+   "cor": "#f5c542",
+   "giro": [
+    0,
+    0,
+    -18.4349
+   ],
+   "metal": 0.5,
+   "lados": 12
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.072,
+   "pos": [
+    -0.055,
+    0.4,
+    0.185
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.072,
+   "pos": [
+    0.055,
+    0.4,
+    0.185
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "forma": "cone",
+   "raio": 0.115,
+   "altura": 0.135,
+   "pos": [
+    0,
+    0.385,
+    0.185
+   ],
+   "cor": "$principal",
+   "giro": [
+    0,
+    0,
+    180
+   ],
+   "lados": 4
+  }
+ ]
+}

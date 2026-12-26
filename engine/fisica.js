@@ -80,6 +80,37 @@ function vRel(c) {
   if (b) { R[0] -= b.vx + b.wy * c.rbz - b.wz * c.rby; R[1] -= b.vy + b.wz * c.rbx - b.wx * c.rbz; R[2] -= b.vz + b.wx * c.rby - b.wy * c.rbx; }
 }
 
+function resolverContatosV5(pool, nc) {
+  for (let it = 0; it < ITER; it++) {
+    // Sem tolerância: só termina se nenhum contato mudar o impulso acumulado.
+    let mudou = false;
+    for (let i = 0; i < nc; i++) {
+      const c = pool[i];
+      vRel(c);
+      let j1 = c.j1 - (R[0] * c.t1x + R[1] * c.t1y + R[2] * c.t1z) * c.k1;
+      let j2 = c.j2 - (R[0] * c.t2x + R[1] * c.t2y + R[2] * c.t2z) * c.k2;
+      const lim = c.mu * c.jn;
+      const l2 = j1 * j1 + j2 * j2;
+      if (l2 > lim * lim) { const s = lim / Math.sqrt(l2); j1 *= s; j2 *= s; }
+      const d1 = j1 - c.j1; const d2 = j2 - c.j2;
+      c.j1 = j1; c.j2 = j2;
+      if (d1 !== 0 || d2 !== 0) {
+        mudou = true;
+        impulso(c, d1 * c.t1x + d2 * c.t2x, d1 * c.t1y + d2 * c.t2y, d1 * c.t1z + d2 * c.t2z);
+        vRel(c);
+      }
+      const jn = Math.max(0, c.jn + (c.alvo - (R[0] * c.nx + R[1] * c.ny + R[2] * c.nz)) * c.kn);
+      const dn = jn - c.jn;
+      c.jn = jn;
+      if (dn !== 0) {
+        mudou = true;
+        impulso(c, dn * c.nx, dn * c.ny, dn * c.nz);
+      }
+    }
+    if (!mudou) break;
+  }
+}
+
 function impulso(c, jx, jy, jz) {
   const a = c.a;
   a.vx += jx * a.im; a.vy += jy * a.im; a.vz += jz * a.im;
@@ -584,25 +615,7 @@ export function simular(specs, fixosSpec = [], { gravidade = -9.8, versao = 5, b
         }
       }
     }
-    for (let it = 0; !v6 && it < ITER; it++) { // V5: o solver de antes, byte a byte
-      for (let i = 0; i < nc; i++) {
-        const c = pool[i];
-        vRel(c);
-        let j1 = c.j1 - (R[0] * c.t1x + R[1] * c.t1y + R[2] * c.t1z) * c.k1;
-        let j2 = c.j2 - (R[0] * c.t2x + R[1] * c.t2y + R[2] * c.t2z) * c.k2;
-        const lim = c.mu * c.jn;
-        const l2 = j1 * j1 + j2 * j2;
-        if (l2 > lim * lim) { const s = lim / Math.sqrt(l2); j1 *= s; j2 *= s; }
-        const d1 = j1 - c.j1; const d2 = j2 - c.j2;
-        c.j1 = j1; c.j2 = j2;
-        impulso(c, d1 * c.t1x + d2 * c.t2x, d1 * c.t1y + d2 * c.t2y, d1 * c.t1z + d2 * c.t2z);
-        vRel(c);
-        const jn = Math.max(0, c.jn + (c.alvo - (R[0] * c.nx + R[1] * c.ny + R[2] * c.nz)) * c.kn);
-        const dn = jn - c.jn;
-        c.jn = jn;
-        impulso(c, dn * c.nx, dn * c.ny, dn * c.nz);
-      }
-    }
+    if (!v6 && nc) resolverContatosV5(pool, nc);
     // integra, rola, põe para fora do chão e dorme
     for (const b of corpos) {
       if (b.estado !== 1) continue;

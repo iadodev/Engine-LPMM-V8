@@ -1,0 +1,195 @@
+{
+ "id": "torii",
+ "nome": "Portal japonês",
+ "categoria": "predios",
+ "descricao": "Portal torii vermelho de 5 × 5,4 m, frente +Z",
+ "cores": {
+  "principal": "#e0392b"
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.24,
+   "altura": 4.6024,
+   "pos": [
+    -1.9,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.2,
+   "giro": [
+    0,
+    0,
+    -1.8677
+   ],
+   "lados": 18
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.32,
+   "altura": 0.4,
+   "pos": [
+    -1.9,
+    0,
+    0
+   ],
+   "cor": "#263238",
+   "raioTopo": 0.3,
+   "lados": 18
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.24,
+   "altura": 4.6024,
+   "pos": [
+    1.9,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.2,
+   "giro": [
+    0,
+    0,
+    1.8677
+   ],
+   "lados": 18
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.32,
+   "altura": 0.4,
+   "pos": [
+    1.9,
+    0,
+    0
+   ],
+   "cor": "#263238",
+   "raioTopo": 0.3,
+   "lados": 18
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    4.6,
+    0.3,
+    0.24
+   ],
+   "pos": [
+    0,
+    3.6,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.4,
+    0.8,
+    0.2
+   ],
+   "pos": [
+    0,
+    3.9,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.28,
+    0.6,
+    0.03
+   ],
+   "pos": [
+    0,
+    4,
+    0.11
+   ],
+   "cor": "#263238"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.03,
+    0.44,
+    0.02
+   ],
+   "pos": [
+    0,
+    4.08,
+    0.13
+   ],
+   "cor": "#e0b84c"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    5.2,
+    0.28,
+    0.36
+   ],
+   "pos": [
+    0,
+    4.64,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    5.6,
+    0.2,
+    0.5
+   ],
+   "pos": [
+    0,
+    4.92,
+    0
+   ],
+   "cor": "#263238"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.7,
+    0.2,
+    0.5
+   ],
+   "pos": [
+    -2.7742,
+    5.023,
+    0
+   ],
+   "cor": "#263238",
+   "giro": [
+    0,
+    0,
+    -14
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.7,
+    0.2,
+    0.5
+   ],
+   "pos": [
+    2.7742,
+    5.023,
+    0
+   ],
+   "cor": "#263238",
+   "giro": [
+    0,
+    0,
+    14
+   ]
+  }
+ ]
+}

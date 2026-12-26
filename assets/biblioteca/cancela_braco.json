@@ -1,4 +1,5 @@
 {
+ "ancoragem": {"origem": "articulação", "yMin": -0.16},
  "id": "cancela_braco",
  "nome": "Braço da cancela",
  "categoria": "urbano",

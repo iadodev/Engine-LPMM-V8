@@ -1,0 +1,105 @@
+{
+ "id": "cartao_banco",
+ "nome": "Cartão de banco",
+ "categoria": "comercio",
+ "descricao": "Cartão de banco azul em pé, com chip dourado, número e bandeira (17 × 11 cm, maior que o real para ler no vídeo), frente +Z",
+ "cores": {
+  "principal": "#1565c0"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.17,
+    0.108,
+    0.006
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.032,
+    0.024,
+    0.002
+   ],
+   "pos": [
+    -0.045,
+    0.056,
+    0.004
+   ],
+   "cor": "#e8b923"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.022,
+    0.008,
+    0.002
+   ],
+   "pos": [
+    -0.063,
+    0.032,
+    0.004
+   ],
+   "cor": "#ffffff",
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0.034,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.06,
+    0.006,
+    0.002
+   ],
+   "pos": [
+    -0.038,
+    0.013,
+    0.004
+   ],
+   "cor": "#cfd8dc"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.014,
+   "pos": [
+    0.046,
+    0.022,
+    0.003
+   ],
+   "cor": "#e53935",
+   "achatar": [
+    1,
+    1,
+    0.15
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.014,
+   "pos": [
+    0.062,
+    0.022,
+    0.004
+   ],
+   "cor": "#fb8c00",
+   "achatar": [
+    1,
+    1,
+    0.15
+   ]
+  }
+ ]
+}

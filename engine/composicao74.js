@@ -24,6 +24,26 @@ export function liberarAtrio({pos,look},fundo){
   if(fundo!=='shopping'||pos.x>=4||look.x<6||pos.y<5.5||look.y>=5.5||Math.abs(look.z)>3)return;
   pos.z=Math.min(pos.z,-2.4);pos.y=Math.min(pos.y,6.35);look.z=Math.min(look.z,-1.6);
 }
+// Vista da janela: materiais próprios, para a V8 trocar pela hora (o cômodo fica em cache de uma cena para outra).
+// Um jogo por `noite` de montagem: na V7 ninguém troca e cada cômodo fica como nasceu.
+const VISTA={ceu:['#80cfe9','#101b47'],predioA:['#97aab2','#1c2446'],predioB:['#607b90','#283257'],acesa:['#d0e4ea','#ffcb70'],apagada:['#d0e4ea','#323d68']};
+const jogos=new Map(), cor=new T.Color();
+function pintar(j,k){
+  for(const [n,[dia,noite]] of Object.entries(VISTA))j[n].color.set(dia).lerp(cor.set(noite),k);
+  j.acesa.emissive.set('#000000').lerp(cor.set('#e09a3c'),k);
+}
+export function vistaDaJanela(k){for(const j of jogos.values())pintar(j,k);}
+function jogo(noite){
+  if(!jogos.has(!!noite)){
+    // rugosidade um pouco diferente: de dia acesa e apagada têm a mesma cor e a fusão juntaria as duas
+    const j=Object.fromEntries(Object.keys(VISTA).map((n,i)=>[n,new T.MeshStandardMaterial({roughness:.8+i*.01})]));
+    // nasce com as cores de sempre (V7 não muda); as da V8 só entram por vistaDaJanela
+    pintar(j,0);
+    if(noite){j.ceu.color.set('#243467');j.acesa.color.set('#ffcb70');j.apagada.color.set('#ffcb70');}
+    jogos.set(!!noite,j);
+  }
+  return jogos.get(!!noite);
+}
 export function acabamento(w,comp,H,azulejo,janelas,noite){
   const g=grupo(w), marfim='#eee9dc', preto='#333034';
   for(const [x,y] of [[-comp*.32,.32],[comp*.34,1.18]]){
@@ -37,12 +57,14 @@ export function acabamento(w,comp,H,azulejo,janelas,noite){
   }
   if(janelas)for(const x of [-comp*.22,comp*.22]){
     const janela=grupo(g,x,1.85,.08);
-    caixa(janela,noite?'#243467':'#80cfe9',1.49,1.19,.008,0,0,0);
+    const m=jogo(noite), vista=grupo(w,x,1.85,.08), pano=(mat,...a)=>{caixa(vista,'#ffffff',...a).material=mat;};
+    pano(m.ceu,1.49,1.19,.008,0,0,0);
     for(let i=0;i<6;i++){
       const h=.21+(i*41%56)/100;
-      caixa(janela,i%2?'#607b90':'#97aab2',.245,h,.01,(i-2.5)*.245,h/2-.59,.009);
-      for(let k=0;k<h-.1;k+=.14)caixa(janela,noite?'#ffcb70':'#d0e4ea',.108,.071,.004,(i-2.5)*.245,k-.52,.017);
+      pano(i%2?m.predioB:m.predioA,.245,h,.01,(i-2.5)*.245,h/2-.59,.009);
+      for(let k=0;k<h-.1;k+=.14)pano((i*7+Math.round(k/.14)*3)%5<2?m.apagada:m.acesa,.108,.071,.004,(i-2.5)*.245,k-.52,.017);
     }
+    fundirEstatico(vista);
     caixa(janela,marfim,.046,1.24,.035,0,0,.035);
     caixa(janela,marfim,1.66,.051,.19,0,-.61,.036);
     caixa(janela,preto,1.88,.033,.033,0,.756,.068);

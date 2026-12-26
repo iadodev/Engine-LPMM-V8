@@ -1,0 +1,131 @@
+{
+ "id": "cabos_guindaste",
+ "nome": "Cabos e garra do guindaste",
+ "categoria": "transporte",
+ "descricao": "Garra amarela de contêiner com quatro cabos de 24 m; encosta em cima do contêiner em y=0",
+ "cores": {
+  "principal": "#fdd835"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    2.3,
+    0.3,
+    5.9
+   ],
+   "pos": [
+    0,
+    0.07,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.5,
+    0.4,
+    1.8
+   ],
+   "pos": [
+    0,
+    0.35,
+    0
+   ],
+   "cor": "#37474f"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.2,
+    0.3,
+    0.2
+   ],
+   "pos": [
+    -1.1,
+    -0.1,
+    -2.85
+   ],
+   "cor": "#37474f",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     2.2,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.2,
+    0.3,
+    0.2
+   ],
+   "pos": [
+    -1.1,
+    -0.1,
+    2.85
+   ],
+   "cor": "#37474f",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     2.2,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 23.3,
+   "pos": [
+    -0.6,
+    0.7,
+    -0.7
+   ],
+   "cor": "#455a64",
+   "lados": 6
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 23.3,
+   "pos": [
+    -0.6,
+    0.7,
+    0.7
+   ],
+   "cor": "#455a64",
+   "lados": 6
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 23.3,
+   "pos": [
+    0.6,
+    0.7,
+    -0.7
+   ],
+   "cor": "#455a64",
+   "lados": 6
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 23.3,
+   "pos": [
+    0.6,
+    0.7,
+    0.7
+   ],
+   "cor": "#455a64",
+   "lados": 6
+  }
+ ]
+}

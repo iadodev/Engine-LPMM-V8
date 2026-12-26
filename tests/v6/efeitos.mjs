@@ -102,6 +102,9 @@ function casosCamada() {
   casos.push(['camada2d: filtro cinza = 1 no meio; a cor volta nos últimos 0,25 s', cinza(7) === 1 && cinza(6.1) > 0 && cinza(6.1) < 1 && cinza(7.75) === 1 && cinza(7.9) < cinza(7.8) && cinza(7.99) < 0.01 && cinza(8.05) === 0 && !q(8.05).elementos.some((e) => e.papel === 'rebobinar')]);
   const ys = (t) => q(t).elementos.filter((e) => e.papel === 'rebobinar' && e.forma === 'retangulo').map((e) => e.y);
   casos.push(['camada2d: faixas correm (posição muda com o tempo e é igual ao repetir)', ys(6.5).join() !== ys(6.9).join() && ys(6.5).join() === ys(6.5).join()]);
+  const sacode = { def: { ...SO, efeitos: [{ tipo: 'tremor', de: 1, ate: 3, intensidade: 0.9 }, { tipo: 'explosao', de: 2, ate: 3.5 }] }, ents: {} };
+  const cobre = grade(1, 3.5, 90).every((t) => { const c = c2.quadroEm(sacode, t, { tv: t }).efeitos?.canvas; return !c || (c.zoom * W / 2 - Math.abs(c.tx) >= W / 2 - 0.01 && c.zoom * H / 2 - Math.abs(c.ty) >= H / 2 - 0.01); });
+  casos.push(['camada2d: tremor e explosão nunca mostram a borda preta', cobre]);
   casos.push(['camada2d: "rebobinar" é efeito conhecido (sem aviso)', ![...c2.avisos].some((a) => a.includes('rebobinar'))]);
   return casos;
 }

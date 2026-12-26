@@ -10,8 +10,8 @@ Você vai evoluir um motor que gera vídeos 3D verticais (1080×1920, 30 fps) pa
 
 | Pasta | Uso |
 |---|---|
-| `C:\Users\DAVI\MundoModelado\kit-video-3d-computador` | A engine. É aqui que você trabalha. |
-| `C:\Users\DAVI\Downloads\vídeos` (com acento) | 7 vídeos de referência do canal Desmontando o Mundo. Só leitura. |
+| `C:\Users\<usuario>\MundoModelado\kit-video-3d-computador` | A engine. É aqui que você trabalha. |
+| `C:\Users\<usuario>\Downloads\vídeos` (com acento) | 7 vídeos de referência do canal Desmontando o Mundo. Só leitura. |
 
 Das referências você estuda a técnica: composição, densidade de detalhe, ritmo, estrutura, som. Não copie personagem (o boneco de capacete amarelo), falas, marca, trilha nem cenas inteiras. O MundoModelado tem mascote e identidade próprios.
 

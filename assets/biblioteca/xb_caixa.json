@@ -1,0 +1,133 @@
+{
+ "id": "xb_caixa",
+ "nome": "Caixa do jogo salvo",
+ "categoria": "objetos",
+ "descricao": "Caixote de papelão aberto em cima, 1,1 × 1,05 × 0,9 m, com faixa azul na frente (frente +Z) para esconder alguém",
+ "cores": {
+  "principal": "#2e9e4f"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    1.1,
+    1.04,
+    0.04
+   ],
+   "pos": [
+    0,
+    0,
+    0.43
+   ],
+   "cor": "#c99a5b"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.1,
+    1.04,
+    0.04
+   ],
+   "pos": [
+    0,
+    0,
+    -0.43
+   ],
+   "cor": "#b98a4d"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.04,
+    1.04,
+    0.86
+   ],
+   "pos": [
+    -0.53,
+    0,
+    0
+   ],
+   "cor": "#bd8f52"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.04,
+    1.04,
+    0.86
+   ],
+   "pos": [
+    0.53,
+    0,
+    0
+   ],
+   "cor": "#bd8f52"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.06,
+    0.06,
+    0.86
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "#a87b42"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.1,
+    0.34,
+    0.012
+   ],
+   "pos": [
+    0,
+    0.38,
+    0.456
+   ],
+   "cor": "#1e6fd0"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.04,
+    0.3,
+    0.86
+   ],
+   "pos": [
+    -0.4271,
+    1.014,
+    0
+   ],
+   "cor": "#c99a5b",
+   "giro": [
+    0,
+    0,
+    55
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.04,
+    0.3,
+    0.86
+   ],
+   "pos": [
+    0.4271,
+    1.014,
+    0
+   ],
+   "cor": "#c99a5b",
+   "giro": [
+    0,
+    0,
+    -55
+   ]
+  }
+ ]
+}

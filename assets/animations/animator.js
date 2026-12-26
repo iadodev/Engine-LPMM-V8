@@ -10,6 +10,7 @@ import * as THREE from 'three';
 import { JOINTS, GROUPS, HIP_HEIGHT, DIMS } from '../characters/skeleton.js';
 import { applyFaceState, FACE_DEFAULT } from '../characters/makeCharacter.js';
 import { CLIPS, EXPRESSIONS, legReach } from './clips.js';
+import { ATUA8, ATRASO, ATRASO_MAX, gesto, vida } from './atuacao8.js';
 
 const rad = THREE.MathUtils.degToRad;
 const smooth = (x) => x * x * (3 - 2 * x);
@@ -96,18 +97,32 @@ function groundOffset(pose, wL) {
   return reach - (DIMS.thigh + DIMS.shin + DIMS.foot);
 }
 
+// Assento baixo (carro, sofá, banquinho): com a canela a 90° o pé afundaria no piso. A canela vai para a frente até a sola encostar.
+const ASSENTO_PES_NO_CHAO = 0.34; // m do personagem: daqui para cima a canela a pino não passa do piso
+function esticarPerna(pose, s) {
+  const alturaQuadril = DIMS.thigh + DIMS.shin + DIMS.foot + (pose.hipsPos?.[1] ?? 0);
+  if (legReach(pose, s).y <= alturaQuadril) return;
+  const coxa = pose['leg' + s]?.[0] ?? 0;
+  const cos = (alturaQuadril - DIMS.foot - DIMS.thigh * Math.cos(coxa * Math.PI / 180)) / DIMS.shin;
+  const canela = pose['shin' + s] || [0, 0, 0];
+  pose['shin' + s] = [-Math.acos(Math.max(-1, Math.min(1, cos))) * 180 / Math.PI - coxa, canela[1], canela[2]];
+}
+
 // Amostra um clip no tempo local t (segundos). Devolve uma pose esparsa e já "finalizada"
 // (pés retos no chão, quadril na altura certa, espelhamento e expressão aplicados).
 export function sampleClip(name, t, params = {}) {
-  const clip = CLIPS[name];
+  let clip = CLIPS[name];
+  if (clip?.antes && !params.v8) clip = clip.antes; // nome refeito na V8: projeto V7 continua com o gesto antigo
   if (!clip) throw new Error(`Clip desconhecido: "${name}". Opções: ${Object.keys(CLIPS).join(', ')}`);
   const p = { ...defaultsOf(clip), ...params };
   const ph = clip.loop ? (((t / clip.duration) % 1) + 1) % 1 : clamp01(t / clip.duration);
   let pose = clip.pose(ph, t, p);
+  if (p.v8 && ATUA8[name]) pose = ATUA8[name](pose, ph, t);
   if (p.side === 'L' && clip.mirrorable) pose = mirrorPose(pose);
 
   const hasLegs = pose.legL || pose.legR || pose.shinL || pose.shinR;
   if (hasLegs) {
+    if (clip.grounded === false && p.seatHeight < ASSENTO_PES_NO_CHAO) for (const s of ['L', 'R']) esticarPerna(pose, s);
     for (const s of ['L', 'R']) {
       if (pose['foot' + s]) continue;
       const lx = pose['leg' + s]?.[0] ?? 0;
@@ -187,12 +202,28 @@ export function tempoLocal(seg, t) {
   return seg.passo ? seg.passo.dist(tt) / seg.passo.mps : (tt - seg.start) * (seg.speed ?? 1);
 }
 
-function segmentPose(seg, t) {
-  const params = { ...(seg.params || {}), ...(seg.expression ? { expression: seg.expression } : {}) };
-  return maskPose(sampleClip(seg.clip, tempoLocal(seg, t), params), seg.mask);
+function segmentPose(seg, t, v8) {
+  const params = { ...(seg.params || {}), ...(seg.expression ? { expression: seg.expression } : {}), ...(v8 ? { v8: true } : {}) };
+  const clip = CLIPS[seg.clip];
+  const tl = tempoLocal(seg, t);
+  const { pose, extra = {} } = v8 && clip && !clip.loop && !clip.propria && !ATUA8[seg.clip]?.propria
+    ? gesto(sampleClip, seg.clip, tl, params, clip.duration) : { pose: sampleClip(seg.clip, tl, params) };
+  return { pose: maskPose(pose, seg.mask), extra: maskPose(extra, seg.mask) };
 }
 
-function evaluateLayer(layer, t) {
+function soma(pose, extra, w) {
+  for (const k in extra) { const p = pose[k] || [0, 0, 0]; pose[k] = p.map((v, i) => v + extra[k][i] * w); }
+  return pose;
+}
+
+// V8: na troca de clip o tronco sai primeiro; cabeça, braços e mãos chegam depois.
+function troca(a, b, age, fade, v8) {
+  const out = blendPoses(a, b, smooth(clamp01(age / fade)));
+  if (v8) for (const k in ATRASO) if (out[k]) out[k] = lerpArr(a[k] || [0, 0, 0], b[k] || [0, 0, 0], smooth(clamp01((age - ATRASO[k]) / fade)));
+  return out;
+}
+
+function evaluateLayer(layer, t, v8) {
   let idx = -1;
   for (let i = 0; i < layer.length; i++) {
     const s = layer[i];
@@ -201,30 +232,38 @@ function evaluateLayer(layer, t) {
   if (idx < 0) return null;
   const seg = layer[idx];
   const fade = seg.fade ?? 0.3;
-  let pose = segmentPose(seg, t);
+  let { pose, extra } = segmentPose(seg, t, v8);
+  const marcha = (s) => (CLIPS[s.clip]?.stanceWeight ? 1 : 0);
+  let anda = marcha(seg);
+  extra = soma({}, extra, 1);
   let weight = 1;
   const prev = layer[idx - 1];
   const age = t - seg.start;
-  if (prev && prev.end !== undefined && prev.end >= seg.start - 1e-6 && age < fade) {
-    pose = blendPoses(segmentPose(prev, t), pose, smooth(age / fade));
-  } else if (!prev && age < fade) {
+  const colado = prev && prev.end !== undefined && prev.end >= seg.start - 1e-6;
+  if (colado && age < fade + (v8 ? ATRASO_MAX : 0)) {
+    const antes = segmentPose(prev, t, v8);
+    pose = troca(antes.pose, pose, age, fade, v8);
+    soma(extra, antes.extra, 1 - smooth(clamp01(age / fade)));
+    anda = lerp(marcha(prev), anda, smooth(clamp01(age / fade)));
+  } else if ((!prev || (v8 && !colado)) && age < fade) { // V8: depois de um buraco também entra suave
     weight = smooth(age / fade);
+    anda *= weight;
   }
   const next = layer[idx + 1];
   if (seg.end !== undefined && !(next && next.start <= seg.end + 1e-6)) {
     const left = seg.end - t;
-    if (left < fade) weight *= smooth(left / fade);
+    if (left < fade) { weight *= smooth(left / fade); extra = soma({}, extra, smooth(left / fade)); }
   }
-  return { pose, weight, seg };
+  return { pose, extra, weight, seg, anda };
 }
 
 export function evaluateTimeline(character, layers, t, base = null) {
   let pose = sampleClip('idle', t);
   layers.forEach((layer, i) => {
-    const r = evaluateLayer(layer, t);
+    const r = evaluateLayer(layer, t, character?.atua8);
     if (!r) return;
-    if (i === 0 && base) { base.seg = r.seg; base.peso = r.weight; }
-    pose = overlayPose(pose, r.pose, i === 0 ? r.weight : r.weight);
+    if (i === 0 && base) { base.seg = r.seg; base.peso = r.weight; base.anda = r.anda; }
+    pose = soma(overlayPose(pose, r.pose, i === 0 ? r.weight : r.weight), r.extra, 1);
   });
   return pose;
 }
@@ -318,10 +357,43 @@ function pesNoChao(character, pose, seg, peso, t) {
   }
 }
 
+// V8: a sola nunca entra no chão (tombo, sentado no chão, levantar).
+const AGUA = new Set(['afundar', 'swim']); // afundam de propósito
+const _S = new THREE.Quaternion();
+const _P = new THREE.Vector3();
+function caixaDoPe(character, s) {
+  const cache = (character.solas ||= {});
+  if (cache[s]) return cache[s];
+  const pe = character.joints['foot' + s];
+  pe.updateWorldMatrix(true, true);
+  const inv = pe.matrixWorld.clone().invert(); const caixa = new THREE.Box3();
+  pe.traverse((m) => { if (!m.isMesh) return; m.geometry.computeBoundingBox(); caixa.union(m.geometry.boundingBox.clone().applyMatrix4(inv.clone().multiply(m.matrixWorld))); });
+  return (cache[s] = caixa);
+}
+// ponto mais baixo do sapato s na pose (espaço da raiz, antes da escala)
+function sola(pose, rest, s, caixa) {
+  const y = tornozelo(pose, rest, s, _P).y;
+  _S.setFromEuler(_E.set(...ang(pose, rest, 'hips'), 'YXZ'));
+  for (const k of ['leg', 'shin', 'foot']) _S.multiply(_Q.setFromEuler(_E.set(...ang(pose, rest, k + s))));
+  let baixo = Infinity;
+  for (let i = 0; i < 8; i++) baixo = Math.min(baixo, _V.set(i & 1 ? caixa.max.x : caixa.min.x, i & 2 ? caixa.max.y : caixa.min.y, i & 4 ? caixa.max.z : caixa.min.z).applyQuaternion(_S).y);
+  return y + baixo;
+}
+// sobe o quadril o quanto o sapato mais fundo entrou: contínuo em t, sem estalo de joelho
+// peso cai a zero na marcha (ela tem o próprio apoio), com a mesma rampa da troca de clip
+function solaNoChao(character, pose, peso) {
+  if (!(peso > 0)) return;
+  const { rest } = character;
+  const falta = -Math.min(...['L', 'R'].map((s) => sola(pose, rest, s, caixaDoPe(character, s))));
+  if (falta > 0.005) { const h = pose.hipsPos || [0, 0, 0]; pose.hipsPos = [h[0], h[1] + (falta - 0.005) * peso, h[2]]; }
+}
+
 export function animate(character, layers, t, opts = {}) {
   const base = {};
   const pose = evaluateTimeline(character, layers, t, base);
+  if (character.atua8) vida(pose, t, character.seed);
   if (base.seg?.passo) pesNoChao(character, pose, base.seg, base.peso, t);
+  else if (character.atua8 && !AGUA.has(base.seg?.clip) && pose.legL && pose.legR) solaNoChao(character, pose, 1 - (base.anda ?? 0));
   applyPose(character, pose, { t, blink: opts.blink });
   return pose;
 }

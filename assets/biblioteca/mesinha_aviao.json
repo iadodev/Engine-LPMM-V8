@@ -1,0 +1,48 @@
+{
+ "id": "mesinha_aviao",
+ "nome": "Mesinha aberta do avião",
+ "categoria": "transporte",
+ "descricao": "Mesinha de poltrona de avião aberta (tampo de 46 × 30 cm em y=0, braços para +Z)",
+ "cores": {
+  "principal": "#dfe5ea"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.46,
+    0.024,
+    0.3
+   ],
+   "pos": [
+    0,
+    -0.024,
+    0
+   ],
+   "cor": "$principal",
+   "arredondar": 0.01
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.02,
+    0.02,
+    0.3
+   ],
+   "pos": [
+    -0.215,
+    -0.03,
+    0.2
+   ],
+   "cor": "#90a4ae",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.43,
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

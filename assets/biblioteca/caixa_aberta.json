@@ -1,0 +1,217 @@
+{
+ "id": "caixa_aberta",
+ "nome": "Caixa de papelão aberta",
+ "categoria": "objetos",
+ "descricao": "Caixa de papelão de 0,7 × 0,38 × 0,9 m aberta em cima, com as abas para fora e o fundo molhado",
+ "cores": {
+  "principal": "#c8a165"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.7,
+    0.02,
+    0.9
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "#a07b45"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.012,
+    0.38,
+    0.9
+   ],
+   "pos": [
+    -0.345,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.69,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.7,
+    0.38,
+    0.012
+   ],
+   "pos": [
+    0,
+    0,
+    -0.445
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0,
+     0,
+     0.89
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.7,
+    0.12,
+    0.006
+   ],
+   "pos": [
+    0,
+    0,
+    0.453
+   ],
+   "cor": "#8a6535"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.006,
+    0.12,
+    0.9
+   ],
+   "pos": [
+    -0.353,
+    0,
+    0
+   ],
+   "cor": "#8a6535",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.706,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.25,
+    0.01,
+    0.88
+   ],
+   "pos": [
+    -0.4477,
+    0.3256,
+    0
+   ],
+   "cor": "#d8b47a",
+   "giro": [
+    0,
+    0,
+    28
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.25,
+    0.01,
+    0.88
+   ],
+   "pos": [
+    0.4477,
+    0.3256,
+    0
+   ],
+   "cor": "#d8b47a",
+   "giro": [
+    0,
+    0,
+    -28
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.68,
+    0.01,
+    0.25
+   ],
+   "pos": [
+    0,
+    0.3058,
+    0.5474
+   ],
+   "cor": "#d8b47a",
+   "giro": [
+    32,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.68,
+    0.01,
+    0.25
+   ],
+   "pos": [
+    0,
+    0.3058,
+    -0.5474
+   ],
+   "cor": "#d8b47a",
+   "giro": [
+    -32,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.24,
+    0.14,
+    0.006
+   ],
+   "pos": [
+    0.15,
+    0.15,
+    0.456
+   ],
+   "cor": "#ffffff"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.008,
+    0.09,
+    0.004
+   ],
+   "pos": [
+    0.08,
+    0.175,
+    0.46
+   ],
+   "cor": "#263238",
+   "repetir": {
+    "n": 9,
+    "passo": [
+     0.018,
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

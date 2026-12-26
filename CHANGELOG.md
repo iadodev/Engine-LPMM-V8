@@ -1,5 +1,57 @@
 # Changelog
 
+## Depois da 8.1.0
+
+- **Letreiro em cima de letreiro agora é defeito na medida de quadro** (etiqueta, texto ou balão). Teste: `tests/v8/enquadre.mjs`.
+- **Tremor e explosão ampliam o quadro na medida da sacudida**: não aparece mais borda preta (player e render Rust). Teste: `tests/v6/efeitos.mjs`.
+- **`anim` com todas as chaves antes do plano agora é erro** (na V8, número é tempo do filme; a animação não acontecia e ninguém avisava). Teste: `tests/v8/diretor.mjs`.
+- **Chuva, confete e folhas caem onde a `origem` manda** (sem `area`, ela era ignorada e tudo caía no centro do mundo, fora do quadro). Teste: `tests/v7/chuva_origem.mjs`.
+- **`anim.pulsa` aceita `{ "amp", "freq" }`** como o `balanca`; antes o objeto sumia sem aviso. Número continua igual. Teste: `tests/v7/pulsa.mjs`.
+
+## 8.1.0 · 23/12/2026
+
+- **Segunda leva, 123 modelos da biblioteca** (`engine/v8/art/l2_*.js`): ovelha, cabra, boi, touro, zebra, coelho, dálmata e peixes; coração, pulmão, célula, osso e corpo por dentro; átomo, DNA, circuito e sistema solar; móveis em três cores; ônibus, caminhões e van; rua, metrô, pedágio e embarque; hospital, festa, canteiro, mercado e casa em corte.
+- **Texto nunca em cima do rosto:** etiqueta, rótulo e título saem da frente da cabeça. Teste: `tests/v8/legenda.mjs`.
+- **Fumaça de verdade no motor do elevador** e fumaça, vapor e poeira lisos nos efeitos.
+- **Figurante perto da câmera** ganha o acabamento dos principais e a blusa não se repete. Teste: `tests/v8/fundo.mjs`.
+- **Bancada de modelo:** `LPMM_L2=<nome>` testa e fotografa `engine/v8/art/l2_<nome>.js` sem ligar o arquivo na engine.
+- **Objetos novos ou refeitos na V8, por família:** móveis e eletrodomésticos 20, feira e tecnologia 16, obra e rua 15, natureza 12, bichos 10, corpo 10, aeroporto 10, veículos 9, casa por dentro 9, máquinas por dentro 9. Casas e prédios ganharam acabamento e há piscina nova.
+- **Câmera automática:** `p.frame({assunto})` enquadra o assunto acima da legenda, segue quem anda e desvia do que tapa. Teste: `tests/v8/camera.mjs`.
+- **Noite, chuva e neve:** a noite ficou legível fora e dentro com lâmpada, a janela mostra a noite; chuva e neve, que não apareciam no motor Rust, agora aparecem. Teste: `tests/v8/luz.mjs`.
+- **Efeitos facetados:** fumaça, vapor, poeira, fogo, faísca e água com respingo; quebrar levanta poeira. Teste: `tests/v8/efeitos.mjs`.
+- **Fundo:** calçada e trânsito recortados perto do assunto, ninguém passa entre a câmera e o narrador. Teste: `tests/v8/fundo.mjs`.
+- **Gramado** com touceira de 5 folhas e flor. Em fundo interno o chão de fora segue o piso do cômodo (sem faixa bege). Teste: `tests/v8/gramado.mjs`.
+- **Tamanho real por padrão:** 73 objetos de mão e de mesa nascem no tamanho da vida real na V8 (`assets/scenery/v8_tamanhos.js`); escala menor que 0.7 no storyboard mantém o tamanho antigo. Teste: `tests/v8/tamanhos.mjs`.
+- **Etiqueta em peça:** `.tag('NOME','id.parte')` agora também vale para objeto da biblioteca (`motor_4_tempos`, `descarga`). O validador acusa parte que não existe.
+- **Piscadas:** clarão e sacudida de propósito não dão mais alarme falso. Teste: `tests/v8/alarme.mjs`.
+- **Velocidade:** o ganho no render é só de cerca de 2%.
+- **Modo cinema**, ligado em todo filme V8 novo: foco de lente no assunto, sol do lado do rosto, contraluz (refletor na sombra e à noite), câmera viva e cor de filme. `visual.cinema:false` volta ao visual antigo, idêntico pixel a pixel. Teste: `tests/v8/cinema.mjs`.
+- **Casas em tamanho de gente:** portas de 2,1 m, segundo andar de verdade. Teste: `tests/v8/moradias.mjs`.
+- **Ninguém atravessa nada:** personagens e figurantes desviam de parede, móvel, máquina e tronco. Plateia sentada na cadeira. Teste: `tests/v8/travessias.mjs`.
+- Caminho, grama e rua dos 74 cenários recebem a sombra de quem passa.
+- `tools/v8/enquadre.mjs` mede o quadro antes do render; `tools/v8/travessias.mjs` lista quem atravessa o quê.
+- Gesto de ferramenta traz a ferramenta: quem anda mexendo no celular aparece com o celular na mão. Teste: `tests/v8/narrative.mjs`.
+- **40 peças por dentro** (`engine/v8/art/pecas.js` e `obras.js`): os mecanismos e as peças de obra dos 25 vídeos de treino, em tamanho real ou ampliados, com movimento e partes com nome. Teste: `tests/v8/pecas.mjs`. Exemplo: `projects/exemplo-pecas`.
+- **Linguagem dos ganchos no diretor:** `fail` (deu errado e a fita volta), `fast` (▶▶), `tag` (etiqueta presa a um ponto, a um id ou a `'peça.parte'`), `effect` e `element`. Etiqueta e seta aceitam `ancora:[x,y,z]`. Ícone novo `avancar`.
+- **`medirGancho`** compara o roteiro com os 25 de treino: virada, conserto, trecho sem virada, fala, bordão. Teste: `tests/v8/narrative.mjs`.
+- `npm run catalogo -- buscar` agora acha os 154 modelos da V8 e entende sinônimos (privada, ventania, ladder, cano, fio…). A descrição mora em `docs/API-V8.md`.
+- Na V8 o validador aceita mais etiquetas por minuto antes de avisar.
+- Guia de assuntos: `docs/assuntos.md`. Transcrições dos vídeos de treino revistas por inteiro.
+- **Filme mais curto de escrever:** `p.frame` (câmera pela largura, por id segue quem anda; `{assunto}` enquadra sozinha), atos em lista no `actor`, `p.move`, `p.street` e `movie()`. O `medirGancho` avisa contraste, virada a cada 8 a 12 s e fecho. Teste: `tests/v8/diretor.mjs`.
+- **Contatos novos:** `subir` (degrau e calçada), `dar_mao` e `entregar`; `parte` acompanha peça que gira. Teste: `tests/v8/encosto.mjs`.
+- **12 efeitos sonoros** (rangido, corrente, vapor, engrenagem, gota, mola, trava, serra, plateia…). Na V8 a música muda com o clima e abaixa sob efeito importante. Teste: `tests/v8/som.mjs`.
+- **Arte refeita na V8:** bichos, veículos, móveis, peças da casa por dentro, obra e natureza (`engine/v8/art/bichos.js`, `rodas.js`, `interior.js`, `dentro_casa.js`, `obra.js`, `natureza.js`); acabamento de gente (mãos, barba, roupa) em `assets/characters/acabamento_v8.js`. V1 a V7 iguais.
+- **Atuação:** antecipação e assentamento nos gestos, respiração e olhar de quem está parado, clipes `proteger_cabeca` e `levantar_do_chao`. Teste: `tests/v8/atuacao.mjs`.
+- **Legenda e textos** mais fáceis de ler (contorno, quebra de linha, etiqueta maior); a folha de fotos agora mostra a legenda. Teste: `tests/v8/legenda.mjs`.
+- Desenho das letras mais rápido, com a mesma imagem. Teste: `tests/v8/velocidade.mjs`.
+- Foto de uma cena só (`fotos.mjs --cenas`) agora é igual à do filme inteiro. Antes, cenário e figurantes eram sorteados de novo.
+
+## 8.0.0 · 18/12/2026
+
+- Lançamento local com [estúdio e guia V8](V8.md), cidade explorável, render Rust, testes de colisão, animação, áudio e exportação.
+- [Entre o mar e a serra](benchmarks/cidade/cinema/index.html) reúne 20 planos. Inclui comparação quadro a quadro, capítulos e atalhos 3D.
+- [Estado das avaliações e limitações](benchmarks/cidade/cinema/LEIA-ME.md). O filme alcançou a meta atual de 4,0/5. A média dos 25 estudos é 3,64/5.
+
 ## 7.4.0 · 16/12/2026
 
 - Celular, bagagem e interiores detalhados em projetos V7. Telas com dez aplicativos fictícios e galeria de comparação em verificacao/v74.
@@ -10,11 +62,24 @@
 - A mala recebe roupas e elásticos por etapa. A câmera tolera amostras incompletas. A opção audio false impede a entrada automática de voz na V7.
 - Efeitos por posição e material, mixagem em duas passagens e planejamento pelo ritmo medido do canal.
 - Sombras de contato com reconstrução em resolução cheia na qualidade máxima V7. Consulte RELATORIO_V74.md para medições e limites.
+- Correção: `murchar` também amarela plantas com a cor nos vértices (milho, trigo, bananeira). Teste: `tests/v7/murchar.mjs`.
 - Acessório novo `colete_salva_vidas` (de avião): murcho por padrão, cheio com `{"tipo": "colete_salva_vidas", "inflado": true}`. Teste: `tests/v7/colete.mjs`.
+- Sentar em assento baixo (menos de 0,34 m, como banco de carro e sofá): a canela vai para a frente e a sola para no piso, em todos os clipes de sentar. Antes o pé afundava. Teste: `tests/v7/pernas_sentado.mjs`.
+- `repetir.n` dos objetos novos não tem mais o teto de 40 cópias: quem limita é só o custo da malha. `node tools/biblioteca.mjs gerar` recusa objeto inválido e mantém o módulo anterior (antes, um erro derrubava todos os vídeos). Teste: `tests/v7/limites74.mjs`.
+- Gestos novos `guardar_no_bolso` (`side` escolhe o bolso) e `proteger_cabeca` (terremoto). Vidro do `carro_app` mais transparente: quem vai dentro não parece mais fantasma. Teste: `tests/v7/gestos74.mjs`.
+- V7: a transição para um gesto curto ocupa no máximo 40% dele. Antes ia até 0,75 s e um gesto de 0,9 s quase não aparecia. Teste: `tests/v7/gestos74.mjs`.
+- V7, qualidade final (Rust e JS): o brilho espalha só o que passa do limiar. Antes somava a parede clara inteira e interiores iluminados saíam com neblina no HD; a prévia não usa esse efeito, então o defeito não aparecia nela. V1 a V6 não mudam. Teste: `cargo test`.
+- `render.mjs` com `--de`/`--ate` não troca mais o `legendas.srt` do vídeo inteiro pelo do trecho.
+- Tela nova `alerta` para os celulares da V7 (aviso de terremoto piscando; `texto` troca o perigo). Teste: `tests/v7/produtos74.mjs`.
+- Tela nova `japao` para os celulares da V7 (anúncio de viagem em resolução maior; `texto` troca o preço): `{"asset": "celular_site", "params": {"tela": "japao"}}`. Coberta por `tests/v7/produtos74.mjs`.
+- Chapéu novo `capacete_romano` (dourado, com crista vermelha): `"hat": {"type": "capacete_romano", "color": "#d4af37"}`. Teste: `tests/v7/capacete_romano.mjs`.
+- Sons novos `apito` (guarda) e `telefone` (de mesa). Veículo novo `caminhao_conteiner` (V7, com cabine e bancos; `"carga": false` deixa a prancha vazia).
 - `tools/pecas.mjs`: ajudantes de modelagem usados pelos projetos que criam objetos de biblioteca.
 - Motor Rust: posição relativa à câmera no vértice e nas faces planas. Cenário longe da origem (x = 3000) saía com peças remendadas e listras nos braços. Teste: `profundidade_longe_da_origem` (`cargo test`).
 - Motor Rust, qualidade final da V7: o sombreamento de contato some entre 30 e 70 m. Com a câmera a partir de 15 mm, ele virava ruído e escurecia o mar e a mata ao longe. A prévia não usa esse efeito, então o defeito só aparecia no HD.
 - `montagem`: a última peça agora pousa no lugar (ficava no ar). Legenda: o artigo "um/uma" não é mais pintado como número. Teste: `tests/v7/montagem_legenda.mjs`.
+
+- `npm run cofre`: guarda a sessão terminada no cofre do Obsidian (resumo, conversa sem chaves nem e-mails e índice). `empacotar` deixa `memoria/` fora do kit.
 
 ### Alterações anteriores ainda sem seção própria
 - `/criar-video` sem nada abre um formulário: tema, tempo (60 s a 3 min), voz e nível de detalhe (simples 0.8, caprichado 1.2, máximo 1.5).

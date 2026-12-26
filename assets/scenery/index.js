@@ -38,6 +38,12 @@ import './v72_veiculos.js'; // V7.2: veículos com interior, vidro e assentos (s
 import './v72_objetos.js'; // V7.2: eletrodomésticos e móveis ocos (geladeira com comida, guarda-roupa...) que abrem com etapa (só versao 7)
 import './v74.js';
 import './v72_animais.js'; // V7.2: animais com esqueleto rígido (1 desenho cada), pelagens e poses (só versao 7)
+import './v8_fauna.js'; // V8: quadrúpedes e aves remodelados (só versao 8)
+import './v8_edificios.js'; // V8: casas, prédios, lojas e rochas remodelados (só versao 8, fora do modelo com interior)
+import './v8_plantas.js'; // V8: plantas remodeladas (só versao 8)
+import './v8_utensilios.js'; // V8: comida, cozinha, ferramentas e escola remodeladas (só versao 8)
+import './v8_criaturas.js'; // V8: mar, insetos, répteis e tiranossauro remodelados (só versao 8)
+import './v8_mundo.js'; // V8: paisagem, espaço, rua, casa e ciência remodelados (só versao 8)
 
 export {
   SCENERY, CATEGORIES, PAL, SKIES, makeScenery, setProgress, updateScenery, rollWheels, sceneryBox, setupEnvironment,

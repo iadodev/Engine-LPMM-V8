@@ -48,7 +48,7 @@ export function sonorizar(sb,cena,add){
  if(cena.batida==='acerto')som('acerto',ini+.12,.28);
  if(cena.batida==='final')som('conclusao',ini,.26);
 }
-export function inserir(L,R,b,inicio,final,vol,cue){
+export function inserir(L,R,b,inicio,final,vol,cue,limite=Infinity){
  const p=Math.min(1,Math.max(-1,cue.pan||0)),g=vol/(1+.115*Math.max(0,(cue.dist||0)-2));
  const a=g*Math.sqrt(1-p),bDir=g*Math.sqrt(1+p);
  const eco=cue.interno?[Math.round(.027*SR),Math.round(.048*SR),Math.round(.069*SR)]:[];
@@ -58,7 +58,7 @@ export function inserir(L,R,b,inicio,final,vol,cue){
    const j=k+inicio;
    const s=b[k%b.length]*(cue.ate!==undefined?Math.min(1,k/rampa,(n-1-k)/rampa):1);
    L[j]+=s*a;R[j]+=s*bDir;
-   for(let i=0;i<eco.length;i++)if(j+eco[i]<L.length){
+   for(let i=0;i<eco.length;i++)if(j+eco[i]<L.length&&j+eco[i]<limite){
      const q=s*.11/(1+i);
      L[j+eco[i]]+=q*(i%2?a:bDir);R[j+eco[i]]+=q*(i%2?bDir:a);
    }

@@ -1,0 +1,57 @@
+{
+ "id": "casal_contorno",
+ "nome": "Contorno em L riscado no chão",
+ "categoria": "obra",
+ "descricao": "O desenho do L riscado com cal no terreno (origem no centro da casa)",
+ "cores": {
+  "principal": "#ffffff"
+ },
+ "pecas": [
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     -5.7,
+     0.12,
+     -7.5
+    ],
+    [
+     5.7,
+     0.12,
+     -7.5
+    ],
+    [
+     5.7,
+     0.12,
+     -2.1
+    ],
+    [
+     -0.3,
+     0.12,
+     -2.1
+    ],
+    [
+     -0.3,
+     0.12,
+     7.5
+    ],
+    [
+     -5.7,
+     0.12,
+     7.5
+    ],
+    [
+     -5.7,
+     0.12,
+     -7.5
+    ]
+   ],
+   "raio": 0.11,
+   "cor": "$principal",
+   "brilho": 0.7
+  }
+ ],
+ "ancoragem": {
+  "yMin": 0.01
+ }
+}

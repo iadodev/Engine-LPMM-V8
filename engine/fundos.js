@@ -1,9 +1,11 @@
+import {distantGrove,hillTrees} from './v8/art/horizon.js'
 import { versaoDoCenario } from '../assets/scenery/kit.js';
 import { acabamento } from './composicao74.js';
 // Céu, chão, decoração e cenários de fundo (sempre existe um: nunca cor sólida).
 // Os fundos são montados só quando usados pela primeira vez (carrega rápido).
 
 import * as THREE from 'three';
+import { METROS, textura, texturizar, tipoDoChao } from './superficies.js';
 import { semente, hash } from './util.js';
 import { makeScenery, updateScenery } from '../assets/index.js';
 import { MUNDOS, OPCOES_MUNDO } from './mundos.js';
@@ -112,6 +114,7 @@ function morros(g, n, raio, escala, cores, rnd, y = -6) {
 }
 
 function pinheiros(g, n, rIni, rFim, rnd, cores = ['#2f7d46', '#2a6f3f', '#3a8c55'], neve = false) {
+  if(versaoDoCenario()===8)return distantGrove(g,n,rIni,rFim,rnd,{pine:true,snow:neve,colors:cores})
   const cone = new THREE.ConeGeometry(1, 3, 6);
   cone.translate(0, 1.5, 0);
   const mesh = new THREE.InstancedMesh(cone, std('#ffffff'), n);
@@ -127,6 +130,7 @@ function pinheiros(g, n, rIni, rFim, rnd, cores = ['#2f7d46', '#2a6f3f', '#3a8c5
 }
 
 function copas(g, n, rIni, rFim, rnd, cores, tronco = '#7a5230', alto = 1) {
+  if(versaoDoCenario()===8)return distantGrove(g,n,rIni,rFim,rnd,{colors:cores,bark:tronco,height:alto})
   const bola = new THREE.IcosahedronGeometry(1, 1);
   const copa = new THREE.InstancedMesh(bola, std('#ffffff'), n);
   const tr = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.25, 0.35, 1, 5), std(tronco), n);
@@ -251,14 +255,37 @@ function comodo(g, ctx, { L = 11, P = 10, H = 3.4, parede = '#f1e6d0', rodape = 
 function naParede(paredes, nome, malha) { paredes[nome]?.itens.push(malha); return malha; }
 function caixa(g, cor, w, h, d, x, y, z) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial({ color: cor, roughness: 0.8, flatShading: true })); m.position.set(x, y + h / 2, z); m.castShadow = true; m.receiveShadow = true; m.userData.mantemSombra = true; g.add(m); return m; }
 
+// V8: o chão de fora continua o piso do cômodo (a maior placa deitada em y≈0), com a textura na mesma escala e alinhada
+function pisoDeFora(g) {
+  let piso = null; let area = 0; let caixa = null;
+  g.updateMatrixWorld(true);
+  g.traverse((o) => {
+    if (!o.isMesh || o.isInstancedMesh || Array.isArray(o.material) || o.material.transparent) return;
+    const b = new THREE.Box3().setFromObject(o);
+    const a = (b.max.x - b.min.x) * (b.max.z - b.min.z);
+    if (a > area && b.max.y - b.min.y < 0.2 && b.max.y > -0.05 && b.max.y < 0.08) { piso = o; area = a; caixa = b; }
+  });
+  if (!piso) return null;
+  const { color, map, roughness } = piso.material;
+  if (!map || piso.geometry.type !== 'PlaneGeometry') return { color, map: null, roughness };
+  const fora = map.clone();
+  const W = caixa.max.x - caixa.min.x; const P = caixa.max.z - caixa.min.z;
+  const cx = (caixa.max.x + caixa.min.x) / 2; const cz = (caixa.max.z + caixa.min.z) / 2;
+  fora.repeat.set(map.repeat.x * 1400 / W, map.repeat.y * 1400 / P);
+  const resto = (v) => v - Math.floor(v);
+  fora.offset.set(resto(map.offset.x + map.repeat.x * (0.5 - cx / W) - fora.repeat.x / 2), resto(map.offset.y + map.repeat.y * (0.5 + cz / P) - fora.repeat.y / 2));
+  map.anisotropy = fora.anisotropy = 8; // sem cintilar visto rasante
+  fora.needsUpdate = true;
+  return { color, map: fora, roughness };
+}
+
 // construtores de cada fundo (rodam na primeira vez que o fundo aparece)
 const CONSTRUTORES = {
   campo(g) {
     const rnd = semente(33);
     const verdes = ['#74bd62', '#69b258', '#5fa955', '#7ec46a'];
     const geo = new THREE.SphereGeometry(1, 14, 8);
-    const pin = new THREE.ConeGeometry(1, 3, 5);
-    pin.translate(0, 1.5, 0);
+    const botanical=versaoDoCenario()===8
     const lista = [];
     for (let i = 0; i < 9; i++) {
       const a = (i / 9) * Math.PI * 2 + rnd() * 0.5;
@@ -273,9 +300,17 @@ const CONSTRUTORES = {
         const u = (rnd() - 0.5) * 1.5; const v = (rnd() - 0.5) * 1.5; const q2 = u * u + v * v;
         if (q2 > 0.7) continue;
         const y = ry * Math.sqrt(1 - q2) - ry * 0.18;
+        if(botanical){
+          const p=h.localToWorld(new THREE.Vector3(u,Math.sqrt(1-q2),v))
+          lista.push({x:p.x,y:p.y-1,z:p.z,e:7+rnd()*5})
+          continue
+        }
         lista.push({ x: h.position.x + u * rx, y: y - 1, z: h.position.z + v * rz, e: 7 + rnd() * 5 });
       }
     }
+    if(botanical)return hillTrees(g,lista)
+    const pin = new THREE.ConeGeometry(1, 3, 5)
+    pin.translate(0,1.5,0)
     const mp = new THREE.InstancedMesh(pin, std('#3a8c55'), lista.length);
     const m = new THREE.Matrix4();
     lista.forEach((p, i) => { m.compose(new THREE.Vector3(p.x, p.y, p.z), new THREE.Quaternion(), new THREE.Vector3(p.e * 0.38, p.e * 0.45, p.e * 0.38)); mp.setMatrixAt(i, m); });
@@ -669,7 +704,7 @@ const CONSTRUTORES = {
     comodo(g, ctx, {
       L: 14, P: 11, H: 3.3, parede: '#eef2f5', rodape: '#90a4ae', piso: '#7986cb', tipoPiso: 'azulejo', janelas: ['esq', 'dir', 'tras'],
       moveis: [
-        ...mov, ['lousa', [0, -5.38], 0, { largura: 3, cor: '#f5f7f8', texto: 'Metas 2026 ✓' }, 'tras'], ['planta_vaso', [-6.6, -5], 0, { tipo: 'palmeirinha' }, 'tras'], ['planta_vaso', [6.6, -5], 0, { tipo: 'costela' }, 'tras'],
+        ...mov, ['lousa', [0, -5.38], 0, { largura: 3, cor: '#f5f7f8', texto: 'Metas 2026' }, 'tras'], ['planta_vaso', [-6.6, -5], 0, { tipo: 'palmeirinha' }, 'tras'], ['planta_vaso', [6.6, -5], 0, { tipo: 'costela' }, 'tras'],
         ['bebedouro', [6.6, 2.8], -90, {}, 'dir'], ['armario_arquivo', [-6.7, 2.8], 90, {}, 'esq'], ['armario_arquivo', [-6.7, 3.6], 90, {}, 'esq'], ['impressora', [6.4, 0.76, -3.6], -90, {}, 'dir'], ['mesa', [6.4, -3.6], 90, { largura: 1.2, profundidade: 0.7, cor: '#eceff1' }, 'dir'],
       ],
       rotas: { tipo: 'interior', assentos, postos: [{ x: 1.8, z: -4.6, giro: 0.3, acao: 'present', perfil: 'empresaria' }], corredores: [{ pts: [[0, 4], [0, -3.5], [1.2, -3.5]], perfil: 'programadora', n: 1, clip: 'walk', item: 'tablet' }] },
@@ -956,6 +991,36 @@ function copiarAnimado(o, k) {
   k.visible = o.visible;
 }
 
+// V8: o capim e a flor soltos no gramado. Antes eram um cone espetado e uma bolinha sem caule.
+function soltos8(tris) {
+  const g = new THREE.BufferGeometry(); const pos = []; const cores = []; const c = new THREE.Color();
+  for (const [cor, ...pontos] of tris) { c.set(cor); for (const p of pontos) { pos.push(...p); cores.push(c.r, c.g, c.b); } }
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(cores, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(pos.length / 3 * 2), 2));
+  g.computeVertexNormals();
+  return [g, new THREE.MeshStandardMaterial({ color: '#ffffff', vertexColors: true, roughness: 0.9, flatShading: true })];
+}
+const haste8 = (cor, [x, z], y0, r, ponta, giro = 0) => [0, 1, 2].map((k) => {
+  const pe = (n) => [x + Math.cos(giro + n * 2.094) * r, y0, z + Math.sin(giro + n * 2.094) * r];
+  return [cor, pe(k + 1), pe(k), ponta];
+});
+function touceira8() {
+  return soltos8([0, 1, 2, 3, 4].flatMap((i) => {
+    const giro = i * 2.513; const x = Math.cos(giro); const z = Math.sin(giro); const abre = 0.048 + i * 0.022;
+    return haste8('#ffffff', [x * 0.018, z * 0.018], 0, 0.017, [x * abre, 0.24 - i * 0.022, z * abre], giro);
+  }));
+}
+function flor8() {
+  const tris = [...haste8('#4e8f3a', [0, 0], -0.4, 0.014, [0, 0.01, 0]), ...haste8('#5b9a3d', [0, 0], -0.3, 0.016, [0.09, -0.16, 0.03]), ...haste8('#5b9a3d', [0, 0], -0.32, 0.016, [-0.07, -0.2, -0.05])];
+  for (let i = 0; i < 5; i++) {
+    const p = (giro, r, y) => [Math.cos(i * 1.257 + giro) * r, y, Math.sin(i * 1.257 + giro) * r];
+    const [a, b, d, e] = [[0, 0, 0], p(-0.5, 0.045, 0.022), p(0, 0.075, 0.04), p(0.5, 0.045, 0.022)];
+    tris.push(['#ffffff', a, b, d], ['#ffffff', a, d, e], ['#f0f0f0', a, d, b], ['#f0f0f0', a, e, d]);
+  }
+  return soltos8([...tris, ...haste8('#ffc93c', [0, 0], 0.012, 0.024, [0, 0.045, 0])]);
+}
+
 export function criarFundos(scene, { lotes = false, maxFundos = 0, texturaLeve = false } = {}) {
   const ctxBase = { animar: [] };
   // céu em degradê
@@ -998,6 +1063,7 @@ export function criarFundos(scene, { lotes = false, maxFundos = 0, texturaLeve =
 
   // chão com variação de cor
   const chaoMesh = new THREE.Mesh(new THREE.PlaneGeometry(1400, 1400), new THREE.MeshStandardMaterial({ color: CHAO.grama, roughness: 1, map: texturaChao(texturaLeve) }));
+  const mapaChao = chaoMesh.material.map;
   chaoMesh.rotation.x = -Math.PI / 2;
   chaoMesh.position.y = -0.04;
   chaoMesh.receiveShadow = true;
@@ -1037,6 +1103,7 @@ export function criarFundos(scene, { lotes = false, maxFundos = 0, texturaLeve =
       flores.setColorAt(i, cor.set(corFlor[i % 5]));
     }
     decoracao.add(flores);
+    decoracao.userData.visual = [[grama, flores].map((o) => [o.geometry, o.material]), [touceira8(), flor8()]];
     decoracao.traverse((o) => { o.castShadow = false; o.receiveShadow = true; });
     scene.add(decoracao);
   }
@@ -1146,6 +1213,7 @@ export function criarFundos(scene, { lotes = false, maxFundos = 0, texturaLeve =
   let raiosV7 = false;
 
   // precipitação (chuva = riscos; neve = flocos) — segue a câmera
+  const PRECIP_ALTO = 24;
   const precip = (() => {
     const N = 900;
     const rnd = semente(21);
@@ -1162,7 +1230,23 @@ export function criarFundos(scene, { lotes = false, maxFundos = 0, texturaLeve =
     flocos.frustumCulled = false;
     flocos.visible = false;
     scene.add(flocos);
-    return { linhas, flocos, base, N };
+    // V8: o motor Rust não desenha linhas nem pontos (chuva saía como dia de sol). Vira malha parada que só desce;
+    // duas camadas de PRECIP_ALTO, uma sobre a outra, fecham a volta sem salto.
+    const malha = (gota, cor, opacidade) => {
+      const pos = [];
+      base.forEach((b) => { if (b.z > 4) for (const k of [0, 1]) for (const j of [0, 1]) for (const [x, y, z] of gota) pos.push(b.x * 0.4 + j * 0.37 + x, ((b.y0 + j * 11) % PRECIP_ALTO) + k * PRECIP_ALTO + y, b.z * 0.55 + j * 0.6 + z); }); // mais junta que as linhas: o quadro em pé é estreito
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pos), 3));
+      g.computeVertexNormals();
+      const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: cor, transparent: true, opacity: opacidade, fog: false, depthWrite: false, side: THREE.DoubleSide }));
+      m.frustumCulled = false;
+      m.visible = false;
+      scene.add(m);
+      return m;
+    };
+    // nascem só quando a V8 pede: a cena da V7 não ganha nós
+    const v8 = () => { const L = 0.012; const F = 0.035; return [malha([[-L, 0, 0], [L, 0, 0], [L - 0.03, -0.42, 0], [-L, 0, 0], [L - 0.03, -0.42, 0], [-L - 0.03, -0.42, 0]], '#ffffff', 0.65), malha([[-F, 0, 0], [0, -F, 0], [F, 0, 0], [-F, 0, 0], [F, 0, 0], [0, F, 0]], '#ffffff', 0.9)]; };
+    return { linhas, flocos, v8, base, N };
   })();
 
   const grupos = {};
@@ -1175,20 +1259,24 @@ export function criarFundos(scene, { lotes = false, maxFundos = 0, texturaLeve =
   function grupo(nome, noite, v3, vegetacao = 1, v4 = false, variacao = 0, v6 = false, corte = null, v7 = false) {
     const m4 = v4 && MUNDOS_V4[nome];
     const usaMundo = m4 || (v3 && MUNDOS[nome]);
+    const v8=versaoDoCenario()===8
     const chave = (m4 ? `${nome}@4#${variacao}` : usaMundo ? `${nome}@3` : nome === 'cidade' && noite ? 'cidade_noite' : nome)
-      + `${v6 ? '@6' : ''}${v7 && INTERNOS.has(nome) ? '@7' : ''}${corte ? `|corte${corte.buraco ? `buraco${corte.x0},${corte.z0},${corte.x1},${corte.z1}` : `${corte.eixo}${corte.em}`}` : ''}`;
+      + `${v8 ? '@8' : ''}${v6 ? '@6' : ''}${v7 && INTERNOS.has(nome) ? '@7' : ''}${corte ? `|corte${corte.buraco ? `buraco${corte.x0},${corte.z0},${corte.x1},${corte.z1}` : `${corte.eixo}${corte.em}`}` : ''}`;
     if (!grupos[chave]) {
       const g = new THREE.Group();
       g.name = `fundo:${chave}`;
-      const ctx = { animar: [], noite, vegetacao, fixo: !!usaMundo, lotes, variacao, v4, v6, v7 };
+      const ctx = { animar: [], noite, vegetacao, fixo: !!usaMundo, lotes, variacao, v4, v6, v7, v8 };
       OPCOES_MUNDO.lotes = lotes;
       if (m4) MUNDOS_V4[nome](g, ctx);
       else if (usaMundo) MUNDOS[nome](g, ctx);
       else (CONSTRUTORES[nome] || CONSTRUTORES.campo)(g, ctx);
+      if (v8) texturizar(g);
       ctx.seguem = [];
       g.traverse((o) => { if (o.userData.segueCamera) ctx.seguem.push({ o, base: o.position.clone() }); });
       if (corte) { ctx.corte = corte; ctx.copias = podarCorte(g, corte); if (ctx.rotas) ctx.rotas = filtrarRotas(ctx.rotas, corte); }
       g.traverse((o) => { if (!o.userData.mantemSombra && !(o.parent && o.parent.userData.mantemSombra) && !ctx.interno && !ctx.fixo) { o.castShadow = false; o.receiveShadow = false; } });
+      // V8: caminho, grama e rua recebem a sombra de quem passa; sem ela a pessoa parece colada na imagem
+      if (v8) g.traverse((o) => { if (o.isMesh && !o.material?.transparent) o.receiveShadow = true; });
       g.userData.ctx = ctx;
       g.visible = false;
       scene.add(g);
@@ -1240,7 +1328,7 @@ export function criarFundos(scene, { lotes = false, maxFundos = 0, texturaLeve =
       const normCorte = (...x) => (a.buraco ? normalizarBuraco(a.buraco, ...x) : normalizarCorte(a.corte, ...x));
       const g = grupo(fundo, noite, !!a.v3, a.vegetacao ?? 1, !!a.v4, a.variacao || 0, !!a.v6, querCorte ? normCorte() : null, !!a.v7);
       if (!CHAO[chao]) chao = g.userData.ctx.chao || CHAO_PADRAO[fundo] || 'grama';
-      for (const x of Object.values(grupos)) x.visible = x === g;
+      for (const x of Object.values(grupos)) x.visible = x === g && !a.terrenoProprio;
       // V4: guarda só os últimos cenários usados (os outros são remontados iguais se voltarem)
       g.userData.usado = ++usoFundo;
       if (maxFundos > 0) {
@@ -1264,12 +1352,20 @@ export function criarFundos(scene, { lotes = false, maxFundos = 0, texturaLeve =
       brilhoHalo = HALO[horario] || 0;
       climaAtual = clima;
       chaoMesh.material.color.set(interno ? '#d6cdbf' : CHAO[chao]);
-      chaoMesh.visible = fundo !== 'espaco';
+      { // V8: chão com folhas, brita, pedrinhas ou juntas (engine/superficies.js), 8 m por ladrilho
+        const tipo = a.v8 && !interno ? tipoDoChao(chao) : null;
+        chaoMesh.material.map = tipo ? textura(tipo, 1400 / METROS) : mapaChao;
+      }
+      const piso = a.v8 && interno ? (g.userData.pisoDeFora ??= pisoDeFora(g)) : null;
+      chaoMesh.material.roughness = piso ? piso.roughness : 1;
+      if (piso) { chaoMesh.material.color.copy(piso.color); chaoMesh.material.map = piso.map; }
+      chaoMesh.visible = fundo !== 'espaco' && !a.terrenoProprio;
       // V6.1 chão em corte (a camada de cima, sem "camadas", é o próprio chão do cenário)
       corteAtual = querCorte ? corteDe(normCorte(chao, CHAO[chao])) : null;
       for (const x of cortes.values()) { const ligado = x === corteAtual; x.chao.visible = ligado; x.face.visible = ligado; for (const m of x.tufos) m.visible = ligado; }
       if (corteAtual) chaoMesh.visible = false;
       for (const m of decoracaoInteira) m.visible = !corteAtual;
+      for (const lista of [decoracaoInteira, ...[...cortes.values()].map((x) => x.tufos)]) lista.forEach((m, i) => { [m.geometry, m.material] = decoracao.userData.visual[a.v8 ? 1 : 0][i]; });
       nuvens.visible = !interno && !espaco && !fundoAgua && a.nuvens !== false;
       nuvens.userData.v5.visible = !!a.v5;
       const matN = nuvens.userData.mat;
@@ -1278,7 +1374,7 @@ export function criarFundos(scene, { lotes = false, maxFundos = 0, texturaLeve =
       matN.emissiveIntensity = noite ? 0.04 : 0.32;
       estrelas.visible = (noite || espaco) && !interno;
       lua.visible = noite && !interno && !espaco;
-      sol.visible = (a.sol === true || horario === 'amanhecer' || (a.v5 && horario === 'tarde')) && horario !== 'noite' && clima === 'limpo' && !interno && !espaco && !fundoAgua;
+      sol.visible = (!g.userData.ctx.v8 || a.sol !== false) && (a.sol === true || horario === 'amanhecer' || (a.v5 && horario === 'tarde')) && horario !== 'noite' && clima === 'limpo' && !interno && !espaco && !fundoAgua;
       sol.material.color.set(horario === 'dia' ? '#fff6cf' : '#ffc48a');
       // horizonte distante: V5, exterior, sem relevo próprio; perfil econômico (texturaLeve) só o anel distante
       horizonte.grupo.visible = !!a.v5 && a.horizonte !== false && !interno && !espaco && !fundoAgua && !SEM_HORIZONTE.has(fundo);
@@ -1291,10 +1387,11 @@ export function criarFundos(scene, { lotes = false, maxFundos = 0, texturaLeve =
       horizonte.colinas.userData.tinta.set(TINTA_COLINA[chao] || '#5f9a6a');
       pintarHorizonte(horizonte, domo.material.uniforms.horizonte.value);
       // V6.2 fundo povoado: exterior, tipo pelo cenário; "povoado": false | 0..1 (padrão 1); perfil econômico, metade
-      const tipoP = a.v6 && a.povoado !== false && !soMontanhas && !interno && !espaco && !fundoAgua ? tipoPovoado(fundo) : null;
+      const tipoP = !a.terrenoProprio && a.v6 && a.povoado !== false && !soMontanhas && !interno && !espaco && !fundoAgua ? tipoPovoado(fundo) : null;
       const densP = tipoP ? THREE.MathUtils.clamp(typeof a.povoado === 'number' ? a.povoado : 1, 0, 1) * (texturaLeve ? 0.5 : 1) : 0;
-      if (densP > 0 && !povoados[tipoP]) scene.add((povoados[tipoP] = criarPovoado(tipoP)));
-      povoadoAtual = densP > 0 ? povoados[tipoP] : null;
+      const conjunto = g.userData.ctx.v8 ? tipoP+'@8' : tipoP;
+      if (densP > 0 && !povoados[conjunto]) scene.add((povoados[conjunto] = criarPovoado(tipoP,g.userData.ctx.v8)));
+      povoadoAtual = densP > 0 ? povoados[conjunto] : null;
       for (const p of Object.values(povoados)) p.visible = p === povoadoAtual;
       if (povoadoAtual) { densidadePovoado(povoadoAtual, densP); pintarPovoado(povoadoAtual, domo.material.uniforms.horizonte.value); }
       // V6.3 raios de sol: V6, de dia ou à tarde; "raios": false desliga. atualizar só mostra com o disco do sol no céu
@@ -1303,8 +1400,12 @@ export function criarFundos(scene, { lotes = false, maxFundos = 0, texturaLeve =
       raios.visible = false;
       raios.material.opacity = raiosV7 && horario === 'tarde' ? 0.62 : 0.45; // V7: mais fortes na tarde
       if (raiosLigados) pintarRaios(raios, domo.material.uniforms, horario, raiosV7);
-      precip.linhas.visible = clima === 'chuva' || clima === 'tempestade';
-      precip.flocos.visible = clima === 'neve';
+      const molha = clima === 'chuva' || clima === 'tempestade';
+      const aoTempo = !interno && !espaco && !fundoAgua;
+      precip.linhas.visible = !a.v8 && molha;
+      precip.flocos.visible = !a.v8 && clima === 'neve';
+      if (a.v8) precip.malhas ||= precip.v8();
+      if (precip.malhas) [molha, clima === 'neve'].forEach((v, i) => { precip.malhas[i].visible = !!a.v8 && aoTempo && v; });
       return { fundo, chao, clima, horario, interno, espaco, fundoAgua, ceu, semChao: fundo === 'espaco', corte: corteAtual?.c || null, v3: (!!a.v3 && !!MUNDOS[fundo]) || (!!a.v4 && !!MUNDOS_V4[fundo]), fixo: !!g.userData.ctx.fixo };
     },
     // segue a câmera e anima (t = tempo do vídeo)
@@ -1343,6 +1444,12 @@ export function criarFundos(scene, { lotes = false, maxFundos = 0, texturaLeve =
         ceuV5.uniforms.brilhoSol.value = sol.visible ? brilhoHalo : 0;
       }
       estrelas.position.copy(camPos);
+      for (const [i, m] of (precip.malhas || []).entries()) {
+        if (!m.visible) continue;
+        const v = i ? 2 : 18;
+        m.position.set(camPos.x, -((t * v) % PRECIP_ALTO), camPos.z);
+        m.rotation.y = Math.atan2(dir.x, dir.z);
+      }
       if (precip.linhas.visible || precip.flocos.visible) {
         const fr = dir;
         const dl = lado;

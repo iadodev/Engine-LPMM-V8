@@ -1,0 +1,406 @@
+{
+ "id": "guindaste_porto",
+ "nome": "Guindaste de pórtico do porto",
+ "categoria": "transporte",
+ "descricao": "Guindaste de contêineres de 39 m (origem no chão; pernas em x=4 e 17; lança para -X até -33, em y=27)",
+ "cores": {
+  "principal": "#1565c0"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    1.1,
+    26,
+    1.1
+   ],
+   "pos": [
+    4,
+    0,
+    -7
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0,
+     0,
+     14
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.5,
+    1.2,
+    17
+   ],
+   "pos": [
+    4,
+    0.1,
+    0
+   ],
+   "cor": "#37474f"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.9,
+    1.1,
+    14
+   ],
+   "pos": [
+    4,
+    8.45,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1,
+    1.3,
+    15
+   ],
+   "pos": [
+    4,
+    24.85,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.1,
+    26,
+    1.1
+   ],
+   "pos": [
+    17,
+    0,
+    -7
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0,
+     0,
+     14
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.5,
+    1.2,
+    17
+   ],
+   "pos": [
+    17,
+    0.1,
+    0
+   ],
+   "cor": "#37474f"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.9,
+    1.1,
+    14
+   ],
+   "pos": [
+    17,
+    8.45,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1,
+    1.3,
+    15
+   ],
+   "pos": [
+    17,
+    24.85,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    13,
+    1.2,
+    0.9
+   ],
+   "pos": [
+    10.5,
+    24.9,
+    -7
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0,
+     0,
+     14
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    13,
+    0.9,
+    0.8
+   ],
+   "pos": [
+    10.5,
+    8.55,
+    -7
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0,
+     0,
+     14
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    58,
+    1.5,
+    0.7
+   ],
+   "pos": [
+    -4,
+    26.45,
+    -1.6
+   ],
+   "cor": "#eceff1",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0,
+     0,
+     3.2
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.6,
+    0.6,
+    3.2
+   ],
+   "pos": [
+    -32,
+    26.9,
+    0
+   ],
+   "cor": "#eceff1",
+   "repetir": {
+    "n": 15,
+    "passo": [
+     4,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.35,
+    0.2,
+    0.75
+   ],
+   "pos": [
+    -32,
+    28,
+    -1.6
+   ],
+   "cor": "#e53935",
+   "repetir": {
+    "n": 15,
+    "passo": [
+     4,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.5,
+   "altura": 13.1529,
+   "pos": [
+    4,
+    26,
+    0
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.35,
+   "giro": [
+    0,
+    0,
+    -8.7462
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.4,
+   "altura": 17.0294,
+   "pos": [
+    17,
+    26,
+    0
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.3,
+   "giro": [
+    0,
+    0,
+    40.2364
+   ]
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     6,
+     39,
+     0
+    ],
+    [
+     -18,
+     28,
+     0
+    ]
+   ],
+   "raio": 0.13,
+   "cor": "#90a4ae"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     6,
+     39,
+     0
+    ],
+    [
+     -31,
+     28,
+     0
+    ]
+   ],
+   "raio": 0.13,
+   "cor": "#90a4ae"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     6,
+     39,
+     0
+    ],
+    [
+     24,
+     28,
+     0
+    ]
+   ],
+   "raio": 0.13,
+   "cor": "#90a4ae"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    6,
+    3,
+    4.6
+   ],
+   "pos": [
+    21,
+    27.9,
+    0
+   ],
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    4.6,
+    1,
+    0.06
+   ],
+   "pos": [
+    21,
+    29.1,
+    2.33
+   ],
+   "cor": "#4fc3f7"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     17.8,
+     0.5,
+     7.7
+    ],
+    [
+     17.8,
+     25,
+     7.7
+    ]
+   ],
+   "raio": 0.06,
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.6,
+    0.1,
+    1.2
+   ],
+   "pos": [
+    17.9,
+    3.95,
+    8.2
+   ],
+   "cor": "#eceff1",
+   "repetir": {
+    "n": 6,
+    "passo": [
+     0,
+     4,
+     0
+    ]
+   }
+  }
+ ],
+ "variantes": {
+  "vermelho": {
+   "principal": "#d84315"
+  }
+ }
+}

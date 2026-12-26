@@ -1,3 +1,13 @@
+import {furniture} from '../../engine/v8/art/furniture.js'
+import {wildlife} from '../../engine/v8/art/wildlife.js'
+import {fixtures} from '../../engine/v8/art/fixtures.js'
+import {produce} from '../../engine/v8/art/produce.js'
+import {studio} from '../../engine/v8/mesh.js'
+import {treeAsset} from '../../engine/v8/art/botany.js'
+import {pantry,product} from '../../engine/v8/art/pantry.js'
+import {finishScenery} from './finish8.js'
+import {tamanhoReal} from './v8_tamanhos.js'
+import {ligarSuperficies} from '../../engine/superficies.js'
 // Base do cenário: registro de assets, helpers de modelagem e ambiente (céu, luz).
 //
 // Convenções (as mesmas dos personagens):
@@ -56,11 +66,43 @@ export function register(id, def) {
 // V7.2: modelo novo de um id antigo (veículos por dentro, v72_veiculos.js). Só vale depois de definirVersaoCenario(7),
 // que a cena V7 chama (engine/cena.js); V1–V6 seguem com o make antigo.
 export const MODELOS_V7 = {};
+// V8: remodelagens por família (engine/v8/art/families.js e v8_fauna.js). Projetos antigos continuam com o make original.
+export const MODELOS_V8 = {};
 let versaoCenario = 0;
-export const definirVersaoCenario = (v) => { versaoCenario = Number(v) || 0; };
+export const definirVersaoCenario = (v) => { versaoCenario = Number(v) || 0; ligarSuperficies(versaoCenario >= 8); };
 export const versaoDoCenario = () => versaoCenario; // V7.2: objetos que abrem (v72_objetos.js) escolhem o modelo por aqui
 
 // makeScenery('casa_simples', { variant: 'verde', wall: '#ffffff' }) → THREE.Group pronto para scene.add()
+function model8(g,id,p){
+  if(Object.hasOwn(MODELOS_V8,id)&&!p.v72){ // v72: casa com interior, portas e janelas funcionais (cena) segue no modelo próprio
+    MODELOS_V8[id](g,p)
+    return true
+  }
+  if(['arraia','libelula','vagalume','mosquito'].includes(id)){
+    wildlife(studio(g,false),g,id,p)
+    return true
+  }
+  if(Object.hasOwn(fixtures,id)||Object.hasOwn(furniture,id)){
+    const s=studio(g,true),root=s.group(g)
+    root.scale.setScalar(p.escala??1)
+    const build=furniture[id]??fixtures[id]
+    build(s,root,p)
+    s.finish()
+    return true
+  }
+  if(Object.hasOwn(produce,id)){
+    const s=studio(g,true)
+    produce[id](s,g,p)
+    s.finish()
+    return true
+  }
+  if(!['vegetacao','arvores'].includes(SCENERY[id].category)&&!Object.hasOwn(pantry,id))return false
+  const s=studio(g,true)
+  if(Object.hasOwn(pantry,id))product(s,g,id,{scale:p.escala??1,cor:p.cor,detail:!p.leve})
+  else if(!treeAsset(s,g,id,p))return false
+  s.finish()
+  return true
+}
 export function makeScenery(id, overrides = {}) {
   const def = SCENERY[id];
   if (!def) throw new Error(`Asset de cenário desconhecido: "${id}". Opções: ${Object.keys(SCENERY).join(', ')}`);
@@ -72,10 +114,12 @@ export function makeScenery(id, overrides = {}) {
   const p = { ...base, ...(variant ? def.variants[variant] : {}), ...rest };
   const g = new THREE.Group();
   g.name = `cenario:${id}`;
-  ((versaoCenario >= 7 && MODELOS_V7[id]) || def.make).call(def, g, p);
+  const redesigned=versaoCenario===8&&p.arte8!==false&&model8(g,id,p)
+  if(!redesigned)((versaoCenario >= 7 && MODELOS_V7[id]) || def.make).call(def, g, p);
   if (versaoCenario >= 7 && p.primeiroPlano && !p.leve) primeiroPlano(g,id,p);
   g.traverse((o) => { if (o.isMesh && !o.userData.semSombra) { o.castShadow = true; o.receiveShadow = true; } }); // V7: semSombra (água, vidro, brilho)
   g.userData.scenery = { id, params: p, category: def.category };
+  if(versaoCenario===8&&p.arte8!==false){finishScenery(g,id,def.category,redesigned);tamanhoReal(g,id,p,base,def)}
   return g;
 }
 
@@ -203,6 +247,44 @@ export function facade(parent, side, w, d) {
   return g;
 }
 
+// V8: telhas capa e canal, uma a uma, sobre cada água. aguas = [beiral esq., beiral dir., cumeeira dir., cumeeira esq.];
+// linhas = cumeeiras e espigões [de, até]. poe(tom, a, b, c) recebe cada triângulo já virado para fora.
+const TV = (a) => new THREE.Vector3(...a);
+export const temTelha = (cor) => { const h = new THREE.Color(cor).getHSL({}, THREE.SRGBColorSpace); return versaoCenario >= 8 && h.h < 0.1 && h.s > 0.2 && h.l < 0.62; }; // cerâmica e madeira; palha, zinco e neve seguem lisos
+export function telhas(aguas, linhas, poe) {
+  const capa = (p, q, lado, n, w0, w1, h0, h1, tom) => {
+    const anel = (o, w, h) => [[-0.5, 0], [-0.27, 1], [0.27, 1], [0.5, 0]].map(([x, y]) => o.clone().addScaledVector(lado, x * w).addScaledVector(n, y * h).toArray());
+    const A = anel(p, w0, h0); const B = anel(q, w1, h1);
+    for (let i = 0; i < 3; i++) { poe(tom, A[i], A[i + 1], B[i + 1]); poe(tom, A[i], B[i + 1], B[i]); }
+    poe(tom * 0.8, A[0], A[2], A[1]); poe(tom * 0.8, A[0], A[3], A[2]);
+  };
+  let s = 7; const sorte = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+  for (let [a, b, c, d] of aguas.map((q) => q.map(TV))) {
+    const n = b.clone().sub(a).cross(d.clone().sub(a)).normalize();
+    if (n.y < 0) { n.negate(); [a, b, c, d] = [b, a, d, c]; }
+    const u = b.clone().sub(a).normalize(); const v = n.clone().cross(u); const H = d.clone().sub(a).dot(v); const W = b.distanceTo(a);
+    const e = d.clone().sub(a).dot(u); const f = c.clone().sub(a).dot(u); // onde a água termina em cima, medido no beiral
+    const nl = Math.max(3, Math.round(H / 0.44)); const nc = Math.max(3, Math.round(W / 0.29));
+    for (let j = 0; j < nl; j++) for (let i = 0; i < nc; i++) {
+      const x = (i + 0.5) * W / nc; const t = (j + 0.6) / nl;
+      if (x < e * t || x > W + (f - W) * t) continue;
+      const em = (y) => a.clone().addScaledVector(u, x).addScaledVector(v, y);
+      capa(em(j ? j * H / nl : -0.05), em(Math.min(H, (j + 1.12) * H / nl)), u, n, 0.21, 0.17, 0.085, 0.035, 0.9 + 0.22 * sorte());
+    }
+  }
+  for (const [de, ate] of linhas) {
+    const p = TV(de); const r = TV(ate).sub(p); const k = Math.max(2, Math.round(r.length() / 0.46)); const eixo = r.clone().normalize();
+    const lado = eixo.clone().cross(new THREE.Vector3(0, 1, 0)).normalize(); const n = lado.clone().cross(eixo);
+    for (let i = 0; i < k; i++) capa(p.clone().addScaledVector(r, i / k), p.clone().addScaledVector(r, Math.min(1, (i + 1.12) / k)), lado, n, 0.36, 0.31, 0.17, 0.13, 0.95 + 0.2 * sorte());
+  }
+}
+// as mesmas telhas em malhas soltas, para os modelos feitos com bx/mesh
+function cobrir(parent, cor, aguas, linhas) {
+  const tons = new Map(); const base = new THREE.Color(cor);
+  telhas(aguas, linhas, (tom, ...t) => { const k = Math.round(tom * 12) / 12; if (!tons.has(k)) tons.set(k, []); tons.get(k).push(t); });
+  for (const [k, lista] of tons) tris(parent, `#${base.clone().multiplyScalar(k).getHexString()}`, lista);
+}
+
 // Telhado de duas águas com cumeeira ao longo de X (largura l), vão s (profundidade), altura h acima de y.
 export function gableRoof(parent, { roof, wall, l, s, h, y = 0, over = 0.4, t = 0.12 }) {
   const a = Math.atan2(h, s / 2);
@@ -217,6 +299,10 @@ export function gableRoof(parent, { roof, wall, l, s, h, y = 0, over = 0.4, t = 
     });
   }
   bx(parent, roof, l + over * 2, 0.14, 0.3, 0, y + h - 0.02, 0, 0.04);
+  if (temTelha(roof)) {
+    const X = l / 2 + over; const S = hs + over; const up = t / Math.cos(a) - 0.01; const yb = y - over * Math.tan(a) + up; const yt = y + h + up;
+    cobrir(parent, roof, [-1, 1].map((q) => [[-X, yb, q * S], [X, yb, q * S], [X, yt, 0], [-X, yt, 0]]), [[[-X - 0.03, yt - 0.03, 0], [X + 0.03, yt - 0.03, 0]]]);
+  }
 }
 
 // Telhado de quatro águas (cumeeira ao longo de X).
@@ -233,7 +319,13 @@ export function hipRoof(parent, color, { l, s, h, y = 0, over = 0.4 }) {
     [[-L, yb, S], [-L, yb, -S], [-rl, yt, 0]],
   ]);
   bx(parent, color, rl * 2 + 0.3, 0.12, 0.25, 0, yt - 0.03, 0, 0.04);
+  if (temTelha(color)) cobrir(parent, color, ...quatroAguas(L, S, rl, yb, yt));
 }
+// águas e linhas de um telhado de quatro águas (cumeeira em X)
+export const quatroAguas = (L, S, rl, yb, yt) => [
+  [...[-1, 1].map((q) => [[-L, yb, q * S], [L, yb, q * S], [rl, yt, 0], [-rl, yt, 0]]), ...[-1, 1].map((q) => [[q * L, yb, -S], [q * L, yb, S], [q * rl, yt, 0], [q * rl, yt, 0]])],
+  [[[-rl, yt, 0], [rl, yt, 0]], ...[-1, 1].flatMap((q) => [-1, 1].map((w) => [[q * L, yb, w * S], [q * rl, yt, 0]]))],
+];
 
 // ---------- ambiente ----------
 export const SKIES = {

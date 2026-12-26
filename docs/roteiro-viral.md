@@ -34,11 +34,25 @@ Para revisar, marque no storyboard a palavra-chave em `promessa` e, na cena que 
 
 ## Gancho: fórmulas que funcionam (escolha uma e adapte ao tema)
 
-### Gancho de contraste (padrão nº 1: medido em 7 shorts explicativos de referência, dez. 2026)
+### O que 25 vídeos explicativos fazem (medidos em 22/12/2026)
+
+| Medida | Comum | Limite que o `medirGancho` cobra |
+|---|---|---|
+| Fala | 3,3 palavras por segundo | 3,9 |
+| Primeira virada ("mas", "não vai ter…") | 3 a 9 s | 9 s |
+| Primeiro "então você…" | 9 s | 24 s |
+| Do problema ao conserto seguinte | 17 s | |
+| Maior trecho sem virada | 13 s | 24 s |
+| Peças com nome por vídeo | 9 | aviso se faltar |
+| Do "parabéns" ao fim | 4 a 9 s | |
+
+Todos abrem com "Se você…". Dez usam a **inversão** (o contraste abaixo). Quinze usam o **quase funciona**: o jeito óbvio dá certo por um instante e então falha. Escolha pela física: se o desastre é imediato, inversão; se ele demora, quase funciona. Dez repetem um bordão de 6 a 8 vezes. Quinze usam "é por isso que…". Assuntos e correntes: [assuntos.md](assuntos.md).
+
+### Gancho de contraste (o mais forte quando o desastre é imediato)
 **"Se você [faz o jeito óbvio/ingênuo], você não tem [o que esperava]. Você tem [desastre absurdo e engraçado]."** + **"Isso porque [porquê em uma frase]."**
 - Fica pronto em **6 a 10 s**, em 2 frases. A 1ª frase já mostra a ação ingênua; a 2ª vira tudo do avesso com humor.
 - O desastre é **físico e visual** (a casa escorrega morro abaixo, o vizinho vira cliente do pronto-socorro), nunca abstrato.
-- Os ganchos fracos do lote não tinham contraste ("se você precisa subir muitos andares… vai cansar", "dois times e uma bola já é uma partida"): sem "não tem X, tem Y", não há surpresa. **Sempre use o contraste.**
+- Sem contraste, o gancho precisa do segundo tipo: a promessa que quase funciona e quebra em até 9 s. Sem nenhum dos dois, não há surpresa.
 - Exemplos nossos: "Se você enche a piscina direto no buraco, você não tem uma piscina. Você tem um lamaçal de luxo." / "Se você liga o motor direto na bateria, você não tem um carro elétrico. Você tem um churrasco de fios."
 
 ### Como os de referência seguram até o fim (aplique junto)
@@ -54,6 +68,8 @@ Para revisar, marque no storyboard a palavra-chave em `promessa` e, na cena que 
 - **Você como protagonista:** "Para descobrir {mistério}, você vai {fazer/construir}…"
 - **Número surpreendente:** "{Coisa pequena} pesa/custa/dura {número absurdo}."
 - **Polêmica honesta:** uma discordância real entre especialistas ou entre o que se ensina e o que os dados mostram. Apresente os dois lados com neutralidade.
+
+**O fecho paga o gancho.** Antes de escrever o meio, escreva a primeira e a última frase juntas: a última volta à mesma coisa da primeira (o mesmo objeto, a mesma pessoa, o mesmo desastre, agora resolvido) e só depois pede o comentário. O programa do filme (`movie` do diretor) avisa quando o fim não volta ao começo, quando os primeiros 9 s não têm contraste e quando passam mais de 12 s sem virada.
 
 Regras do gancho: **nada de "oi pessoal", nome do canal, "neste vídeo vamos ver"**. O título ou a pergunta já aparece escrito na tela no instante 0. **O gancho tem que ser verdadeiro e ser respondido no vídeo**: promessa não cumprida derruba a retenção e a confiança.
 

@@ -1,4 +1,5 @@
 {
+ "ancoragem": {"origem": "apoio sobre a lenha", "yMin": 0.055},
  "id": "chama_fogueira",
  "nome": "Chama de fogueira",
  "categoria": "natureza",

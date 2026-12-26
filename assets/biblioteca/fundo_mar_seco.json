@@ -1,0 +1,668 @@
+{
+ "id": "fundo_mar_seco",
+ "nome": "Fundo do mar descoberto",
+ "categoria": "natureza",
+ "descricao": "Areia molhada, poças, pedras e algas que aparecem quando o mar recua: pôr na mesma origem de \"praia_deserta\" (de z=0 a z=58); a água de \"mar_praia\" cobre tudo na maré normal",
+ "cores": {
+  "principal": "#c2a071"
+ },
+ "pecas": [
+  {
+   "forma": "extrusao",
+   "pontos": [
+    [
+     1.2,
+     -0.4
+    ],
+    [
+     -20,
+     -1.9
+    ],
+    [
+     -58,
+     -4.4
+    ],
+    [
+     -58,
+     -3.84
+    ],
+    [
+     -20,
+     -1.27
+    ],
+    [
+     0,
+     0.03
+    ],
+    [
+     1.2,
+     0.07
+    ]
+   ],
+   "profundidade": 130,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "giro": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.5615,
+   "pos": [
+    4.5891,
+    -0.145,
+    3
+   ],
+   "cor": "#8edcee",
+   "achatar": [
+    1.7,
+    0.03,
+    0.8
+   ],
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.2014,
+   "pos": [
+    5.9989,
+    -0.2945,
+    5.3
+   ],
+   "cor": "#8edcee",
+   "achatar": [
+    1.7,
+    0.03,
+    0.8
+   ],
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.9226,
+   "pos": [
+    2.131,
+    -0.444,
+    7.6
+   ],
+   "cor": "#8edcee",
+   "achatar": [
+    1.7,
+    0.03,
+    0.8
+   ],
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.2221,
+   "pos": [
+    -1.8967,
+    -0.5935,
+    9.9
+   ],
+   "cor": "#8edcee",
+   "achatar": [
+    1.7,
+    0.03,
+    0.8
+   ],
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.1433,
+   "pos": [
+    -3.3827,
+    -0.743,
+    12.2
+   ],
+   "cor": "#8edcee",
+   "achatar": [
+    1.7,
+    0.03,
+    0.8
+   ],
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.8326,
+   "pos": [
+    3.5847,
+    -0.8925,
+    14.5
+   ],
+   "cor": "#8edcee",
+   "achatar": [
+    1.7,
+    0.03,
+    0.8
+   ],
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.0384,
+   "pos": [
+    -0.5344,
+    -1.042,
+    16.8
+   ],
+   "cor": "#8edcee",
+   "achatar": [
+    1.7,
+    0.03,
+    0.8
+   ],
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.3828,
+   "pos": [
+    5.1377,
+    -1.1915,
+    19.1
+   ],
+   "cor": "#8edcee",
+   "achatar": [
+    1.7,
+    0.03,
+    0.8
+   ],
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.6769,
+   "pos": [
+    10.0924,
+    -1.3445,
+    21.4
+   ],
+   "cor": "#8edcee",
+   "achatar": [
+    1.7,
+    0.03,
+    0.8
+   ],
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.8558,
+   "pos": [
+    -9.81,
+    -1.4997,
+    23.7
+   ],
+   "cor": "#8edcee",
+   "achatar": [
+    1.7,
+    0.03,
+    0.8
+   ],
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.2193,
+   "pos": [
+    6.7898,
+    -1.655,
+    26
+   ],
+   "cor": "#8edcee",
+   "achatar": [
+    1.7,
+    0.03,
+    0.8
+   ],
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.8559,
+   "pos": [
+    6.6994,
+    -1.8102,
+    28.3
+   ],
+   "cor": "#8edcee",
+   "achatar": [
+    1.7,
+    0.03,
+    0.8
+   ],
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.5849,
+   "pos": [
+    -14.8348,
+    -1.9655,
+    30.6
+   ],
+   "cor": "#8edcee",
+   "achatar": [
+    1.7,
+    0.03,
+    0.8
+   ],
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.9431,
+   "pos": [
+    9.5915,
+    -2.1208,
+    32.9
+   ],
+   "cor": "#8edcee",
+   "achatar": [
+    1.7,
+    0.03,
+    0.8
+   ],
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.9677,
+   "pos": [
+    -16.907,
+    -2.276,
+    35.2
+   ],
+   "cor": "#8edcee",
+   "achatar": [
+    1.7,
+    0.03,
+    0.8
+   ],
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 2.0082,
+   "pos": [
+    4.3692,
+    -2.4313,
+    37.5
+   ],
+   "cor": "#8edcee",
+   "achatar": [
+    1.7,
+    0.03,
+    0.8
+   ],
+   "lados": 14
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.216,
+   "pos": [
+    -3.8653,
+    -0.7982,
+    13.0486
+   ],
+   "cor": "#7d7468",
+   "achatar": [
+    1.3,
+    0.6,
+    1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.2902,
+   "pos": [
+    4.336,
+    -0.6073,
+    10.1127
+   ],
+   "cor": "#968b7c",
+   "achatar": [
+    1.3,
+    0.6,
+    1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.196,
+   "pos": [
+    1.6003,
+    -0.7697,
+    12.6106
+   ],
+   "cor": "#5f6b4a",
+   "achatar": [
+    1.3,
+    0.6,
+    1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1486,
+   "pos": [
+    7.3402,
+    -1.8381,
+    28.7124
+   ],
+   "cor": "#7d7468",
+   "achatar": [
+    1.3,
+    0.6,
+    1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1767,
+   "pos": [
+    -1.1578,
+    -1.0444,
+    16.8367
+   ],
+   "cor": "#968b7c",
+   "achatar": [
+    1.3,
+    0.6,
+    1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.3099,
+   "pos": [
+    5.4494,
+    -1.1617,
+    18.6422
+   ],
+   "cor": "#5f6b4a",
+   "achatar": [
+    1.3,
+    0.6,
+    1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1434,
+   "pos": [
+    9.1301,
+    -1.3956,
+    22.1566
+   ],
+   "cor": "#7d7468",
+   "achatar": [
+    1.3,
+    0.6,
+    1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.2514,
+   "pos": [
+    -6.9552,
+    -0.5157,
+    8.7037
+   ],
+   "cor": "#968b7c",
+   "achatar": [
+    1.3,
+    0.6,
+    1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1261,
+   "pos": [
+    -5.5261,
+    -1.7679,
+    27.6732
+   ],
+   "cor": "#5f6b4a",
+   "achatar": [
+    1.3,
+    0.6,
+    1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1682,
+   "pos": [
+    -8.3444,
+    -1.8433,
+    28.7901
+   ],
+   "cor": "#7d7468",
+   "achatar": [
+    1.3,
+    0.6,
+    1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.2923,
+   "pos": [
+    4.6673,
+    -2.0407,
+    31.7147
+   ],
+   "cor": "#968b7c",
+   "achatar": [
+    1.3,
+    0.6,
+    1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1763,
+   "pos": [
+    -3.6334,
+    -0.8916,
+    14.4862
+   ],
+   "cor": "#5f6b4a",
+   "achatar": [
+    1.3,
+    0.6,
+    1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.3053,
+   "pos": [
+    -0.4281,
+    -0.4805,
+    8.161
+   ],
+   "cor": "#7d7468",
+   "achatar": [
+    1.3,
+    0.6,
+    1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.2639,
+   "pos": [
+    -10.5009,
+    -1.1662,
+    18.7102
+   ],
+   "cor": "#968b7c",
+   "achatar": [
+    1.3,
+    0.6,
+    1
+   ],
+   "lados": 8
+  },
+  {
+   "forma": "cone",
+   "raio": 0.1,
+   "altura": 0.32,
+   "pos": [
+    -9.391,
+    -1.4627,
+    22.4106
+   ],
+   "cor": "#3f8f4f"
+  },
+  {
+   "forma": "cone",
+   "raio": 0.1,
+   "altura": 0.32,
+   "pos": [
+    -4.704,
+    -0.5608,
+    8.6274
+   ],
+   "cor": "#2f7a5a"
+  },
+  {
+   "forma": "cone",
+   "raio": 0.1,
+   "altura": 0.32,
+   "pos": [
+    -5.2092,
+    -0.2666,
+    4.1017
+   ],
+   "cor": "#3f8f4f"
+  },
+  {
+   "forma": "cone",
+   "raio": 0.1,
+   "altura": 0.32,
+   "pos": [
+    6.8226,
+    -0.5877,
+    9.0418
+   ],
+   "cor": "#2f7a5a"
+  },
+  {
+   "forma": "cone",
+   "raio": 0.1,
+   "altura": 0.32,
+   "pos": [
+    5.9616,
+    -0.9705,
+    14.9315
+   ],
+   "cor": "#3f8f4f"
+  },
+  {
+   "forma": "cone",
+   "raio": 0.1,
+   "altura": 0.32,
+   "pos": [
+    2.2671,
+    -1.284,
+    19.7537
+   ],
+   "cor": "#2f7a5a"
+  },
+  {
+   "forma": "cone",
+   "raio": 0.1,
+   "altura": 0.32,
+   "pos": [
+    5.3505,
+    -0.4534,
+    6.9753
+   ],
+   "cor": "#3f8f4f"
+  },
+  {
+   "forma": "cone",
+   "raio": 0.1,
+   "altura": 0.32,
+   "pos": [
+    -4.8052,
+    -1.4238,
+    21.8334
+   ],
+   "cor": "#2f7a5a"
+  },
+  {
+   "forma": "cone",
+   "raio": 0.1,
+   "altura": 0.32,
+   "pos": [
+    -0.1186,
+    -0.4654,
+    7.1595
+   ],
+   "cor": "#3f8f4f"
+  },
+  {
+   "forma": "cone",
+   "raio": 0.1,
+   "altura": 0.32,
+   "pos": [
+    -2.6159,
+    -0.8994,
+    13.8375
+   ],
+   "cor": "#2f7a5a"
+  },
+  {
+   "forma": "cone",
+   "raio": 0.1,
+   "altura": 0.32,
+   "pos": [
+    -3.6589,
+    -0.4154,
+    6.3914
+   ],
+   "cor": "#3f8f4f"
+  },
+  {
+   "forma": "cone",
+   "raio": 0.1,
+   "altura": 0.32,
+   "pos": [
+    -1.5085,
+    -0.5832,
+    8.9726
+   ],
+   "cor": "#2f7a5a"
+  }
+ ]
+}

@@ -1,0 +1,136 @@
+{
+ "id": "celular_tema",
+ "nome": "Celular gigante",
+ "categoria": "tecnologia",
+ "descricao": "Celular gigante de 1,7 m com tela clara de mensagem (escreva o texto com escritas em z=+0,08)",
+ "cores": {
+  "principal": "#1f2933"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.98,
+    1.8,
+    0.1
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "arredondar": 0.05
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.88,
+    1.66,
+    0.008
+   ],
+   "pos": [
+    0,
+    0.07,
+    0.052
+   ],
+   "cor": "#f4f7f9"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.88,
+    0.26,
+    0.006
+   ],
+   "pos": [
+    0,
+    1.47,
+    0.058
+   ],
+   "cor": "#00897b"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.76,
+    0.5,
+    0.006
+   ],
+   "pos": [
+    0,
+    0.79,
+    0.058
+   ],
+   "cor": "#d9fdd3"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.62,
+    0.16,
+    0.006
+   ],
+   "pos": [
+    -0.06,
+    0.26,
+    0.058
+   ],
+   "cor": "#ffffff"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.085,
+   "altura": 0.016,
+   "pos": [
+    0.33,
+    0.34,
+    0.056
+   ],
+   "cor": "#00a884",
+   "giro": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "extrusao",
+   "pontos": [
+    [
+     -0.035,
+     0.04
+    ],
+    [
+     0.05,
+     0
+    ],
+    [
+     -0.035,
+     -0.04
+    ]
+   ],
+   "profundidade": 0.008,
+   "pos": [
+    0.335,
+    0.34,
+    0.076
+   ],
+   "cor": "#ffffff"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.22,
+    0.035,
+    0.004
+   ],
+   "pos": [
+    0,
+    1.7325,
+    0.062
+   ],
+   "cor": "#111111"
+  }
+ ]
+}

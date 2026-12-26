@@ -41,6 +41,11 @@ export function rbox(w, h, d, r = 0.03) {
   return cached(`rb:${w}:${h}:${d}:${rad}`, () => new RoundedBoxGeometry(w, h, d, 2, rad));
 }
 
+// Caixa viva (12 triângulos): para peça miúda, onde o chanfro não aparece.
+export function caixa(w, h, d) {
+  return cached(`bx:${w}:${h}:${d}`, () => new THREE.BoxGeometry(w, h, d));
+}
+
 export function sphere(r, ws = 8, hs = 6) {
   return cached(`sp:${r}:${ws}:${hs}`, () => new THREE.SphereGeometry(r, ws, hs));
 }

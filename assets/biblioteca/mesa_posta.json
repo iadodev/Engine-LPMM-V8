@@ -1,0 +1,307 @@
+{
+ "id": "mesa_posta",
+ "nome": "Mesa posta",
+ "categoria": "interior",
+ "descricao": "Caminho de mesa, pratos, velas, taças e frutas para a mesa_jantar (mesma origem da mesa)",
+ "cores": {},
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    1.72,
+    0.012,
+    0.42
+   ],
+   "pos": [
+    0,
+    0.779,
+    0
+   ],
+   "cor": "#c62828"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.135,
+   "altura": 0.016,
+   "pos": [
+    -0.62,
+    0.79,
+    0.3
+   ],
+   "cor": "#ffffff",
+   "raioTopo": 0.145
+  },
+  {
+   "forma": "toro",
+   "raio": 0.11,
+   "espessura": 0.008,
+   "pos": [
+    -0.62,
+    0.808,
+    0.3
+   ],
+   "cor": "#ffd54f",
+   "giro": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.135,
+   "altura": 0.016,
+   "pos": [
+    0.62,
+    0.79,
+    0.3
+   ],
+   "cor": "#ffffff",
+   "raioTopo": 0.145
+  },
+  {
+   "forma": "toro",
+   "raio": 0.11,
+   "espessura": 0.008,
+   "pos": [
+    0.62,
+    0.808,
+    0.3
+   ],
+   "cor": "#ffd54f",
+   "giro": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.135,
+   "altura": 0.016,
+   "pos": [
+    -0.62,
+    0.79,
+    -0.3
+   ],
+   "cor": "#ffffff",
+   "raioTopo": 0.145
+  },
+  {
+   "forma": "toro",
+   "raio": 0.11,
+   "espessura": 0.008,
+   "pos": [
+    -0.62,
+    0.808,
+    -0.3
+   ],
+   "cor": "#ffd54f",
+   "giro": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.135,
+   "altura": 0.016,
+   "pos": [
+    0.62,
+    0.79,
+    -0.3
+   ],
+   "cor": "#ffffff",
+   "raioTopo": 0.145
+  },
+  {
+   "forma": "toro",
+   "raio": 0.11,
+   "espessura": 0.008,
+   "pos": [
+    0.62,
+    0.808,
+    -0.3
+   ],
+   "cor": "#ffd54f",
+   "giro": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.135,
+   "altura": 0.016,
+   "pos": [
+    0,
+    0.79,
+    -0.34
+   ],
+   "cor": "#ffffff",
+   "raioTopo": 0.145
+  },
+  {
+   "forma": "toro",
+   "raio": 0.11,
+   "espessura": 0.008,
+   "pos": [
+    0,
+    0.808,
+    -0.34
+   ],
+   "cor": "#ffd54f",
+   "giro": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.03,
+   "altura": 0.26,
+   "pos": [
+    -0.82,
+    0.79,
+    0
+   ],
+   "cor": "#fff3e0"
+  },
+  {
+   "forma": "cone",
+   "raio": 0.025,
+   "altura": 0.09,
+   "pos": [
+    -0.82,
+    1.06,
+    0
+   ],
+   "cor": "#ffab00",
+   "brilho": 1.8
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.03,
+   "altura": 0.26,
+   "pos": [
+    0.82,
+    0.79,
+    0
+   ],
+   "cor": "#fff3e0"
+  },
+  {
+   "forma": "cone",
+   "raio": 0.025,
+   "altura": 0.09,
+   "pos": [
+    0.82,
+    1.06,
+    0
+   ],
+   "cor": "#ffab00",
+   "brilho": 1.8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.06,
+   "pos": [
+    -0.4,
+    0.845,
+    0.08
+   ],
+   "cor": "#8e24aa"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.06,
+   "pos": [
+    -0.46,
+    0.845,
+    -0.04
+   ],
+   "cor": "#8e24aa"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.06,
+   "pos": [
+    0.42,
+    0.845,
+    0.06
+   ],
+   "cor": "#fb8c00"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.06,
+   "pos": [
+    0.5,
+    0.845,
+    -0.07
+   ],
+   "cor": "#c62828"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.06,
+   "pos": [
+    -0.34,
+    0.845,
+    -0.06
+   ],
+   "cor": "#7cb342"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.008,
+   "altura": 0.08,
+   "pos": [
+    -0.3,
+    0.79,
+    0.36
+   ],
+   "cor": "#dbeefb"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 0.1,
+   "pos": [
+    -0.3,
+    0.87,
+    0.36
+   ],
+   "cor": "#dbeefb",
+   "raioTopo": 0.055,
+   "opacidade": 0.55
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.008,
+   "altura": 0.08,
+   "pos": [
+    0.3,
+    0.79,
+    0.36
+   ],
+   "cor": "#dbeefb"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 0.1,
+   "pos": [
+    0.3,
+    0.87,
+    0.36
+   ],
+   "cor": "#dbeefb",
+   "raioTopo": 0.055,
+   "opacidade": 0.55
+  }
+ ]
+}

@@ -271,7 +271,7 @@
     0,
     0
    ],
-   "opacidade": 0.3
+   "opacidade": 0.13
   },
   {
    "forma": "caixa",
@@ -291,7 +291,7 @@
     0,
     0
    ],
-   "opacidade": 0.3
+   "opacidade": 0.13
   },
   {
    "forma": "caixa",
@@ -306,7 +306,7 @@
     -0.06
    ],
    "cor": "#9fc3dd",
-   "opacidade": 0.3
+   "opacidade": 0.13
   },
   {
    "forma": "caixa",
@@ -321,7 +321,7 @@
     0.46
    ],
    "cor": "#9fc3dd",
-   "opacidade": 0.3
+   "opacidade": 0.13
   },
   {
    "forma": "caixa",
@@ -336,7 +336,7 @@
     -0.92
    ],
    "cor": "#9fc3dd",
-   "opacidade": 0.3
+   "opacidade": 0.13
   },
   {
    "forma": "caixa",

@@ -1,0 +1,75 @@
+{
+ "id": "conta_papel",
+ "nome": "Conta do restaurante",
+ "categoria": "escritorio",
+ "descricao": "Comprovante de papel em pé, com linhas e total em vermelho (14 × 26 cm), frente +Z",
+ "cores": {
+  "principal": "#fffdf4"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.14,
+    0.26,
+    0.006
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.08,
+    0.012,
+    0.002
+   ],
+   "pos": [
+    -0.012,
+    0.219,
+    0.005
+   ],
+   "cor": "#3a3a40"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.1,
+    0.006,
+    0.002
+   ],
+   "pos": [
+    0,
+    0.187,
+    0.005
+   ],
+   "cor": "#777777",
+   "repetir": {
+    "n": 5,
+    "passo": [
+     0,
+     -0.025,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.11,
+    0.022,
+    0.002
+   ],
+   "pos": [
+    0,
+    0.039,
+    0.005
+   ],
+   "cor": "#d32f2f"
+  }
+ ]
+}

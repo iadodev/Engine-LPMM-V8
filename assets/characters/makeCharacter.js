@@ -4,7 +4,8 @@
 
 import * as THREE from 'three';
 import { buildSkeleton, DIMS, headSurface } from './skeleton.js';
-import { mat, rbox, sphere, cylinder, torus, ico, mesh } from './helpers.js';
+import { mat, rbox, sphere, cylinder, torus, ico, caixa, mesh } from './helpers.js';
+import * as v8 from './acabamento_v8.js';
 import { montarItem74 } from './itens74.js';
 import { naMao } from '../scenery/produtos74.js';
 import { addHair, addHat, addGlasses, addFacialHair, addHeld } from './parts.js';
@@ -63,8 +64,9 @@ function placeOnHead(group, x, y, lift) {
   group.userData.base = s.pos.slice();
 }
 
-function buildFace(head, skin, browColor) {
-  const rig = { eyes: [], brows: [] };
+// `acab`: null fora da V8; na V8, sobrancelha e boca maiores (lidas no celular) e boca à frente da barba.
+function buildFace(head, skin, browColor, acab) {
+  const rig = { eyes: [], brows: [], v8: !!acab };
 
   for (const sx of [1, -1]) {
     const eye = new THREE.Group();
@@ -77,7 +79,7 @@ function buildFace(head, skin, browColor) {
     const brow = new THREE.Group();
     placeOnHead(brow, sx * EYE_X, BROW_Y, 0.006);
     head.add(brow);
-    mesh(rbox(0.085, 0.022, 0.025, 0.01), browColor, { parent: brow });
+    mesh(acab ? rbox(0.102, 0.034, 0.028, 0.013) : rbox(0.085, 0.022, 0.025, 0.01), browColor, { parent: brow });
     rig.brows.push(brow);
 
     mesh(sphere(0.045), skin, { pos: [sx * DIMS.head.rx * 0.98, DIMS.head.cy - 0.02, 0], scale: [0.6, 1, 0.8], parent: head });
@@ -86,13 +88,15 @@ function buildFace(head, skin, browColor) {
   mesh(sphere(0.035), skin, { pos: nose.pos, scale: [1, 1, 0.9], parent: head });
 
   const mouth = new THREE.Group();
-  placeOnHead(mouth, 0, MOUTH_Y, 0.004);
+  placeOnHead(mouth, 0, MOUTH_Y, acab ? (acab.barba ? 0.022 : 0.009) : 0.004);
   head.add(mouth);
-  rig.mouthLine = mesh(rbox(0.08, 0.014, 0.014, 0.005), '#3a1f1f', { parent: mouth });
+  const labio = acab ? '#6e2226' : '#3a1f1f';
+  rig.mouthLine = mesh(acab ? rbox(0.098, 0.022, 0.018, 0.008) : rbox(0.08, 0.014, 0.014, 0.005), labio, { parent: mouth });
   rig.mouthArc = new THREE.Group();
-  mesh(torus(0.05, 0.009, Math.PI, 4, 10), '#3a1f1f', { parent: rig.mouthArc });
+  mesh(acab ? torus(0.058, 0.014, Math.PI, 4, 10) : torus(0.05, 0.009, Math.PI, 4, 10), labio, { parent: rig.mouthArc });
   mouth.add(rig.mouthArc);
-  rig.mouthOpen = mesh(sphere(0.045), '#4a1818', { scale: [1, 0.01, 0.4], parent: mouth });
+  rig.mouthOpen = mesh(sphere(acab ? 0.056 : 0.045), '#4a1818', { scale: [1, 0.01, 0.4], parent: mouth });
+  if (acab) { rig.dentes = mesh(caixa(0.062, 0.015, 0.008), '#f7f3ea', { pos: [0, 0, 0.022], parent: mouth }); rig.dentes.visible = false; rig.dentes.userData.naoFundir = true; }
   rig.mouth = mouth;
   // V4: bochechas coradas, gota de suor e lágrimas (invisíveis até uma expressão pedir)
   rig.blush = [1, -1].map((sx) => { const s = headSurface(sx * 0.145, 0.15, 0.004); const m = mesh(sphere(0.045, 8, 6), '#ff8a9a', { pos: s.pos, scale: [1, 0.55, 0.25], parent: head }); m.visible = false; m.userData.naoFundir = true; return m; });
@@ -114,17 +118,19 @@ export function applyFaceState(character, state = {}) {
   });
   rig.brows.forEach((brow, i) => {
     const sx = i === 0 ? 1 : -1;
-    brow.position.y = brow.userData.base[1] + (f.browRaise + (i === 0 ? f.browL || 0 : f.browR || 0)) * 0.03;
-    brow.rotation.z = sx * f.browTilt * THREE.MathUtils.degToRad(24);
+    brow.position.y = brow.userData.base[1] + (f.browRaise + (i === 0 ? f.browL || 0 : f.browR || 0)) * (rig.v8 ? rig.altoSobrancelha ?? 0.042 : 0.03);
+    brow.rotation.z = sx * f.browTilt * THREE.MathUtils.degToRad(rig.v8 ? 30 : 24);
   });
   const open = THREE.MathUtils.clamp(f.mouthOpen, 0, 1);
   const smile = THREE.MathUtils.clamp(f.smile, -1, 1);
   rig.mouthOpen.scale.set((1 + Math.max(0, smile) * 0.35) * THREE.MathUtils.clamp(f.mouthWide ?? 1, 0.5, 1.5), Math.max(0.01, open * 0.9), 0.4);
   rig.mouthOpen.visible = open > 0.05;
-  rig.mouthLine.visible = open <= 0.05 && Math.abs(smile) < 0.25;
-  rig.mouthArc.visible = open <= 0.05 && Math.abs(smile) >= 0.25;
+  const curva = rig.v8 ? 0.18 : 0.25;
+  rig.mouthLine.visible = open <= 0.05 && Math.abs(smile) < curva;
+  rig.mouthArc.visible = open <= 0.05 && Math.abs(smile) >= curva;
+  if (rig.dentes) { rig.dentes.visible = open > 0.25; rig.dentes.position.y = open * 0.03; rig.dentes.scale.x = rig.mouthOpen.scale.x; }
   rig.mouthArc.rotation.z = smile >= 0 ? Math.PI : 0;
-  rig.mouthArc.scale.set(1, 0.45 * Math.abs(smile) + 0.05, 1);
+  rig.mouthArc.scale.set(1, rig.v8 ? 0.6 * Math.abs(smile) + 0.12 : 0.45 * Math.abs(smile) + 0.05, 1);
   rig.mouthArc.position.y = smile >= 0 ? 0.01 : -0.015;
   if (rig.mouth) {
     const ms = f.mouthSide || 0;
@@ -164,14 +170,20 @@ export function makeCharacter(userConfig = {}) {
     mesh(sphere(0.07 * Math.sqrt(w)), corManga, { pos: [0, 0, 0], parent: joints['arm' + side] });
     mesh(rbox(0.115 * w, 0.28, 0.115, 0.045), corManga, { pos: [0, -0.12, 0], parent: joints['arm' + side] });
     mesh(rbox(0.095 * w, 0.25, 0.095, 0.04), long ? c.top.color : c.skin, { pos: [0, -0.115, 0], parent: joints['forearm' + side] });
-    mesh(sphere(0.055), c.skin, { pos: [0, -0.035, 0], parent: joints['hand' + side] });
+    if (c.v8) {
+      const luva = (c.acessorios || []).find((a) => (a.tipo || a) === 'luvas');
+      v8.mao(joints['hand' + side], luva ? luva.cor || '#fdd835' : c.skin, side === 'L' ? 1 : -1);
+    } else mesh(sphere(0.055), c.skin, { pos: [0, -0.035, 0], parent: joints['hand' + side] });
   }
 
   // ---- pernas ----
   for (const side of ['L', 'R']) {
     mesh(rbox(0.145 * w, 0.32, 0.145, 0.05), pernaNua ? c.skin : bottomColor, { pos: [0, -0.14, 0], parent: joints['leg' + side] });
     mesh(rbox(0.12 * w, 0.3, 0.12, 0.04), legsCovered ? bottomColor : c.skin, { pos: [0, -0.13, 0], parent: joints['shin' + side] });
-    if (!calcar(c, joints['foot' + side])) mesh(rbox(0.14 * w, 0.11, 0.25, 0.045), c.shoes, { pos: [0, -0.045, 0.05], parent: joints['foot' + side] });
+    if (!calcar(c, joints['foot' + side])) {
+      mesh(rbox(0.14 * w, 0.11, 0.25, 0.045), c.shoes, { pos: [0, -0.045, 0.05], parent: joints['foot' + side] });
+      if (c.v8) v8.sola(c, joints['foot' + side]);
+    }
   }
   if (c.bottom.type === 'skirt' && !vestido) {
     mesh(cylinder(0.2 * w, 0.28 * w, 0.26, 9), bottomColor, { pos: [0, -0.07, 0], parent: joints.hips });
@@ -184,11 +196,20 @@ export function makeCharacter(userConfig = {}) {
   head.scale.setScalar(c.headScale);
   joints.head.add(head);
   mesh(ico(2), c.skin, { pos: [0, D.head.cy, 0], scale: [D.head.rx, D.head.ry, D.head.rz], parent: head });
-  const faceRig = buildFace(head, c.skin, c.face.brow);
-  addHair(head, c.hair.style, c.hair.color, HAT_NAO_COBRE.includes(c.hat.type) ? 'none' : c.hat.type);
+  const faceRig = buildFace(head, c.skin, c.face.brow, c.v8 ? { barba: c.face.beard } : null);
+  const chapeu = HAT_NAO_COBRE.includes(c.hat.type) ? 'none' : c.hat.type;
+  addHair(head, c.hair.style, c.hair.color, chapeu, !!c.v8);
+  if (c.v8) v8.mechas(head, c.hair.style, c.hair.color, chapeu && chapeu !== 'none');
+  const antesDoChapeu = head.children.length;
   addHat(head, c.hat.type, c.hat.color);
-  if (c.face.glasses) addGlasses(head);
-  addFacialHair(head, c.face, c.face.facialHairColor);
+  // V8: chapéu 2,5 cm acima e sobrancelha contida, para ela não furar a aba.
+  if (c.v8 && chapeu && chapeu !== 'none' && chapeu !== 'astronauta') {
+    for (const o of head.children.slice(antesDoChapeu)) o.position.y += 0.025;
+    faceRig.altoSobrancelha = 0.024;
+  }
+  if (c.face.glasses) { addGlasses(head); if (c.v8) v8.hastes(head); }
+  if (c.v8 && c.face.beard) { v8.barba(head, c.face.facialHairColor); addFacialHair(head, { mustache: true }, c.face.facialHairColor); }
+  else addFacialHair(head, c.face, c.face.facialHairColor);
 
   const itens74 = [];
   for (const lado of ['R','L']) {
@@ -198,6 +219,7 @@ export function makeCharacter(userConfig = {}) {
     else if (!c.v74 || c.itensLeves || !montarItem74(mao,c.held[lado])) addHeld(mao, c.held[lado]);
   }
   vestirTopo(c, joints);
+  if (c.v8) v8.roupa(c, joints);
   addAcessorios(c, joints, head);
 
   // ---- escala e repouso ----

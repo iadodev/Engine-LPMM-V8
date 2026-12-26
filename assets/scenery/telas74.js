@@ -1,13 +1,15 @@
 // Texturas estáticas de estados discretos. O exportador registra a troca de material,
 // sem gerar uma imagem RGBA por quadro. O relógio depende só do tempo do plano.
 import * as T from 'three';
-export const TELAS = ['bloqueio','conversa','video','mapa','chamada','pagamento','camera','loja','jogo','bateria','controle'];
+export const TELAS = ['bloqueio','conversa','video','mapa','chamada','pagamento','camera','loja','jogo','bateria','controle','japao','alerta'];
 const azul='#162354', gelo='#eef7ff', aqua='#32e1c0', amarelo='#ffcb5d', coral='#f45760';
 function imagem(tela, i, p, paisagem) {
   if (typeof document==='undefined') return new T.MeshBasicMaterial({color:p.cor||azul});
   const c=document.createElement('canvas');
-  c.width=paisagem?480:240; c.height=paisagem?270:500;
-  const g=c.getContext('2d'), w=c.width, h=c.height;
+  const nitidez=tela==='japao'||tela==='alerta'?3:1; // tela mostrada de perto: mais pontos, mesmo desenho
+  const w=paisagem?480:240, h=paisagem?270:500;
+  c.width=w*nitidez; c.height=h*nitidez;
+  const g=c.getContext('2d'); if(nitidez>1)g.scale(nitidez,nitidez);
   const bloco=(x,y,l,a,cor,r=0)=>{
     g.fillStyle=cor; g.beginPath(); g.roundRect(x,y,l,a,r); g.fill();
   };
@@ -102,6 +104,22 @@ function imagem(tela, i, p, paisagem) {
       case 'loja':
         titulo('VAI & VEM');paisagemAzul(106);bloco(0,286,240,68,gelo);txt(mostrar||'Ida e volta',120,320,26,azul);
         botao(i===3?'Na sacola':'Comprar',i===3?aqua:amarelo);break;
+      case 'japao': { // anúncio de viagem: monte, portal vermelho e cerejeira; "texto" é o preço
+        bloco(0,0,w,h,gelo);bloco(0,31,w,52,'#00897b');ponto(38,57,15,amarelo);tracar([[30,61],[46,52]],'#00695c',4);txt('pousar.com',140,58,25);
+        bloco(0,83,w,187,'#a9dcf2');ponto(192,122,20,coral);
+        const area=(pts,cor)=>{g.fillStyle=cor;g.beginPath();pts.forEach(([x,y],k)=>k?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill();};
+        area([[22,247],[104,122],[136,122],[218,247]],'#5b7fb5');area([[88,147],[104,122],[136,122],[152,147],[138,160],[126,148],[114,163],[102,150]],gelo);
+        bloco(0,244,w,26,'#6fb35a');
+        for(const x of [42,82])bloco(x,190,7,66,'#d8342a');bloco(34,183,64,8,'#d8342a');bloco(30,177,72,7,azul,3);bloco(42,202,47,6,'#d8342a');
+        bloco(200,206,6,50,'#7a5040');for(const [x,y,r] of [[203,194,20],[187,204,13],[219,205,13]])ponto(x,y,r,'#f7a8c4');
+        txt('JAPÃO',120,296,34,azul);txt('IDA E VOLTA',120,325,19,'#4a5b80');txt(mostrar||'R$ 1.900',120,359,39,'#d8342a');
+        bloco(23,386,194,54,i%2?amarelo:'#ffb627',26);txt('COMPRAR',120,413,25,azul);break;
+      }
+      case 'alerta': { // aviso de emergência: pisca em vermelho; "texto" troca o nome do perigo
+        bloco(0,0,w,h,i%2?'#ff5252':'#c81e1e');g.fillStyle=amarelo;g.beginPath();g.moveTo(120,92);g.lineTo(196,222);g.lineTo(44,222);g.closePath();g.fill();
+        bloco(112,132,16,50,azul,6);ponto(120,201,9,azul);txt('ALERTA',120,272,48);txt(mostrar||'TERREMOTO',120,318,34,amarelo);
+        tracar([[24,385],[62,385],[76,362],[92,410],[108,346],[126,424],[142,366],[156,398],[168,385],[216,385]],gelo,6);break;
+      }
       case 'jogo':
         titulo('PULA!');for(let k=0;k<4;k++)bloco(12+57*k,328-k*46,49,19,aqua,5);
         ponto(35+57*i,300-46*i,18,amarelo);botao('Pular');break;

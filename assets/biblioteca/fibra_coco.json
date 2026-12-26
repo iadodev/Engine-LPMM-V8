@@ -1,4 +1,5 @@
 {
+ "ancoragem": {"origem": "base da fibra", "yMin": -0.015},
  "id": "fibra_coco",
  "nome": "Ninho de fibra seca de coco",
  "categoria": "natureza",

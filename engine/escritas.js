@@ -8,7 +8,7 @@
 import * as THREE from 'three';
 import { clamp, popBack, DEG, norm3 } from './util.js';
 
-const FONTE = '"Montserrat ExtraBold", "Poppins ExtraBold", "Arial Black", "Segoe UI Black", Impact, sans-serif';
+export const FONTE = '"Montserrat ExtraBold", "Poppins ExtraBold", "Arial Black", "Segoe UI Black", Impact, sans-serif';
 const PW = new THREE.Vector3();
 const EW = new THREE.Vector3();
 const MAO = '"Comic Sans MS", "Chalkboard SE", "Segoe Print", "Marker Felt", cursive';

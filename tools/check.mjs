@@ -120,6 +120,11 @@ for (const id of SCENERY_IDS) {
       const b = sceneryBox(obj);
       const s = b.getSize(new THREE.Vector3());
       if (![s.x, s.y, s.z, b.min.y].every(Number.isFinite) || s.length() === 0) fail(`${id}${v ? `/${v}` : ''}: tamanho inválido`);
+      else if (def.objetoNovo?.origem === 'biblioteca' && def.objetoNovo.definicao.ancoragem) {
+        const { origem, yMin } = def.objetoNovo.definicao.ancoragem;
+        if (!origem || !Number.isFinite(yMin) || Math.abs(b.min.y-yMin) > .006)
+          fail(id+' ancoragem em '+origem+' mudou: '+b.min.y+' m, esperado '+yMin);
+      }
       else if (b.min.y < -0.35 && !def.enterrado) fail(`${id}${v ? `/${v}` : ''}: afunda ${b.min.y.toFixed(2)} m abaixo do chão`);
       if (obj.userData.setProgress) for (const t of [0, 0.5, 1]) setProgress(obj, t);
       updateScenery(obj, 1.5);

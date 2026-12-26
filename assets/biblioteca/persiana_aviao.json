@@ -1,0 +1,62 @@
+{
+ "id": "persiana_aviao",
+ "nome": "Persiana da janela do avião",
+ "categoria": "transporte",
+ "descricao": "Persiana de 42 × 32 cm para fechar uma janela da cabine (parede em -X): origem no centro; anime \"pos\" de cima para baixo",
+ "cores": {
+  "principal": "#9fb0bd"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.02,
+    0.44,
+    0.5
+   ],
+   "pos": [
+    0,
+    -0.22,
+    0
+   ],
+   "cor": "$principal",
+   "arredondar": 0.01
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.02,
+    0.03,
+    0.14
+   ],
+   "pos": [
+    0.014,
+    -0.165,
+    0
+   ],
+   "cor": "#90a4ae"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.006,
+    0.008,
+    0.48
+   ],
+   "pos": [
+    0.012,
+    -0.024,
+    0
+   ],
+   "cor": "#7f919e",
+   "repetir": {
+    "n": 3,
+    "passo": [
+     0,
+     0.07,
+     0
+    ]
+   }
+  }
+ ]
+}

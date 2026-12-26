@@ -1,0 +1,59 @@
+{
+ "id": "cupula_gas",
+ "nome": "Cúpula de gás",
+ "categoria": "energia",
+ "descricao": "Lona verde em cúpula (raio 2,45, altura 1,9 m) que incha com o gás",
+ "cores": {
+  "principal": "#43a047"
+ },
+ "pecas": [
+  {
+   "forma": "perfil",
+   "pontos": [
+    [
+     2.45,
+     0
+    ],
+    [
+     2.4,
+     0.5
+    ],
+    [
+     2.1,
+     1.1
+    ],
+    [
+     1.5,
+     1.6
+    ],
+    [
+     0.7,
+     1.86
+    ],
+    [
+     0.01,
+     1.9
+    ]
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "lados": 32,
+   "opacidade": 0.72
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.12,
+   "altura": 0.25,
+   "pos": [
+    0,
+    1.85,
+    0
+   ],
+   "cor": "#fdd835"
+  }
+ ]
+}

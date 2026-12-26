@@ -1,4 +1,5 @@
 {
+ "ancoragem": {"origem": "nível da pista", "yMin": -0.14},
  "id": "cortadora_asfalto",
  "nome": "Cortadora de asfalto",
  "categoria": "obra",

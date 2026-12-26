@@ -1,0 +1,64 @@
+{
+ "id": "presente_natal",
+ "nome": "Presente grande",
+ "categoria": "objetos",
+ "descricao": "Caixa de presente de 0,9 m sem tampa (a tampa é o objeto presente_tampa, em y=0,66)",
+ "cores": {
+  "principal": "#e53935",
+  "fita": "#ffd54f"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.9,
+    0.66,
+    0.9
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.15,
+    0.662,
+    0.905
+   ],
+   "pos": [
+    0,
+    -0.001,
+    0
+   ],
+   "cor": "$fita"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.905,
+    0.662,
+    0.15
+   ],
+   "pos": [
+    0,
+    -0.001,
+    0
+   ],
+   "cor": "$fita"
+  }
+ ],
+ "variantes": {
+  "verde": {
+   "principal": "#2e7d32",
+   "fita": "#e53935"
+  },
+  "azul": {
+   "principal": "#1e88e5",
+   "fita": "#ffffff"
+  }
+ }
+}

@@ -241,6 +241,8 @@ function rocha(g, o) {
 const membrosRocha = {};
 for (const [f] of Object.entries(FORMAS_ROCHA)) for (const [t, [c1, c2]] of Object.entries(TIPOS_ROCHA)) membrosRocha[`rocha_${f}_${t}`] = { forma: f, cor: c1, c2, desc: `Rocha ${f} de ${t}` };
 familia('rocha', 'natureza', membrosRocha, rocha, 'rocha_<forma>_<tipo> · formas redonda, alta, chata, pontuda, rachada, pilha · tipos granito, arenito, basalto, calcario, marmore, ardosia, laterita.');
+// tabelas das famílias para os geradores da V8 (assets/scenery/v8_edificios.js)
+export const MEMBROS_V5 = { casa: membrosCasa, predio: membrosPredio, loja: membrosLoja, rocha: membrosRocha, movel: membrosMovel };
 
 // ---------------- 28 ANIMAIS (família dos quadrúpedes) ----------------
 const ANIMAIS = {

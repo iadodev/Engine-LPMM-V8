@@ -1,0 +1,24 @@
+{
+ "id": "agua_bacia",
+ "nome": "Água da bacia",
+ "categoria": "efeitos",
+ "descricao": "Volume de água da bacia_natal (mesma origem)",
+ "cores": {},
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    1.52,
+    0.3,
+    0.97
+   ],
+   "pos": [
+    0,
+    0.05,
+    0
+   ],
+   "cor": "#59c4ff",
+   "opacidade": 0.25
+  }
+ ]
+}

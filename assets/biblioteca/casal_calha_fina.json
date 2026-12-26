@@ -1,0 +1,71 @@
+{
+ "id": "casal_calha_fina",
+ "nome": "Calha fina do rincão",
+ "categoria": "casas",
+ "descricao": "Calhazinha estreita e enferrujada na quina do telhado",
+ "cores": {
+  "principal": "#8d6e63"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.13,
+    0.05,
+    4.5505
+   ],
+   "pos": [
+    -1.4806,
+    3.8013,
+    -3.2806
+   ],
+   "cor": "$principal",
+   "giro": [
+    25.4269,
+    42.0863,
+    -17.6741
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.03,
+    0.08,
+    4.5505
+   ],
+   "pos": [
+    -1.4274,
+    3.7871,
+    -3.3406
+   ],
+   "cor": "#6d4c41",
+   "giro": [
+    25.4269,
+    42.0863,
+    -17.6741
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.03,
+    0.08,
+    4.5505
+   ],
+   "pos": [
+    -1.5406,
+    3.7871,
+    -3.2274
+   ],
+   "cor": "#6d4c41",
+   "giro": [
+    25.4269,
+    42.0863,
+    -17.6741
+   ]
+  }
+ ],
+ "ancoragem": {
+  "yMin": 3.063
+ }
+}

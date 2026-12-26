@@ -1,0 +1,211 @@
+{
+ "id": "rua_bairro",
+ "nome": "Rua de bairro",
+ "categoria": "urbano",
+ "descricao": "Rua de 120 m ao longo de X em frente de casa: jardim (z 0 a 4,4), calçadas, asfalto com faixa (z 6,4 a 12,4) e gramado do outro lado",
+ "cores": {
+  "principal": "#4b4f55"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    160,
+    0.1,
+    25
+   ],
+   "pos": [
+    0,
+    -0.11,
+    -8
+   ],
+   "cor": "#86c05a"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.2,
+    0.04,
+    4
+   ],
+   "pos": [
+    1.2,
+    -0.02,
+    2.5
+   ],
+   "cor": "#d8d0bf"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.2,
+    0.01,
+    0.03
+   ],
+   "pos": [
+    1.2,
+    0.017,
+    1.1
+   ],
+   "cor": "#b3aa97",
+   "repetir": {
+    "n": 6,
+    "passo": [
+     0,
+     0,
+     0.6
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    160,
+    0.1,
+    2
+   ],
+   "pos": [
+    0,
+    -0.07,
+    5.4
+   ],
+   "cor": "#cfc8ba"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.03,
+    0.01,
+    2
+   ],
+   "pos": [
+    -60,
+    0.027,
+    5.4
+   ],
+   "cor": "#aaa292",
+   "repetir": {
+    "n": 40,
+    "passo": [
+     3,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    160,
+    0.12,
+    0.14
+   ],
+   "pos": [
+    0,
+    -0.08,
+    6.45
+   ],
+   "cor": "#e8e3d8"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    160,
+    0.1,
+    6
+   ],
+   "pos": [
+    0,
+    -0.17,
+    9.4
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2.4,
+    0.01,
+    0.14
+   ],
+   "pos": [
+    -58,
+    -0.07,
+    9.4
+   ],
+   "cor": "#f6d743",
+   "repetir": {
+    "n": 24,
+    "passo": [
+     5,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    160,
+    0.12,
+    0.14
+   ],
+   "pos": [
+    0,
+    -0.08,
+    12.45
+   ],
+   "cor": "#e8e3d8"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    160,
+    0.1,
+    2
+   ],
+   "pos": [
+    0,
+    -0.07,
+    13.5
+   ],
+   "cor": "#cfc8ba"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.03,
+    0.01,
+    2
+   ],
+   "pos": [
+    -60,
+    0.027,
+    13.5
+   ],
+   "cor": "#aaa292",
+   "repetir": {
+    "n": 40,
+    "passo": [
+     3,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    160,
+    0.1,
+    39
+   ],
+   "pos": [
+    0,
+    -0.11,
+    34
+   ],
+   "cor": "#86c05a"
+  }
+ ]
+}

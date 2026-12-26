@@ -1,4 +1,5 @@
 {
+ "ancoragem": {"origem": "plano da tag", "yMin": 0.21},
  "id": "tag_chip",
  "nome": "Chip da tag",
  "categoria": "tecnologia",

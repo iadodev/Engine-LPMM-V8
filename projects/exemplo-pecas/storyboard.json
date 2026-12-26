@@ -1,0 +1,826 @@
+{
+ "versao": 8,
+ "titulo": "Peças por dentro",
+ "audio": false,
+ "contexto": false,
+ "visual": {
+  "cinema": true
+ },
+ "formato": {
+  "largura": 1080,
+  "altura": 1920,
+  "fps": 24
+ },
+ "cenas": [
+  {
+   "dur": 4.2,
+   "nota": "Se você segura a carga na mão, não tem obra. Tem susto.",
+   "diretor": false,
+   "v8": {
+    "set": [
+     {
+      "attach": "cx",
+      "topo": 9,
+      "id": "corda",
+      "model": "eslinga",
+      "at": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "walls": []
+   },
+   "objetos": [
+    {
+     "corpo8": false,
+     "movimentos": [
+      {
+       "de": "+1.3",
+       "ate": "+1.75",
+       "para": [
+        -0.7,
+        0,
+        0
+       ],
+       "curva": "acelera",
+       "desviar": false
+      }
+     ],
+     "id": "cx",
+     "asset": "caixa_madeira",
+     "pos": [
+      -0.7,
+      2.3,
+      0
+     ]
+    }
+   ],
+   "sons": [
+    {
+     "som": "impacto",
+     "em": "+1.75",
+     "volume": 0.4,
+     "pan": 0
+    }
+   ],
+   "personagens": [
+    {
+     "acoes": [
+      {
+       "clip": "pull",
+       "de": "+0",
+       "ate": "+1.4"
+      },
+      {
+       "clip": "facepalm",
+       "de": "+1.4",
+       "ate": "+4.2",
+       "expressao": "scared"
+      }
+     ],
+     "overrides": {
+      "held": {
+       "L": "none",
+       "R": "none"
+      }
+     },
+     "giro": -80,
+     "id": "op",
+     "preset": "construtor",
+     "pos": [
+      0.75,
+      0,
+      0.1
+     ]
+    }
+   ],
+   "ambiente": {
+    "horario": "dia",
+    "clima": "limpo",
+    "fundo": "obra"
+   },
+   "camera": {
+    "tipo": "chaves",
+    "chaves": [
+     {
+      "t": "+0",
+      "pos": [
+       2.806,
+       1.508,
+       8.327
+      ],
+      "olha": [
+       0.1,
+       0.8955555555555555,
+       0
+      ],
+      "fov": 38
+     },
+     {
+      "t": "+4.2",
+      "pos": [
+       2.806,
+       1.508,
+       8.327
+      ],
+      "olha": [
+       0.1,
+       0.8955555555555555,
+       0
+      ],
+      "fov": 38
+     }
+    ]
+   },
+   "efeitos": [
+    {
+     "intensidade": 0.7,
+     "tipo": "tremor",
+     "de": "+1.75",
+     "ate": "+2.1"
+    },
+    {
+     "velocidade": 3,
+     "tipo": "rebobinar",
+     "de": "+2.95",
+     "ate": "+4.2"
+    }
+   ],
+   "elementos": [
+    {
+     "icone": "x",
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "tamanho": 0.15,
+     "tipo": "icone",
+     "de": "+1.8",
+     "ate": "+2.95"
+    }
+   ],
+   "textos": [
+    {
+     "texto": "CAIU",
+     "de": "+1.8",
+     "ate": "+2.95",
+     "y": 0.24,
+     "estilo": "erro"
+    }
+   ]
+  },
+  {
+   "dur": 4,
+   "nota": "Então você põe um guincho. Esse é o freio.",
+   "diretor": false,
+   "v8": {
+    "set": [
+     {
+      "id": "g",
+      "model": "guincho",
+      "at": [
+       -0.5,
+       0,
+       0
+      ]
+     }
+    ],
+    "walls": []
+   },
+   "objetos": [],
+   "sons": [],
+   "personagens": [
+    {
+     "acoes": [
+      {
+       "clip": "thumbs_up"
+      }
+     ],
+     "overrides": {
+      "held": {
+       "L": "none",
+       "R": "none"
+      }
+     },
+     "giro": -30,
+     "id": "op",
+     "preset": "construtor",
+     "pos": [
+      1.25,
+      0,
+      0.1
+     ]
+    }
+   ],
+   "ambiente": {
+    "horario": "dia",
+    "clima": "limpo",
+    "fundo": "obra"
+   },
+   "camera": {
+    "tipo": "chaves",
+    "chaves": [
+     {
+      "t": "+0",
+      "pos": [
+       2.848,
+       1.631,
+       8.885
+      ],
+      "olha": [
+       0.3,
+       0.66,
+       0
+      ],
+      "fov": 38
+     },
+     {
+      "t": "+4",
+      "pos": [
+       2.848,
+       1.631,
+       8.885
+      ],
+      "olha": [
+       0.3,
+       0.66,
+       0
+      ],
+      "fov": 38
+     }
+    ]
+   },
+   "elementos": [
+    {
+     "texto": "FREIO",
+     "ancora": [
+      0.16000000000000003,
+      0.6,
+      0.15
+     ],
+     "ponto": "#d23b2e",
+     "linha": true,
+     "dx": 0.16,
+     "dy": -0.1,
+     "tipo": "etiqueta",
+     "de": "+0.4",
+     "ate": "+3.6"
+    }
+   ]
+  },
+  {
+   "dur": 4,
+   "nota": "Mas o prédio pesa. Então o concreto abraça os ferros.",
+   "diretor": false,
+   "v8": {
+    "set": [
+     {
+      "id": "a",
+      "model": "armadura",
+      "at": [
+       0,
+       0.2,
+       0
+      ]
+     }
+    ],
+    "walls": []
+   },
+   "objetos": [],
+   "sons": [],
+   "personagens": [
+    {
+     "acoes": [
+      {
+       "clip": "read_clipboard"
+      }
+     ],
+     "giro": -40,
+     "id": "op",
+     "preset": "engenheira",
+     "pos": [
+      1.3,
+      0,
+      0.4
+     ]
+    }
+   ],
+   "ambiente": {
+    "horario": "dia",
+    "clima": "limpo",
+    "fundo": "obra"
+   },
+   "camera": {
+    "tipo": "chaves",
+    "chaves": [
+     {
+      "t": "+0",
+      "pos": [
+       3.742,
+       1.779,
+       9.183
+      ],
+      "olha": [
+       0.4,
+       0.9244444444444445,
+       0
+      ],
+      "fov": 38
+     },
+     {
+      "t": "+4",
+      "pos": [
+       3.742,
+       1.779,
+       9.183
+      ],
+      "olha": [
+       0.4,
+       0.9244444444444445,
+       0
+      ],
+      "fov": 38
+     }
+    ]
+   },
+   "efeitos": [
+    {
+     "velocidade": 3,
+     "tipo": "acelerado",
+     "de": "+0.1",
+     "ate": "+2.2"
+    }
+   ],
+   "elementos": [
+    {
+     "icone": "avancar",
+     "pos": [
+      0.5,
+      0.14
+     ],
+     "tamanho": 0.17,
+     "tipo": "icone",
+     "de": "+0.1",
+     "ate": "+2.2"
+    },
+    {
+     "texto": "ESTRIBOS",
+     "ancora": [
+      0,
+      1.9999999999999998,
+      0.18
+     ],
+     "ponto": "#2f80ed",
+     "linha": true,
+     "dx": -0.2,
+     "dy": -0.05,
+     "tipo": "etiqueta",
+     "de": "+2.3",
+     "ate": "+3.8"
+    }
+   ]
+  },
+  {
+   "dur": 4,
+   "nota": "E a estaca atravessa a terra fofa até a rocha.",
+   "diretor": false,
+   "v8": {
+    "set": [
+     {
+      "id": "e",
+      "model": "estacas",
+      "at": [
+       0,
+       12,
+       0
+      ]
+     }
+    ],
+    "walls": []
+   },
+   "objetos": [],
+   "sons": [],
+   "personagens": [],
+   "ambiente": {
+    "horario": "dia",
+    "clima": "limpo",
+    "fundo": "campo"
+   },
+   "camera": {
+    "tipo": "chaves",
+    "chaves": [
+     {
+      "t": "+0",
+      "pos": [
+       3.924,
+       10.915,
+       13.685
+      ],
+      "olha": [
+       0,
+       8.404444444444445,
+       0
+      ],
+      "fov": 38
+     },
+     {
+      "t": "+4",
+      "pos": [
+       3.924,
+       10.915,
+       13.685
+      ],
+      "olha": [
+       0,
+       8.404444444444445,
+       0
+      ],
+      "fov": 38
+     }
+    ]
+   },
+   "elementos": [
+    {
+     "texto": "TERRA FOFA",
+     "ancora": [
+      -1.4,
+      10.5,
+      -0.6
+     ],
+     "ponto": "#2f80ed",
+     "linha": true,
+     "dx": -0.02,
+     "dy": -0.12,
+     "tipo": "etiqueta",
+     "de": "+0.3",
+     "ate": "+3.7"
+    },
+    {
+     "texto": "ROCHA",
+     "ancora": [
+      -1.4,
+      7.75,
+      -0.6
+     ],
+     "ponto": "#2f80ed",
+     "linha": true,
+     "dx": 0,
+     "dy": 0.08,
+     "tipo": "etiqueta",
+     "de": "+1",
+     "ate": "+3.7"
+    }
+   ]
+  },
+  {
+   "dur": 4,
+   "nota": "O tatuzão raspa, tira a terra e fecha o túnel.",
+   "diretor": false,
+   "v8": {
+    "set": [
+     {
+      "id": "t",
+      "model": "tuneladora",
+      "at": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "walls": []
+   },
+   "objetos": [],
+   "sons": [],
+   "personagens": [
+    {
+     "acoes": [
+      {
+       "clip": "explain"
+      }
+     ],
+     "overrides": {
+      "held": {
+       "L": "none",
+       "R": "none"
+      }
+     },
+     "giro": 60,
+     "id": "op",
+     "preset": "construtor",
+     "pos": [
+      2.6,
+      0,
+      1.6
+     ]
+    }
+   ],
+   "ambiente": {
+    "horario": "dia",
+    "clima": "limpo",
+    "fundo": "campo"
+   },
+   "camera": {
+    "tipo": "chaves",
+    "chaves": [
+     {
+      "t": "+0",
+      "pos": [
+       15.176,
+       3.271,
+       9.483
+      ],
+      "olha": [
+       0,
+       0.7555555555555555,
+       0
+      ],
+      "fov": 38
+     },
+     {
+      "t": "+4",
+      "pos": [
+       15.176,
+       3.271,
+       9.483
+      ],
+      "olha": [
+       0,
+       0.7555555555555555,
+       0
+      ],
+      "fov": 38
+     }
+    ]
+   },
+   "elementos": [
+    {
+     "texto": "CABEÇA",
+     "ancora": [
+      1.08,
+      2.52,
+      1.8
+     ],
+     "ponto": "#2f80ed",
+     "linha": true,
+     "dx": -0.02,
+     "dy": -0.16,
+     "tipo": "etiqueta",
+     "de": "+0.3",
+     "ate": "+3.7"
+    },
+    {
+     "texto": "ANÉIS",
+     "ancora": [
+      -1.4400000000000002,
+      2.52,
+      -2.6
+     ],
+     "ponto": "#2f80ed",
+     "linha": true,
+     "dx": 0.08,
+     "dy": -0.1,
+     "tipo": "etiqueta",
+     "de": "+1",
+     "ate": "+3.7"
+    }
+   ]
+  },
+  {
+   "dur": 4,
+   "nota": "A chave certa levanta cada pino até a linha.",
+   "diretor": false,
+   "v8": {
+    "set": [
+     {
+      "scale": 0.9,
+      "id": "f",
+      "model": "cilindro",
+      "at": [
+       0.1,
+       0.8,
+       0
+      ]
+     }
+    ],
+    "walls": []
+   },
+   "objetos": [
+    {
+     "escala": 1,
+     "id": "mesa",
+     "asset": "mesa",
+     "pos": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "sons": [],
+   "personagens": [
+    {
+     "acoes": [
+      {
+       "clip": "point"
+      }
+     ],
+     "overrides": {
+      "held": {
+       "L": "none",
+       "R": "none"
+      }
+     },
+     "giro": -50,
+     "id": "ana",
+     "preset": "mulher",
+     "pos": [
+      1.02,
+      0,
+      -0.55
+     ]
+    }
+   ],
+   "ambiente": {
+    "horario": "dia",
+    "clima": "limpo",
+    "fundo": "oficina"
+   },
+   "camera": {
+    "tipo": "chaves",
+    "chaves": [
+     {
+      "t": "+0",
+      "pos": [
+       2.069,
+       1.457,
+       7.496
+      ],
+      "olha": [
+       0.2,
+       0.9166666666666666,
+       0
+      ],
+      "fov": 38
+     },
+     {
+      "t": "+4",
+      "pos": [
+       2.069,
+       1.457,
+       7.496
+      ],
+      "olha": [
+       0.2,
+       0.9166666666666666,
+       0
+      ],
+      "fov": 38
+     }
+    ]
+   },
+   "elementos": [
+    {
+     "texto": "PINOS",
+     "ancora": [
+      0.1,
+      1.358,
+      0.09000000000000001
+     ],
+     "ponto": "#2f80ed",
+     "linha": true,
+     "dx": 0.2,
+     "dy": -0.14,
+     "tipo": "etiqueta",
+     "de": "+0.3",
+     "ate": "+3.8"
+    },
+    {
+     "texto": "LINGUETA",
+     "ancora": [
+      0.676,
+      1.25,
+      0.09000000000000001
+     ],
+     "ponto": "#f2b705",
+     "linha": true,
+     "dx": 0.12,
+     "dy": 0.08,
+     "tipo": "etiqueta",
+     "de": "+2.6",
+     "ate": "+3.9"
+    }
+   ]
+  },
+  {
+   "dur": 4,
+   "nota": "E você, qual peça quer ver por dentro?",
+   "diretor": false,
+   "v8": {
+    "set": [
+     {
+      "id": "g",
+      "model": "gol",
+      "at": [
+       0,
+       0,
+       -4
+      ]
+     },
+     {
+      "id": "p",
+      "model": "placar",
+      "at": [
+       -1.4,
+       0,
+       -12
+      ]
+     },
+     {
+      "id": "r",
+      "model": "refletor_estadio",
+      "at": [
+       4.2,
+       0,
+       -10
+      ]
+     },
+     {
+      "id": "b",
+      "model": "bolaFutebol",
+      "at": [
+       0.3,
+       0.12,
+       -4.4
+      ]
+     }
+    ],
+    "walls": []
+   },
+   "objetos": [],
+   "sons": [],
+   "personagens": [
+    {
+     "acoes": [
+      {
+       "clip": "cheer"
+      }
+     ],
+     "overrides": {
+      "held": {
+       "L": "none",
+       "R": "none"
+      }
+     },
+     "id": "jog",
+     "preset": "jogador_futebol",
+     "pos": [
+      0.6,
+      0,
+      -1
+     ]
+    }
+   ],
+   "ambiente": {
+    "horario": "noite",
+    "clima": "limpo",
+    "fundo": "campo"
+   },
+   "camera": {
+    "tipo": "chaves",
+    "chaves": [
+     {
+      "t": "+0",
+      "pos": [
+       5.91,
+       3.149,
+       19.705
+      ],
+      "olha": [
+       0,
+       1.0111111111111113,
+       -4
+      ],
+      "fov": 38
+     },
+     {
+      "t": "+4",
+      "pos": [
+       5.91,
+       3.149,
+       19.705
+      ],
+      "olha": [
+       0,
+       1.0111111111111113,
+       -4
+      ],
+      "fov": 38
+     }
+    ]
+   }
+  }
+ ]
+}

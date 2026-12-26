@@ -1,4 +1,15 @@
-# Engine LPMM V7 (7.3)
+# Engine LPMM V8 · 8.1.0
+
+> **Licença:** código **público para leitura**, mas **não é open source livre**. Veja o arquivo [LICENSE](LICENSE): uso pessoal para criar vídeos permitido; cópia, redistribuição, derivados, engenharia reversa e uso para treinar IA são proibidos sem autorização.
+> **Chaves/segredos:** nenhum vai no repositório. Para voz paga, copie `.env.example` para `.env` (ele é ignorado pelo Git) e coloque a sua chave.
+
+## Criar um vídeo na V8
+
+Escreva `projects/<nome>/filme.mjs` com `shot` e `movie` ([exemplo na API](docs/API-V8.md#1-directorjs)) e rode com `node`: ele grava storyboard e legendas. Antes do render, confira o quadro com `node tools/v8/enquadre.mjs projects/<nome>` e olhe `node tools/v8/fotos.mjs --projeto projects/<nome>`.
+
+Guia da V8: [V8.md](V8.md) · [docs/API-V8.md](docs/API-V8.md). Teste os módulos novos com `npm run testes:v8`.
+
+## Manual da V7
 
 **Engine Low Poly Mundo Modelado** — motor de vídeos 3D explicativos em estilo cartoon low-poly (render em Rust + JS, narração, música e legendas automáticas).
 

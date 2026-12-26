@@ -1,0 +1,515 @@
+{
+ "id": "casal_pilares",
+ "nome": "Pilares da casa em L",
+ "categoria": "casas",
+ "descricao": "Pilares de concreto com ferros aparecendo em cima",
+ "cores": {
+  "principal": "#a7a9a6"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.28,
+    2.9,
+    0.28
+   ],
+   "pos": [
+    -5.6,
+    0,
+    -7.4
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.28,
+    2.9,
+    0.28
+   ],
+   "pos": [
+    -5.6,
+    0,
+    -3.7
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.28,
+    2.9,
+    0.28
+   ],
+   "pos": [
+    -5.6,
+    0,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.28,
+    2.9,
+    0.28
+   ],
+   "pos": [
+    -5.6,
+    0,
+    3.7
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.28,
+    2.9,
+    0.28
+   ],
+   "pos": [
+    -5.6,
+    0,
+    7.4
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.28,
+    2.9,
+    0.28
+   ],
+   "pos": [
+    -0.4,
+    0,
+    -7.4
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.28,
+    2.9,
+    0.28
+   ],
+   "pos": [
+    -0.4,
+    0,
+    -3.7
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.28,
+    2.9,
+    0.28
+   ],
+   "pos": [
+    -0.4,
+    0,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.28,
+    2.9,
+    0.28
+   ],
+   "pos": [
+    -0.4,
+    0,
+    3.7
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.28,
+    2.9,
+    0.28
+   ],
+   "pos": [
+    -0.4,
+    0,
+    7.4
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.28,
+    2.9,
+    0.28
+   ],
+   "pos": [
+    2.7,
+    0,
+    -7.4
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.28,
+    2.9,
+    0.28
+   ],
+   "pos": [
+    2.7,
+    0,
+    -2.2
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.28,
+    2.9,
+    0.28
+   ],
+   "pos": [
+    5.6,
+    0,
+    -7.4
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.28,
+    2.9,
+    0.28
+   ],
+   "pos": [
+    5.6,
+    0,
+    -2.2
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.014,
+   "altura": 0.45,
+   "pos": [
+    -5.68,
+    2.9,
+    -7.48
+   ],
+   "cor": "#6d4c41"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.014,
+   "altura": 0.45,
+   "pos": [
+    -5.52,
+    2.9,
+    -7.32
+   ],
+   "cor": "#6d4c41"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.014,
+   "altura": 0.45,
+   "pos": [
+    -5.68,
+    2.9,
+    -3.78
+   ],
+   "cor": "#6d4c41"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.014,
+   "altura": 0.45,
+   "pos": [
+    -5.52,
+    2.9,
+    -3.62
+   ],
+   "cor": "#6d4c41"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.014,
+   "altura": 0.45,
+   "pos": [
+    -5.68,
+    2.9,
+    -0.08
+   ],
+   "cor": "#6d4c41"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.014,
+   "altura": 0.45,
+   "pos": [
+    -5.52,
+    2.9,
+    0.08
+   ],
+   "cor": "#6d4c41"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.014,
+   "altura": 0.45,
+   "pos": [
+    -5.68,
+    2.9,
+    3.62
+   ],
+   "cor": "#6d4c41"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.014,
+   "altura": 0.45,
+   "pos": [
+    -5.52,
+    2.9,
+    3.78
+   ],
+   "cor": "#6d4c41"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.014,
+   "altura": 0.45,
+   "pos": [
+    -5.68,
+    2.9,
+    7.32
+   ],
+   "cor": "#6d4c41"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.014,
+   "altura": 0.45,
+   "pos": [
+    -5.52,
+    2.9,
+    7.48
+   ],
+   "cor": "#6d4c41"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.014,
+   "altura": 0.45,
+   "pos": [
+    -0.48,
+    2.9,
+    -7.48
+   ],
+   "cor": "#6d4c41"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.014,
+   "altura": 0.45,
+   "pos": [
+    -0.32,
+    2.9,
+    -7.32
+   ],
+   "cor": "#6d4c41"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.014,
+   "altura": 0.45,
+   "pos": [
+    -0.48,
+    2.9,
+    -3.78
+   ],
+   "cor": "#6d4c41"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.014,
+   "altura": 0.45,
+   "pos": [
+    -0.32,
+    2.9,
+    -3.62
+   ],
+   "cor": "#6d4c41"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.014,
+   "altura": 0.45,
+   "pos": [
+    -0.48,
+    2.9,
+    -0.08
+   ],
+   "cor": "#6d4c41"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.014,
+   "altura": 0.45,
+   "pos": [
+    -0.32,
+    2.9,
+    0.08
+   ],
+   "cor": "#6d4c41"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.014,
+   "altura": 0.45,
+   "pos": [
+    -0.48,
+    2.9,
+    3.62
+   ],
+   "cor": "#6d4c41"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.014,
+   "altura": 0.45,
+   "pos": [
+    -0.32,
+    2.9,
+    3.78
+   ],
+   "cor": "#6d4c41"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.014,
+   "altura": 0.45,
+   "pos": [
+    -0.48,
+    2.9,
+    7.32
+   ],
+   "cor": "#6d4c41"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.014,
+   "altura": 0.45,
+   "pos": [
+    -0.32,
+    2.9,
+    7.48
+   ],
+   "cor": "#6d4c41"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.014,
+   "altura": 0.45,
+   "pos": [
+    2.62,
+    2.9,
+    -7.48
+   ],
+   "cor": "#6d4c41"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.014,
+   "altura": 0.45,
+   "pos": [
+    2.78,
+    2.9,
+    -7.32
+   ],
+   "cor": "#6d4c41"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.014,
+   "altura": 0.45,
+   "pos": [
+    2.62,
+    2.9,
+    -2.28
+   ],
+   "cor": "#6d4c41"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.014,
+   "altura": 0.45,
+   "pos": [
+    2.78,
+    2.9,
+    -2.12
+   ],
+   "cor": "#6d4c41"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.014,
+   "altura": 0.45,
+   "pos": [
+    5.52,
+    2.9,
+    -7.48
+   ],
+   "cor": "#6d4c41"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.014,
+   "altura": 0.45,
+   "pos": [
+    5.68,
+    2.9,
+    -7.32
+   ],
+   "cor": "#6d4c41"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.014,
+   "altura": 0.45,
+   "pos": [
+    5.52,
+    2.9,
+    -2.28
+   ],
+   "cor": "#6d4c41"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.014,
+   "altura": 0.45,
+   "pos": [
+    5.68,
+    2.9,
+    -2.12
+   ],
+   "cor": "#6d4c41"
+  }
+ ]
+}

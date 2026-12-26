@@ -1,0 +1,63 @@
+{
+ "id": "corda_esticada",
+ "nome": "Corda de fibra esticada",
+ "categoria": "objetos",
+ "descricao": "Pedaço de corda trançada de 1 m (eixo X), centro na origem",
+ "cores": {
+  "principal": "#d89c44",
+  "sulco": "#b77a28"
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.024,
+   "altura": 1,
+   "pos": [
+    -0.5,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "giro": [
+    0,
+    0,
+    -90
+   ],
+   "lados": 10
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.018,
+    0.054,
+    0.05
+   ],
+   "pos": [
+    -0.4645,
+    -0.0221,
+    0
+   ],
+   "cor": "$sulco",
+   "giro": [
+    0,
+    0,
+    35
+   ],
+   "repetir": {
+    "n": 25,
+    "passo": [
+     0.04,
+     0,
+     0
+    ]
+   },
+   "arredondar": 0.008
+  }
+ ],
+ "variantes": {
+  "cipo": {
+   "principal": "#5f8f3a",
+   "sulco": "#48702b"
+  }
+ }
+}

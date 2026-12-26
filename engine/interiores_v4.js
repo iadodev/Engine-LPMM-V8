@@ -61,7 +61,7 @@ export function registrarInterioresV4(C, { comodo, caixa, naParede }) {
   };
   C.auditorio = (g, ctx) => {
     const mov = []; const assentos = [];
-    for (let fila = 0; fila < 4; fila++) for (let i = -3; i <= 3; i++) { if (i === 0) continue; const x = i * 1.1; const z = 0.5 + fila * 1.3; mov.push(['cadeira', [x, fila * 0.25, z], 180, {}, null]); if ((i + fila) % 2) assentos.push({ x, z: z - 0.05, giro: Math.PI, altura: 0.47 + fila * 0.25, acao: (i + fila) % 3 ? 'listen' : 'study' }); }
+    for (let fila = 0; fila < 4; fila++) for (let i = -3; i <= 3; i++) { if (i === 0) continue; const x = i * 1.1; const z = 0.5 + fila * 1.3; mov.push(['cadeira', [x, fila * 0.25, z], 180, {}, null]); if ((i + fila) % 2) assentos.push({ x, z: z - 0.05, y8: fila * 0.25, giro: Math.PI, altura: 0.47 + fila * 0.25, acao: (i + fila) % 3 ? 'listen' : 'study' }); }
     comodo(g, ctx, {
       L: 14, P: 12, H: 4.4, parede: '#e8eaf6', rodape: '#3949ab', piso: '#7986cb', tipoPiso: 'azulejo', janelas: ['esq'],
       moveis: [...mov, ['lousa', [0, -5.85], 0, { largura: 4.5, texto: 'AULA DE HOJE' }, 'tras'], ['mesa', [-2.5, -3.6], 0, { largura: 1.6, profundidade: 0.7 }, null], ['notebook', [-2.5, 0.76, -3.6], 180, {}, null]],

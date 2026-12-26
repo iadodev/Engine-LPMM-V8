@@ -1,0 +1,251 @@
+{
+ "id": "placa_tsunami",
+ "nome": "Placa de fuga de tsunami",
+ "categoria": "objetos",
+ "descricao": "Placa verde de 2,4 m de altura com boneco correndo morro acima, onda e seta para cima; frente +Z",
+ "cores": {
+  "principal": "#0a8f4d"
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 2.4,
+   "pos": [
+    0,
+    0,
+    -0.05
+   ],
+   "cor": "#b0bec5",
+   "metal": 0.5
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.92,
+    1.1,
+    0.04
+   ],
+   "pos": [
+    0,
+    1.4,
+    0
+   ],
+   "cor": "#ffffff",
+   "arredondar": 0.02
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.84,
+    1.02,
+    0.04
+   ],
+   "pos": [
+    0,
+    1.44,
+    0.015
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "extrusao",
+   "pontos": [
+    [
+     -0.36,
+     -0.42
+    ],
+    [
+     0.36,
+     -0.42
+    ],
+    [
+     0.36,
+     0.1
+    ]
+   ],
+   "profundidade": 0.015,
+   "pos": [
+    0,
+    1.95,
+    0.045
+   ],
+   "cor": "#ffffff"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.06,
+   "pos": [
+    0.06,
+    2.24,
+    0.05
+   ],
+   "cor": "#ffffff",
+   "achatar": [
+    1,
+    1,
+    0.3
+   ]
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     0.04,
+     2.17,
+     0.05
+    ],
+    [
+     -0.02,
+     1.98,
+     0.05
+    ]
+   ],
+   "raio": 0.035,
+   "cor": "#ffffff"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     -0.02,
+     1.98,
+     0.05
+    ],
+    [
+     0.1,
+     1.93,
+     0.05
+    ],
+    [
+     0.1,
+     1.82,
+     0.05
+    ]
+   ],
+   "raio": 0.022,
+   "cor": "#ffffff"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     -0.02,
+     1.98,
+     0.05
+    ],
+    [
+     -0.1,
+     1.88,
+     0.05
+    ],
+    [
+     -0.2,
+     1.9,
+     0.05
+    ]
+   ],
+   "raio": 0.022,
+   "cor": "#ffffff"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     0.03,
+     2.13,
+     0.05
+    ],
+    [
+     0.13,
+     2.06,
+     0.05
+    ],
+    [
+     0.19,
+     2.12,
+     0.05
+    ]
+   ],
+   "raio": 0.018,
+   "cor": "#ffffff"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     0.03,
+     2.13,
+     0.05
+    ],
+    [
+     -0.08,
+     2.1,
+     0.05
+    ],
+    [
+     -0.13,
+     2.02,
+     0.05
+    ]
+   ],
+   "raio": 0.018,
+   "cor": "#ffffff"
+  },
+  {
+   "forma": "toro",
+   "raio": 0.08,
+   "espessura": 0.022,
+   "pos": [
+    -0.26,
+    1.72,
+    0.05
+   ],
+   "cor": "#ffffff",
+   "giro": [
+    0,
+    0,
+    -20
+   ],
+   "arco": 230
+  },
+  {
+   "forma": "extrusao",
+   "pontos": [
+    [
+     0.2,
+     0.24
+    ],
+    [
+     0.3,
+     0.42
+    ],
+    [
+     0.4,
+     0.24
+    ]
+   ],
+   "profundidade": 0.015,
+   "pos": [
+    0,
+    1.95,
+    0.045
+   ],
+   "cor": "#ffeb3b"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.07,
+    0.18,
+    0.02
+   ],
+   "pos": [
+    0.3,
+    2.01,
+    0.05
+   ],
+   "cor": "#ffeb3b"
+  }
+ ]
+}

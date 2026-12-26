@@ -1,0 +1,385 @@
+{
+ "id": "couvert",
+ "nome": "Couvert: pão, azeitona e queijo",
+ "categoria": "alimentos",
+ "descricao": "Cestinho de pão, tigela de azeitonas e queijo no prato (0,6 m)",
+ "cores": {
+  "principal": "#d9a35b"
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.11,
+   "altura": 0.07,
+   "pos": [
+    -0.17,
+    0,
+    0
+   ],
+   "cor": "#b5813f",
+   "raioTopo": 0.14
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.065,
+   "pos": [
+    -0.22,
+    0.09,
+    0.02
+   ],
+   "cor": "#d9a35b",
+   "achatar": [
+    1.25,
+    0.75,
+    0.9
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.08,
+    0.008,
+    0.014
+   ],
+   "pos": [
+    -0.22,
+    0.132,
+    0.02
+   ],
+   "cor": "#f0d29a"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.065,
+   "pos": [
+    -0.12,
+    0.085,
+    -0.03
+   ],
+   "cor": "#d9a35b",
+   "achatar": [
+    1.25,
+    0.75,
+    0.9
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.08,
+    0.008,
+    0.014
+   ],
+   "pos": [
+    -0.12,
+    0.127,
+    -0.03
+   ],
+   "cor": "#f0d29a"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.065,
+   "pos": [
+    -0.16,
+    0.12,
+    0.05
+   ],
+   "cor": "#d9a35b",
+   "achatar": [
+    1.25,
+    0.75,
+    0.9
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.08,
+    0.008,
+    0.014
+   ],
+   "pos": [
+    -0.16,
+    0.162,
+    0.05
+   ],
+   "cor": "#f0d29a"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.06,
+   "altura": 0.045,
+   "pos": [
+    0.06,
+    0,
+    0.04
+   ],
+   "cor": "#f4f0e6",
+   "raioTopo": 0.085
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.019,
+   "pos": [
+    0.0096,
+    0.0672,
+    0.0434
+   ],
+   "cor": "#2e2733",
+   "achatar": [
+    1.25,
+    1,
+    1
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.019,
+   "pos": [
+    0.1016,
+    0.0623,
+    0.0879
+   ],
+   "cor": "#7a8f2e",
+   "achatar": [
+    1.25,
+    1,
+    1
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.019,
+   "pos": [
+    0.0295,
+    0.067,
+    0.0404
+   ],
+   "cor": "#7a8f2e",
+   "achatar": [
+    1.25,
+    1,
+    1
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.019,
+   "pos": [
+    0.0119,
+    0.053,
+    0.087
+   ],
+   "cor": "#2e2733",
+   "achatar": [
+    1.25,
+    1,
+    1
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.019,
+   "pos": [
+    0.089,
+    0.0553,
+    0.0714
+   ],
+   "cor": "#7a8f2e",
+   "achatar": [
+    1.25,
+    1,
+    1
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.019,
+   "pos": [
+    0.0303,
+    0.0566,
+    0.0646
+   ],
+   "cor": "#7a8f2e",
+   "achatar": [
+    1.25,
+    1,
+    1
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.019,
+   "pos": [
+    0.0284,
+    0.061,
+    0.0349
+   ],
+   "cor": "#2e2733",
+   "achatar": [
+    1.25,
+    1,
+    1
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.019,
+   "pos": [
+    0.0301,
+    0.0578,
+    0.0327
+   ],
+   "cor": "#7a8f2e",
+   "achatar": [
+    1.25,
+    1,
+    1
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.019,
+   "pos": [
+    0.0876,
+    0.0507,
+    0.0645
+   ],
+   "cor": "#7a8f2e",
+   "achatar": [
+    1.25,
+    1,
+    1
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.019,
+   "pos": [
+    0.0169,
+    0.0571,
+    0.0196
+   ],
+   "cor": "#2e2733",
+   "achatar": [
+    1.25,
+    1,
+    1
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.019,
+   "pos": [
+    0.0891,
+    0.053,
+    -0.0031
+   ],
+   "cor": "#7a8f2e",
+   "achatar": [
+    1.25,
+    1,
+    1
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.019,
+   "pos": [
+    0.079,
+    0.07,
+    0.0546
+   ],
+   "cor": "#7a8f2e",
+   "achatar": [
+    1.25,
+    1,
+    1
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.019,
+   "pos": [
+    0.0576,
+    0.0629,
+    -0.0076
+   ],
+   "cor": "#2e2733",
+   "achatar": [
+    1.25,
+    1,
+    1
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.019,
+   "pos": [
+    0.035,
+    0.0604,
+    0.0227
+   ],
+   "cor": "#7a8f2e",
+   "achatar": [
+    1.25,
+    1,
+    1
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.1,
+   "altura": 0.012,
+   "pos": [
+    0.23,
+    0,
+    -0.01
+   ],
+   "cor": "#f4f0e6"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.072,
+   "altura": 0.063,
+   "pos": [
+    0.23,
+    0.012,
+    -0.01
+   ],
+   "cor": "#f2cf6b"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.074,
+   "altura": 0.008,
+   "pos": [
+    0.23,
+    0.075,
+    -0.01
+   ],
+   "cor": "#d99a3d"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.012,
+   "pos": [
+    0.21,
+    0.05,
+    0.062
+   ],
+   "cor": "#d9a93f"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.008,
+   "pos": [
+    0.25,
+    0.035,
+    0.06
+   ],
+   "cor": "#d9a93f"
+  }
+ ]
+}

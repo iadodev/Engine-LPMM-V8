@@ -1,0 +1,109 @@
+{
+ "id": "ilha_natal",
+ "nome": "Ilha de cozinha",
+ "categoria": "interior",
+ "descricao": "Ilha de cozinha de 1,8 × 0,95 m com tampo claro em y=0,94",
+ "cores": {
+  "principal": "#9a6a3c"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    1.72,
+    0.88,
+    0.9
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.84,
+    0.06,
+    1
+   ],
+   "pos": [
+    0,
+    0.88,
+    0
+   ],
+   "cor": "#eef2f4"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.7,
+    0.7,
+    0.02
+   ],
+   "pos": [
+    -0.42,
+    0.09,
+    0.455
+   ],
+   "cor": "#b98552"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.26,
+    0.045,
+    0.03
+   ],
+   "pos": [
+    -0.42,
+    0.6375,
+    0.475
+   ],
+   "cor": "#cfd8dc"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.7,
+    0.7,
+    0.02
+   ],
+   "pos": [
+    0.42,
+    0.09,
+    0.455
+   ],
+   "cor": "#b98552"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.26,
+    0.045,
+    0.03
+   ],
+   "pos": [
+    0.42,
+    0.6375,
+    0.475
+   ],
+   "cor": "#cfd8dc"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.6,
+    0.08,
+    0.02
+   ],
+   "pos": [
+    0,
+    0,
+    0.47
+   ],
+   "cor": "#6d4526"
+  }
+ ]
+}

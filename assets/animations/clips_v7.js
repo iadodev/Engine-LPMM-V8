@@ -462,9 +462,37 @@ export function registrarClipsV7(CLIPS, U) {
       };
     },
   });
+  sit('guardar_no_bolso', {
+    description: 'Pôr a mão no bolso da calça: a mão sai da frente do corpo, entra no bolso e fica, com o olhar acompanhando. "side": "L" usa o bolso esquerdo. Serve para guardar e para procurar no bolso.',
+    loop: false, duration: 0.6, affects: ['torso', 'head', 'arms'], mirrorable: true,
+    params: { side: { default: 'R', description: "'R' (bolso direito) ou 'L' (bolso esquerdo)" } },
+    pose(ph) {
+      return quadros(ph, [
+        [0, { armR: R(-42, 0, 4), forearmR: R(-72), spine: R(2, 0, 0), head: R(6, -8, 0), armL: R(0, 0, 4), forearmL: R(-6) }],
+        [0.55, { armR: R(20, 50, -46), forearmR: R(-84), spine: R(5, 0, 3), head: R(24, -18, 0), armL: R(0, 0, 8), forearmL: R(-10) }],
+        [1, { armR: R(30, 60, -50), forearmR: R(-60), spine: R(5, 0, 4), head: R(26, -18, 0), armL: R(0, 0, 8), forearmL: R(-10) }],
+      ]);
+    },
+  });
+  sit('proteger_cabeca', {
+    description: 'Terremoto: agacha, abaixa a cabeça e a cobre com as duas mãos, tremendo de leve. Fica na posição enquanto durar.',
+    loop: false, duration: 0.45, affects: ['torso', 'head', 'arms', 'legs', 'face'],
+    pose(ph, t) {
+      const k = smooth(clamp01(ph)); const treme = Math.sin(t * 26) * 1.6 * k;
+      return {
+        ...scalePose({
+          legL: R(-88, 0, 12), legR: R(-88, 0, -12), shinL: R(128), shinR: R(128), spine: R(20), chest: R(8), head: R(20 + treme, 0, 0),
+          armL: R(-158, 0, -14), armR: R(-158, 0, 14), forearmL: R(-88 + treme), forearmR: R(-88 - treme),
+        }, k),
+        face: { browTilt: -0.8, smile: -0.4, eyeOpen: 0.55, mouthOpen: 0.2 },
+      };
+    },
+  });
 }
 
 export const REACOES_CLIPS = ['levar_choque', 'afundar', 'cair_de_costas', 'ser_lancado', 'soterrado', 'escorregar', 'tonto'];
 export const SITUACOES_CLIPS = ['desentupir', 'tampar_nariz', 'espiar_dentro', 'carregar_balde', 'segurar_vazamento', 'tropecar', 'pular_susto', 'escovar_dentes', 'tacada_sinuca', 'jogar_fliperama'];
 // V7.1: mais 10 situações do dia a dia (mesmo grupo "situacoes")
+// V7.4: gestos pedidos pelos vídeos (mesmo grupo "situacoes")
+export const SITUACOES_V74_CLIPS = ['guardar_no_bolso', 'proteger_cabeca'];
 export const SITUACOES_V71_CLIPS = ['lavar_louca', 'trocar_lampada', 'apertar_cano', 'assoprar_velas', 'abrir_presente', 'cochilar_sofa', 'procurar_chaves', 'passar_roupa', 'pendurar_roupa', 'esfregar_maos_frio'];

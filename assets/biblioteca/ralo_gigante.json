@@ -1,0 +1,258 @@
+{
+ "id": "ralo_gigante",
+ "nome": "Ralo gigante",
+ "categoria": "objetos",
+ "descricao": "Ralo de metal de 4,4 m deitado no chão, com grade e parafusos",
+ "cores": {
+  "principal": "#b0bec5"
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 2.2,
+   "altura": 0.1,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "#cfd8dc",
+   "metal": 0.4,
+   "lados": 36
+  },
+  {
+   "forma": "cilindro",
+   "raio": 1.75,
+   "altura": 0.02,
+   "pos": [
+    0,
+    0.1,
+    0
+   ],
+   "cor": "#11161a",
+   "lados": 36
+  },
+  {
+   "forma": "toro",
+   "raio": 1.95,
+   "espessura": 0.16,
+   "pos": [
+    0,
+    0.12,
+    0
+   ],
+   "cor": "$principal",
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "metal": 0.5
+  },
+  {
+   "forma": "toro",
+   "raio": 1.15,
+   "espessura": 0.07,
+   "pos": [
+    0,
+    0.13,
+    0
+   ],
+   "cor": "#90a4ae",
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "metal": 0.5
+  },
+  {
+   "forma": "toro",
+   "raio": 0.5,
+   "espessura": 0.07,
+   "pos": [
+    0,
+    0.13,
+    0
+   ],
+   "cor": "#90a4ae",
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "metal": 0.5
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    3.6,
+    0.09,
+    0.13
+   ],
+   "pos": [
+    0,
+    0.105,
+    0
+   ],
+   "cor": "#90a4ae",
+   "metal": 0.5
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    3.6,
+    0.09,
+    0.13
+   ],
+   "pos": [
+    0,
+    0.105,
+    0
+   ],
+   "cor": "#90a4ae",
+   "giro": [
+    0,
+    45,
+    0
+   ],
+   "metal": 0.5
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    3.6,
+    0.09,
+    0.13
+   ],
+   "pos": [
+    0,
+    0.105,
+    0
+   ],
+   "cor": "#90a4ae",
+   "giro": [
+    0,
+    90,
+    0
+   ],
+   "metal": 0.5
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    3.6,
+    0.09,
+    0.13
+   ],
+   "pos": [
+    0,
+    0.105,
+    0
+   ],
+   "cor": "#90a4ae",
+   "giro": [
+    -180,
+    45,
+    -180
+   ],
+   "metal": 0.5
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.09,
+   "altura": 0.05,
+   "pos": [
+    1.8036,
+    0.26,
+    0.7414
+   ],
+   "cor": "#607d8b",
+   "lados": 6
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.09,
+   "altura": 0.05,
+   "pos": [
+    0.7511,
+    0.26,
+    1.7995
+   ],
+   "cor": "#607d8b",
+   "lados": 6
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.09,
+   "altura": 0.05,
+   "pos": [
+    -0.7414,
+    0.26,
+    1.8036
+   ],
+   "cor": "#607d8b",
+   "lados": 6
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.09,
+   "altura": 0.05,
+   "pos": [
+    -1.7995,
+    0.26,
+    0.7511
+   ],
+   "cor": "#607d8b",
+   "lados": 6
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.09,
+   "altura": 0.05,
+   "pos": [
+    -1.8036,
+    0.26,
+    -0.7414
+   ],
+   "cor": "#607d8b",
+   "lados": 6
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.09,
+   "altura": 0.05,
+   "pos": [
+    -0.7511,
+    0.26,
+    -1.7995
+   ],
+   "cor": "#607d8b",
+   "lados": 6
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.09,
+   "altura": 0.05,
+   "pos": [
+    0.7414,
+    0.26,
+    -1.8036
+   ],
+   "cor": "#607d8b",
+   "lados": 6
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.09,
+   "altura": 0.05,
+   "pos": [
+    1.7995,
+    0.26,
+    -0.7511
+   ],
+   "cor": "#607d8b",
+   "lados": 6
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "id": "bica_agua",
+ "nome": "Torneira de bancada",
+ "categoria": "interior",
+ "descricao": "Torneira alta em arco; base na origem (no tampo), boca em [0,33; 0,75; 0,35]",
+ "cores": {},
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.07,
+   "altura": 0.09,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "#607d8b",
+   "raioTopo": 0.06
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     0,
+     0.05,
+     0
+    ],
+    [
+     0,
+     0.72,
+     0
+    ],
+    [
+     0.07,
+     0.88,
+     0.07
+    ],
+    [
+     0.22,
+     0.92,
+     0.23
+    ],
+    [
+     0.33,
+     0.86,
+     0.35
+    ],
+    [
+     0.33,
+     0.75,
+     0.35
+    ]
+   ],
+   "raio": 0.038,
+   "cor": "#90a4ae",
+   "metal": 0.7
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.022,
+   "altura": 0.1565,
+   "pos": [
+    0,
+    0.2,
+    0
+   ],
+   "cor": "#e53935",
+   "giro": [
+    0,
+    0,
+    -63.4349
+   ]
+  }
+ ]
+}

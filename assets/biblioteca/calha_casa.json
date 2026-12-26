@@ -1,0 +1,127 @@
+{
+ "id": "calha_casa",
+ "nome": "Calha com descida",
+ "categoria": "casas",
+ "descricao": "Calha azul para \"casa_sitio\" (mesma origem): corre no beiral da frente e desce pela direita até x=7,9 (boca em y=2,55)",
+ "cores": {
+  "principal": "#2f8fd0"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    10.6,
+    0.06,
+    0.4
+   ],
+   "pos": [
+    0,
+    2.71,
+    4.46
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    10.6,
+    0.3,
+    0.05
+   ],
+   "pos": [
+    0,
+    2.72,
+    4.66
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    10.6,
+    0.3,
+    0.05
+   ],
+   "pos": [
+    0,
+    2.72,
+    4.27
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.06,
+    0.3,
+    0.4
+   ],
+   "pos": [
+    -5.28,
+    2.72,
+    4.46
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.07,
+    0.1,
+    0.5
+   ],
+   "pos": [
+    -4.8,
+    2.67,
+    4.46
+   ],
+   "cor": "#eceff1",
+   "repetir": {
+    "n": 7,
+    "passo": [
+     1.6,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     5.2,
+     2.74,
+     4.46
+    ],
+    [
+     5.5,
+     2.6,
+     4.46
+    ],
+    [
+     7.9,
+     2.48,
+     4.46
+    ]
+   ],
+   "raio": 0.13,
+   "cor": "$principal"
+  },
+  {
+   "forma": "toro",
+   "raio": 0.14,
+   "espessura": 0.04,
+   "pos": [
+    5.5,
+    2.6,
+    4.46
+   ],
+   "cor": "#eceff1",
+   "giro": [
+    0,
+    90,
+    0
+   ]
+  }
+ ]
+}

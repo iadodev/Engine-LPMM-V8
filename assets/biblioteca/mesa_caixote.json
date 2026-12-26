@@ -1,0 +1,175 @@
+{
+ "id": "mesa_caixote",
+ "nome": "Mesa de caixote do convés",
+ "categoria": "objetos",
+ "descricao": "Caixote de madeira de 90 × 70 cm usado de mesa (topo em y=0.72), com cantoneiras e toalha",
+ "cores": {
+  "principal": "#b98a56"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.88,
+    0.68,
+    0.68
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "arredondar": 0.01
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.9,
+    0.012,
+    0.7
+   ],
+   "pos": [
+    0,
+    0.114,
+    0
+   ],
+   "cor": "#7d5a3c"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.9,
+    0.012,
+    0.7
+   ],
+   "pos": [
+    0,
+    0.334,
+    0
+   ],
+   "cor": "#7d5a3c"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.9,
+    0.012,
+    0.7
+   ],
+   "pos": [
+    0,
+    0.554,
+    0
+   ],
+   "cor": "#7d5a3c"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.08,
+    0.69,
+    0.08
+   ],
+   "pos": [
+    -0.42,
+    -0.005,
+    -0.32
+   ],
+   "cor": "#9a7043"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.08,
+    0.69,
+    0.08
+   ],
+   "pos": [
+    0.42,
+    -0.005,
+    -0.32
+   ],
+   "cor": "#9a7043"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.08,
+    0.69,
+    0.08
+   ],
+   "pos": [
+    0.42,
+    -0.005,
+    0.32
+   ],
+   "cor": "#9a7043"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.08,
+    0.69,
+    0.08
+   ],
+   "pos": [
+    -0.42,
+    -0.005,
+    0.32
+   ],
+   "cor": "#9a7043"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.94,
+    0.04,
+    0.74
+   ],
+   "pos": [
+    0,
+    0.68,
+    0
+   ],
+   "cor": "#c99a63",
+   "arredondar": 0.01
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.62,
+    0.012,
+    0.5
+   ],
+   "pos": [
+    0,
+    0.718,
+    0
+   ],
+   "cor": "#ffffff"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.05,
+    0.004,
+    0.5
+   ],
+   "pos": [
+    -0.24,
+    0.729,
+    0
+   ],
+   "cor": "#e53935",
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0.16,
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

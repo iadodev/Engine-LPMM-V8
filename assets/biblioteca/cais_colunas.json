@@ -1,0 +1,237 @@
+{
+ "id": "cais_colunas",
+ "nome": "Cais das Colunas",
+ "categoria": "urbano",
+ "descricao": "Escadaria de pedra que desce para o Tejo (para -Z) entre duas colunas com esfera",
+ "cores": {
+  "principal": "#d8d0bd"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    11,
+    0.6,
+    3.4
+   ],
+   "pos": [
+    0,
+    -0.6,
+    2.2
+   ],
+   "cor": "#d8d0bd"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    7.2,
+    0.16,
+    0.44
+   ],
+   "pos": [
+    0,
+    -0.16,
+    0.3
+   ],
+   "cor": "#dcd4c0"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    7.2,
+    0.16,
+    0.44
+   ],
+   "pos": [
+    0,
+    -0.26,
+    -0.12
+   ],
+   "cor": "#cbc2ad"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    7.2,
+    0.16,
+    0.44
+   ],
+   "pos": [
+    0,
+    -0.36,
+    -0.54
+   ],
+   "cor": "#dcd4c0"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    7.2,
+    0.16,
+    0.44
+   ],
+   "pos": [
+    0,
+    -0.46,
+    -0.96
+   ],
+   "cor": "#cbc2ad"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    7.2,
+    0.16,
+    0.44
+   ],
+   "pos": [
+    0,
+    -0.56,
+    -1.38
+   ],
+   "cor": "#dcd4c0"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    7.2,
+    0.16,
+    0.44
+   ],
+   "pos": [
+    0,
+    -0.66,
+    -1.8
+   ],
+   "cor": "#cbc2ad"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1,
+    0.9,
+    3.6
+   ],
+   "pos": [
+    -2.9,
+    -0.55,
+    -0.6
+   ],
+   "cor": "#c9c0aa"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.55,
+    1.6,
+    0.55
+   ],
+   "pos": [
+    -1.595,
+    -0.6,
+    -2.3
+   ],
+   "cor": "#d8d0bd"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.2,
+   "altura": 2.5,
+   "pos": [
+    -1.595,
+    1,
+    -2.3
+   ],
+   "cor": "#e6dfcd",
+   "raioTopo": 0.16
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.55,
+    0.24,
+    0.55
+   ],
+   "pos": [
+    -1.595,
+    3.5,
+    -2.3
+   ],
+   "cor": "#d8d0bd"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.26,
+   "pos": [
+    -1.595,
+    3.95,
+    -2.3
+   ],
+   "cor": "#e6dfcd"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1,
+    0.9,
+    3.6
+   ],
+   "pos": [
+    2.9,
+    -0.55,
+    -0.6
+   ],
+   "cor": "#c9c0aa"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.55,
+    1.6,
+    0.55
+   ],
+   "pos": [
+    1.595,
+    -0.6,
+    -2.3
+   ],
+   "cor": "#d8d0bd"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.2,
+   "altura": 2.5,
+   "pos": [
+    1.595,
+    1,
+    -2.3
+   ],
+   "cor": "#e6dfcd",
+   "raioTopo": 0.16
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.55,
+    0.24,
+    0.55
+   ],
+   "pos": [
+    1.595,
+    3.5,
+    -2.3
+   ],
+   "cor": "#d8d0bd"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.26,
+   "pos": [
+    1.595,
+    3.95,
+    -2.3
+   ],
+   "cor": "#e6dfcd"
+  }
+ ]
+}

@@ -1,0 +1,224 @@
+{
+ "id": "mesa_juiz",
+ "nome": "Mesa do juiz",
+ "categoria": "interior",
+ "descricao": "Bancada alta de tribunal (2,6 m, tampo em y=1.05) com painéis, balança dourada em relevo e base de bater o martelo; juiz em -Z",
+ "cores": {
+  "principal": "#6d4027"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    2.6,
+    1,
+    0.5
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2.8,
+    0.06,
+    0.75
+   ],
+   "pos": [
+    0,
+    1,
+    -0.05
+   ],
+   "cor": "#8a5535"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2.7,
+    0.12,
+    0.56
+   ],
+   "pos": [
+    0,
+    0,
+    0.04
+   ],
+   "cor": "#4e2c1a"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.55,
+    0.66,
+    0.03
+   ],
+   "pos": [
+    -0.95,
+    0.19,
+    0.26
+   ],
+   "cor": "#8a5535",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     1.9,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.02,
+   "altura": 0.52,
+   "pos": [
+    0,
+    0.28,
+    0.27
+   ],
+   "cor": "#e0b84c",
+   "metal": 0.5
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.6,
+    0.03,
+    0.03
+   ],
+   "pos": [
+    0,
+    0.745,
+    0.27
+   ],
+   "cor": "#e0b84c",
+   "metal": 0.5
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.005,
+   "altura": 0.2102,
+   "pos": [
+    -0.27,
+    0.75,
+    0.27
+   ],
+   "cor": "#e0b84c",
+   "giro": [
+    0,
+    0,
+    154.6538
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.005,
+   "altura": 0.2102,
+   "pos": [
+    -0.27,
+    0.75,
+    0.27
+   ],
+   "cor": "#e0b84c",
+   "giro": [
+    0,
+    0,
+    -154.6538
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1,
+   "pos": [
+    -0.27,
+    0.555,
+    0.28
+   ],
+   "cor": "#e0b84c",
+   "achatar": [
+    1,
+    0.3,
+    0.5
+   ],
+   "metal": 0.5
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.005,
+   "altura": 0.2102,
+   "pos": [
+    0.27,
+    0.75,
+    0.27
+   ],
+   "cor": "#e0b84c",
+   "giro": [
+    0,
+    0,
+    154.6538
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.005,
+   "altura": 0.2102,
+   "pos": [
+    0.27,
+    0.75,
+    0.27
+   ],
+   "cor": "#e0b84c",
+   "giro": [
+    0,
+    0,
+    -154.6538
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1,
+   "pos": [
+    0.27,
+    0.555,
+    0.28
+   ],
+   "cor": "#e0b84c",
+   "achatar": [
+    1,
+    0.3,
+    0.5
+   ],
+   "metal": 0.5
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.26,
+    0.04,
+    0.05
+   ],
+   "pos": [
+    0,
+    0.24,
+    0.27
+   ],
+   "cor": "#e0b84c",
+   "metal": 0.5
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.1,
+   "altura": 0.04,
+   "pos": [
+    -0.6,
+    1.06,
+    0.12
+   ],
+   "cor": "#4e2c1a"
+  }
+ ]
+}

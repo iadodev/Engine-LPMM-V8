@@ -1,0 +1,504 @@
+{
+ "id": "colher_sopa",
+ "nome": "Colher com terra",
+ "categoria": "alimentos",
+ "descricao": "Colher de sopa gigante (concha de 3,2 m em x=0, cabo para +X) cheia de terra; topo da terra em y=0,75",
+ "cores": {
+  "principal": "#cfd8dc"
+ },
+ "pecas": [
+  {
+   "forma": "esfera",
+   "raio": 1.8,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1.15,
+    0.34,
+    0.95
+   ],
+   "metal": 0.6,
+   "lados": 32
+  },
+  {
+   "forma": "esfera",
+   "raio": 1.55,
+   "pos": [
+    0,
+    0.34,
+    0
+   ],
+   "cor": "#6b4226",
+   "achatar": [
+    1.14,
+    0.32,
+    0.93
+   ],
+   "lados": 24
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1184,
+   "pos": [
+    -0.0597,
+    0.7956,
+    0.1354
+   ],
+   "cor": "#7a4d2d",
+   "achatar": [
+    1,
+    0.7,
+    1
+   ],
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1103,
+   "pos": [
+    0.5721,
+    0.7556,
+    -0.073
+   ],
+   "cor": "#8a5a36",
+   "achatar": [
+    1,
+    0.7,
+    1
+   ],
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.0968,
+   "pos": [
+    -0.225,
+    0.7881,
+    -0.1556
+   ],
+   "cor": "#7a4d2d",
+   "achatar": [
+    1,
+    0.7,
+    1
+   ],
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1134,
+   "pos": [
+    -0.7825,
+    0.7106,
+    0.1971
+   ],
+   "cor": "#8a5a36",
+   "achatar": [
+    1,
+    0.7,
+    1
+   ],
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.104,
+   "pos": [
+    -0.1343,
+    0.7976,
+    0.0055
+   ],
+   "cor": "#8a5a36",
+   "achatar": [
+    1,
+    0.7,
+    1
+   ],
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1481,
+   "pos": [
+    -0.5713,
+    0.6253,
+    0.7798
+   ],
+   "cor": "#7a4d2d",
+   "achatar": [
+    1,
+    0.7,
+    1
+   ],
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1434,
+   "pos": [
+    0.7744,
+    0.7082,
+    0.2404
+   ],
+   "cor": "#8a5a36",
+   "achatar": [
+    1,
+    0.7,
+    1
+   ],
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.088,
+   "pos": [
+    0.2176,
+    0.7692,
+    0.3366
+   ],
+   "cor": "#8a5a36",
+   "achatar": [
+    1,
+    0.7,
+    1
+   ],
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.17,
+   "pos": [
+    -0.1866,
+    0.7953,
+    -0.0202
+   ],
+   "cor": "#8a5a36",
+   "achatar": [
+    1,
+    0.7,
+    1
+   ],
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1037,
+   "pos": [
+    0.9413,
+    0.6134,
+    0.5666
+   ],
+   "cor": "#573419",
+   "achatar": [
+    1,
+    0.7,
+    1
+   ],
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.108,
+   "pos": [
+    -0.0416,
+    0.6594,
+    0.8055
+   ],
+   "cor": "#7a4d2d",
+   "achatar": [
+    1,
+    0.7,
+    1
+   ],
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1273,
+   "pos": [
+    -0.3343,
+    0.7244,
+    0.5303
+   ],
+   "cor": "#8a5a36",
+   "achatar": [
+    1,
+    0.7,
+    1
+   ],
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1418,
+   "pos": [
+    0.1984,
+    0.7415,
+    0.4964
+   ],
+   "cor": "#573419",
+   "achatar": [
+    1,
+    0.7,
+    1
+   ],
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1665,
+   "pos": [
+    0.0319,
+    0.7679,
+    0.3845
+   ],
+   "cor": "#573419",
+   "achatar": [
+    1,
+    0.7,
+    1
+   ],
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1041,
+   "pos": [
+    -0.011,
+    0.7777,
+    -0.3212
+   ],
+   "cor": "#573419",
+   "achatar": [
+    1,
+    0.7,
+    1
+   ],
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.0896,
+   "pos": [
+    -0.756,
+    0.722,
+    0.1054
+   ],
+   "cor": "#573419",
+   "achatar": [
+    1,
+    0.7,
+    1
+   ],
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.0747,
+   "pos": [
+    0.1235,
+    0.7979,
+    -0.0215
+   ],
+   "cor": "#8a5a36",
+   "achatar": [
+    1,
+    0.7,
+    1
+   ],
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.0912,
+   "pos": [
+    0.4551,
+    0.7701,
+    0.1081
+   ],
+   "cor": "#573419",
+   "achatar": [
+    1,
+    0.7,
+    1
+   ],
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1495,
+   "pos": [
+    -0.0096,
+    0.7961,
+    -0.1346
+   ],
+   "cor": "#7a4d2d",
+   "achatar": [
+    1,
+    0.7,
+    1
+   ],
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.0726,
+   "pos": [
+    0.216,
+    0.7849,
+    -0.2031
+   ],
+   "cor": "#7a4d2d",
+   "achatar": [
+    1,
+    0.7,
+    1
+   ],
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1496,
+   "pos": [
+    0.0467,
+    0.7803,
+    -0.2993
+   ],
+   "cor": "#573419",
+   "achatar": [
+    1,
+    0.7,
+    1
+   ],
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.16,
+   "pos": [
+    0.8695,
+    0.6971,
+    -0.1172
+   ],
+   "cor": "#573419",
+   "achatar": [
+    1,
+    0.7,
+    1
+   ],
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1458,
+   "pos": [
+    -0.159,
+    0.7965,
+    -0.0252
+   ],
+   "cor": "#7a4d2d",
+   "achatar": [
+    1,
+    0.7,
+    1
+   ],
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.0739,
+   "pos": [
+    0.8066,
+    0.6061,
+    0.7062
+   ],
+   "cor": "#7a4d2d",
+   "achatar": [
+    1,
+    0.7,
+    1
+   ],
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1098,
+   "pos": [
+    -0.5347,
+    0.7416,
+    -0.3086
+   ],
+   "cor": "#573419",
+   "achatar": [
+    1,
+    0.7,
+    1
+   ],
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1274,
+   "pos": [
+    0.3176,
+    0.6595,
+    -0.7667
+   ],
+   "cor": "#7a4d2d",
+   "achatar": [
+    1,
+    0.7,
+    1
+   ],
+   "lados": 7
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     1.75,
+     0.32,
+     0
+    ],
+    [
+     2.6,
+     0.62,
+     0
+    ],
+    [
+     4.4,
+     0.95,
+     0
+    ],
+    [
+     7,
+     1.2,
+     0
+    ]
+   ],
+   "raio": 0.17,
+   "cor": "$principal",
+   "metal": 0.6
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.42,
+   "pos": [
+    7.1,
+    1.2,
+    0
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1.5,
+    0.45,
+    0.9
+   ],
+   "metal": 0.6
+  }
+ ]
+}

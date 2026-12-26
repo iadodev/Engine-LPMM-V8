@@ -1,4 +1,5 @@
 {
+ "ancoragem": {"origem": "eixo da cabine", "yMin": -2.38},
  "id": "asa_externa",
  "nome": "Asa com motor (vista da janela)",
  "categoria": "transporte",

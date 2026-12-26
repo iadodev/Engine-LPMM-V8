@@ -356,8 +356,8 @@ try {
   await rodarFF(['-y', '-loglevel', 'error', '-i', mudo, ...(audio ? [...(de > 0 ? ['-ss', String(de)] : []), '-i', audio.arquivo] : []), '-c:v', 'copy',
     ...(audio ? ['-c:a', 'aac', '-b:a', '192k', '-af', 'apad'] : []), '-t', String(ate - de), '-movflags', '+faststart', parcial]);
   fs.renameSync(parcial, saida);
-  // legendas .srt (para subir na plataforma)
-  if (palavras.length && !previa) {
+  // legendas .srt (para subir na plataforma); trecho (--de/--ate) não apaga a do vídeo inteiro
+  if (palavras.length && !previa && de === 0 && ate === duracao) {
     const srt = [];
     let bloco = [];
     const ts = (x) => { const ms = Math.max(0, Math.round((x - de) * 1000)); return `${String(Math.floor(ms / 3600000)).padStart(2, '0')}:${String(Math.floor(ms / 60000) % 60).padStart(2, '0')}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')},${String(ms % 1000).padStart(3, '0')}`; };

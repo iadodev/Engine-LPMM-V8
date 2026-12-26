@@ -13,6 +13,7 @@ import { makeScenery, SCENERY } from '../assets/index.js';
 import { semente } from './util.js';
 import { espalhar, vegetar } from './vegetacao.js';
 import { fundirEstatico, assetParado } from './lotes.js';
+import { ocupacao, pecas } from './v8/ocupacao.js';
 
 export const DETALHE_PADRAO = 0.6;
 const TEMAS = {
@@ -236,7 +237,8 @@ function montar(cena, ctx, intensidade) {
   const grp = new THREE.Group(); grp.name = 'detalhes'; cena.grp.add(grp);
 
   // ---- composição: zonas proibidas ----
-  const ents = Object.values(cena.ents);
+  const ents = ctx.versao >= 8 ? [...Object.values(cena.ents), ...pecas(cena)] : Object.values(cena.ents);
+  const cheio = ctx.versao >= 8 ? ocupacao(cena) : null; // V8: o palco (cenários e máquinas prontos) também ocupa lugar
   const zonas = ents.map((e) => ({ x: e.pos0[0], z: e.pos0[2], r: Math.max(e.tamanho[0], e.tamanho[2]) / 2 + 1.6 }));
   for (const e of ents) for (const m of e.def.movimentos || []) if (Array.isArray(m.para)) zonas.push({ x: m.para[0], z: m.para.length === 3 ? m.para[2] : m.para[1], r: 1.6 });
   // V7 (engine/caminhos.js, colisão 7.2): nada no caminho de quem anda (a rota já desviou dos móveis)
@@ -354,7 +356,7 @@ function montar(cena, ctx, intensidade) {
       [px, pz] = enc.pos; if (enc.giro !== null) giro = enc.giro;
       const ret = pegadaGirada(caixa, px, pz, giro); // V7.1: pegada exata do objeto já girado
       if (ocupados.some((b) => ret.x0 < b.x1 + 0.15 && ret.x1 > b.x0 - 0.15 && ret.z0 < b.z1 + 0.15 && ret.z1 > b.z0 - 0.15)) return false;
-      if (!dentroDasParedes(ret, dim)) return false; // V7.1: nada atravessando a parede
+      if (!dentroDasParedes(ret, dim) || cheio?.(px, pz, raio)) return false; // V7.1: nada atravessando a parede
       // V7.1: confere de novo já encostado (só o trecho câmera → assunto: na parede ATRÁS do assunto é fundo, e é bom)
       if (vaiEncostar && (corredorAntes(px, pz, 1.6 + folga) || tapa(px, pz, h))) return false;
       // atrás do assunto pode, mas sem encostar nele (nem onde ele vai parar)
@@ -363,7 +365,7 @@ function montar(cena, ctx, intensidade) {
       if (colaNaSilhueta(caixa, px, pz, giro, enc.giro === null ? 1.5 : 0.5)) return false; // encostado na parede é fundo: pode ficar logo atrás
       ocupados.push(ret);
     } else if (v7) { // V7.1 (aberto, e cômodo sem medida): fora dos caminhos, longe dos outros objetos e sem atravessar o cenário
-      if (naVida(vida, px, pz, raio) || colocados.some((q) => Math.hypot(px - q.x, pz - q.z) < q.r + raio + 0.2)) return false;
+      if (cheio?.(px, pz, raio) || naVida(vida, px, pz, raio) || colocados.some((q) => Math.hypot(px - q.x, pz - q.z) < q.r + raio + 0.2)) return false;
       if (bate(montado.alvos, caixa, px, pz, giro, tema.interno, montado.aguas) || colaNaSilhueta(caixa, px, pz, giro)) return false;
       colocados.push({ x: px, z: pz, r: raio });
     }
@@ -434,6 +436,7 @@ function montar(cena, ctx, intensidade) {
       if (corredor(x, z, 1.6 + raio) || tapa(x, z, h) || zonas.some((q) => Math.hypot(x - q.x, z - q.z) < q.r + raio)) continue;
       if (cams.some((c) => Math.hypot(x - c.pos.x, z - c.pos.z) < raio + 4)) continue;
       if (naVida(vida, x, z, raio) || colocados.some((q) => Math.hypot(x - q.x, z - q.z) < q.r + raio + 0.5)) continue;
+      if (cheio?.(x, z, raio)) continue;
       if (colaNaSilhueta(caixa, x, z, giro) || bate(montado.alvos, caixa, x, z, giro, false, montado.aguas)) continue;
       if (ctx.lotes && assetParado(o)) fundirEstatico(o, { chave: `${casaId}|det` });
       o.position.set(x, 0, z); o.rotation.y = giro; o.userData.secundario = true;
@@ -449,7 +452,7 @@ function montar(cena, ctx, intensidade) {
   // V6: em manchas, mais densa perto da câmera, e o vento anda mesmo em cenário sem árvores (animarVeg)
   const v6 = ctx.versao >= 6; const animarVeg = [];
   if (tema.bioma && tema.chao && !ctx.layoutAtual?.()?.semRasteira) { // V7.2: a cidade de verdade é asfalto e calçada (engine/cidade_real.js)
-    const r = vegetar(grp, { animar: v6 ? animarVeg : ctx.animarDetalhe || [], v6 }, { bioma: tema.bioma, area: [centro[0] - 26, centro[1] - 30, centro[0] + 26, centro[1] + 12], evitar, densidade: k, arvores: 0, chao: tema.chao, semente: 4300 + Math.round((cena.def.inicio || 0) * 10), ...(v6 && cams[1] ? { foco: [cams[1].pos.x, cams[1].pos.z] } : {}) });
+    const r = vegetar(grp, { animar: v6 ? animarVeg : ctx.animarDetalhe || [], v6 }, { bioma: tema.bioma, area: [centro[0] - 26, centro[1] - 30, centro[0] + 26, centro[1] + 12], evitar, aceita: cheio && ((x, z) => !cheio(x, z, 0.3)), densidade: k, arvores: 0, chao: tema.chao, semente: 4300 + Math.round((cena.def.inicio || 0) * 10), ...(v6 && cams[1] ? { foco: [cams[1].pos.x, cams[1].pos.z] } : {}) });
     for (const m of r.malhas) { m.userData.secundario = true; m.castShadow = false; }
   }
   // ---- luz ambiente noturna em cenários urbanos (só se o perfil aguenta) ----
@@ -461,10 +464,10 @@ function montar(cena, ctx, intensidade) {
 
   const limiteBase = 45 * (ctx.perfil?.lodDist ?? 1);
   return (t) => {
-    const c = ctx.cameraEm(cena, t).pos;
+    const c = ctx.cameraEm?.(cena, t).pos; // sem câmera (testes, diagnóstico) fica tudo visível
     const nivel = ctx.nivel?.() ?? 0;
     const lim = nivel >= 1 ? limiteBase * 0.55 : limiteBase;
-    for (const o of secundarios) o.visible = o.position.distanceTo(c) < lim;
+    for (const o of secundarios) o.visible = !c || o.position.distanceTo(c) < lim;
     const noite = ctx.noiteAtual?.() ?? 0;
     for (const l of luzes) l.intensity = noite > 0.3 && nivel < 3 ? 6 * noite : 0;
     for (const f of animarVeg) f(t);

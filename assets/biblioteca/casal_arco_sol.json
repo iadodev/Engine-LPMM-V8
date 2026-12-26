@@ -1,0 +1,314 @@
+{
+ "id": "casal_arco_sol",
+ "nome": "Caminho do sol pontilhado",
+ "categoria": "natureza",
+ "descricao": "Arco de bolinhas amarelas de 16 m de vão (origem no chão, plano XY)",
+ "cores": {
+  "principal": "#ffc107"
+ },
+ "pecas": [
+  {
+   "forma": "esfera",
+   "raio": 0.14,
+   "pos": [
+    7.9842,
+    0.5651,
+    0
+   ],
+   "cor": "$principal",
+   "brilho": 1.4,
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.14,
+   "pos": [
+    7.8583,
+    1.6864,
+    0
+   ],
+   "cor": "$principal",
+   "brilho": 1.4,
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.14,
+   "pos": [
+    7.6085,
+    2.7812,
+    0
+   ],
+   "cor": "$principal",
+   "brilho": 1.4,
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.14,
+   "pos": [
+    7.2386,
+    3.832,
+    0
+   ],
+   "cor": "$principal",
+   "brilho": 1.4,
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.14,
+   "pos": [
+    6.7546,
+    4.8224,
+    0
+   ],
+   "cor": "$principal",
+   "brilho": 1.4,
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.14,
+   "pos": [
+    6.1641,
+    5.7368,
+    0
+   ],
+   "cor": "$principal",
+   "brilho": 1.4,
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.14,
+   "pos": [
+    5.4764,
+    6.5607,
+    0
+   ],
+   "cor": "$principal",
+   "brilho": 1.4,
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.14,
+   "pos": [
+    4.7023,
+    7.2812,
+    0
+   ],
+   "cor": "$principal",
+   "brilho": 1.4,
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.14,
+   "pos": [
+    3.854,
+    7.8868,
+    0
+   ],
+   "cor": "$principal",
+   "brilho": 1.4,
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.14,
+   "pos": [
+    2.945,
+    8.368,
+    0
+   ],
+   "cor": "$principal",
+   "brilho": 1.4,
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.14,
+   "pos": [
+    1.9895,
+    8.7172,
+    0
+   ],
+   "cor": "$principal",
+   "brilho": 1.4,
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.14,
+   "pos": [
+    1.0027,
+    8.929,
+    0
+   ],
+   "cor": "$principal",
+   "brilho": 1.4,
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.14,
+   "pos": [
+    0,
+    9,
+    0
+   ],
+   "cor": "$principal",
+   "brilho": 1.4,
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.14,
+   "pos": [
+    -1.0027,
+    8.929,
+    0
+   ],
+   "cor": "$principal",
+   "brilho": 1.4,
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.14,
+   "pos": [
+    -1.9895,
+    8.7172,
+    0
+   ],
+   "cor": "$principal",
+   "brilho": 1.4,
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.14,
+   "pos": [
+    -2.945,
+    8.368,
+    0
+   ],
+   "cor": "$principal",
+   "brilho": 1.4,
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.14,
+   "pos": [
+    -3.854,
+    7.8868,
+    0
+   ],
+   "cor": "$principal",
+   "brilho": 1.4,
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.14,
+   "pos": [
+    -4.7023,
+    7.2812,
+    0
+   ],
+   "cor": "$principal",
+   "brilho": 1.4,
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.14,
+   "pos": [
+    -5.4764,
+    6.5607,
+    0
+   ],
+   "cor": "$principal",
+   "brilho": 1.4,
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.14,
+   "pos": [
+    -6.1641,
+    5.7368,
+    0
+   ],
+   "cor": "$principal",
+   "brilho": 1.4,
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.14,
+   "pos": [
+    -6.7546,
+    4.8224,
+    0
+   ],
+   "cor": "$principal",
+   "brilho": 1.4,
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.14,
+   "pos": [
+    -7.2386,
+    3.832,
+    0
+   ],
+   "cor": "$principal",
+   "brilho": 1.4,
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.14,
+   "pos": [
+    -7.6085,
+    2.7812,
+    0
+   ],
+   "cor": "$principal",
+   "brilho": 1.4,
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.14,
+   "pos": [
+    -7.8583,
+    1.6864,
+    0
+   ],
+   "cor": "$principal",
+   "brilho": 1.4,
+   "lados": 8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.14,
+   "pos": [
+    -7.9842,
+    0.5651,
+    0
+   ],
+   "cor": "$principal",
+   "brilho": 1.4,
+   "lados": 8
+  }
+ ],
+ "ancoragem": {
+  "yMin": 0.425
+ }
+}

@@ -1,0 +1,457 @@
+{
+ "id": "jangada_cipo",
+ "nome": "Troncos amarrados com cipó",
+ "categoria": "transporte",
+ "descricao": "Oito troncos leves amarrados só com cipó (2,3 × 3,4 m), sem travessa",
+ "cores": {
+  "principal": "#c9a97c"
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.142,
+   "altura": 3.4,
+   "pos": [
+    -1.02,
+    0.14,
+    -1.7
+   ],
+   "cor": "#c9a97c",
+   "raioTopo": 0.132,
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.118,
+   "altura": 3.424,
+   "pos": [
+    -1.02,
+    0.14,
+    -1.712
+   ],
+   "cor": "#ead7b0",
+   "raioTopo": 0.11,
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.142,
+   "altura": 3.15,
+   "pos": [
+    -0.73,
+    0.14,
+    -1.61
+   ],
+   "cor": "#bb9a6c",
+   "raioTopo": 0.132,
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.118,
+   "altura": 3.174,
+   "pos": [
+    -0.73,
+    0.14,
+    -1.622
+   ],
+   "cor": "#ead7b0",
+   "raioTopo": 0.11,
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.142,
+   "altura": 3.14,
+   "pos": [
+    -0.44,
+    0.14,
+    -1.52
+   ],
+   "cor": "#d3b78d",
+   "raioTopo": 0.132,
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.118,
+   "altura": 3.164,
+   "pos": [
+    -0.44,
+    0.14,
+    -1.532
+   ],
+   "cor": "#ead7b0",
+   "raioTopo": 0.11,
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.142,
+   "altura": 3.4,
+   "pos": [
+    -0.15,
+    0.14,
+    -1.7
+   ],
+   "cor": "#c9a97c",
+   "raioTopo": 0.132,
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.118,
+   "altura": 3.424,
+   "pos": [
+    -0.15,
+    0.14,
+    -1.712
+   ],
+   "cor": "#ead7b0",
+   "raioTopo": 0.11,
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.142,
+   "altura": 3.15,
+   "pos": [
+    0.15,
+    0.14,
+    -1.61
+   ],
+   "cor": "#bb9a6c",
+   "raioTopo": 0.132,
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.118,
+   "altura": 3.174,
+   "pos": [
+    0.15,
+    0.14,
+    -1.622
+   ],
+   "cor": "#ead7b0",
+   "raioTopo": 0.11,
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.142,
+   "altura": 3.14,
+   "pos": [
+    0.44,
+    0.14,
+    -1.52
+   ],
+   "cor": "#d3b78d",
+   "raioTopo": 0.132,
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.118,
+   "altura": 3.164,
+   "pos": [
+    0.44,
+    0.14,
+    -1.532
+   ],
+   "cor": "#ead7b0",
+   "raioTopo": 0.11,
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.142,
+   "altura": 3.4,
+   "pos": [
+    0.73,
+    0.14,
+    -1.7
+   ],
+   "cor": "#c9a97c",
+   "raioTopo": 0.132,
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.118,
+   "altura": 3.424,
+   "pos": [
+    0.73,
+    0.14,
+    -1.712
+   ],
+   "cor": "#ead7b0",
+   "raioTopo": 0.11,
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.142,
+   "altura": 3.15,
+   "pos": [
+    1.02,
+    0.14,
+    -1.61
+   ],
+   "cor": "#bb9a6c",
+   "raioTopo": 0.132,
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "lados": 12
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.118,
+   "altura": 3.174,
+   "pos": [
+    1.02,
+    0.14,
+    -1.622
+   ],
+   "cor": "#ead7b0",
+   "raioTopo": 0.11,
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "lados": 12
+  },
+  {
+   "forma": "toro",
+   "raio": 0.152,
+   "espessura": 0.02,
+   "pos": [
+    -1.02,
+    0.14,
+    -1.15
+   ],
+   "cor": "#5f8f3a",
+   "repetir": {
+    "n": 8,
+    "passo": [
+     0.2914,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "toro",
+   "raio": 0.152,
+   "espessura": 0.02,
+   "pos": [
+    -1.02,
+    0.14,
+    -1.105
+   ],
+   "cor": "#5f8f3a",
+   "repetir": {
+    "n": 8,
+    "passo": [
+     0.2914,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "toro",
+   "raio": 0.152,
+   "espessura": 0.02,
+   "pos": [
+    -1.02,
+    0.14,
+    0
+   ],
+   "cor": "#5f8f3a",
+   "repetir": {
+    "n": 8,
+    "passo": [
+     0.2914,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "toro",
+   "raio": 0.152,
+   "espessura": 0.02,
+   "pos": [
+    -1.02,
+    0.14,
+    0.045
+   ],
+   "cor": "#5f8f3a",
+   "repetir": {
+    "n": 8,
+    "passo": [
+     0.2914,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "toro",
+   "raio": 0.152,
+   "espessura": 0.02,
+   "pos": [
+    -1.02,
+    0.14,
+    1.15
+   ],
+   "cor": "#5f8f3a",
+   "repetir": {
+    "n": 8,
+    "passo": [
+     0.2914,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "toro",
+   "raio": 0.152,
+   "espessura": 0.02,
+   "pos": [
+    -1.02,
+    0.14,
+    1.195
+   ],
+   "cor": "#5f8f3a",
+   "repetir": {
+    "n": 8,
+    "passo": [
+     0.2914,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     1.1,
+     0.26,
+     -1.15
+    ],
+    [
+     1.3,
+     0.2,
+     -1.03
+    ],
+    [
+     1.36,
+     0.05,
+     -0.85
+    ]
+   ],
+   "raio": 0.016,
+   "cor": "#5f8f3a"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     1.1,
+     0.26,
+     1.15
+    ],
+    [
+     1.3,
+     0.2,
+     1.27
+    ],
+    [
+     1.36,
+     0.05,
+     1.45
+    ]
+   ],
+   "raio": 0.016,
+   "cor": "#5f8f3a"
+  }
+ ]
+}

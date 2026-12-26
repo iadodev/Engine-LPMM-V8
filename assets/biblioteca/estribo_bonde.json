@@ -1,0 +1,67 @@
+{
+ "id": "estribo_bonde",
+ "nome": "Estribo do elétrico",
+ "categoria": "urbano",
+ "descricao": "Degrau de ferro na traseira do elétrico, onde o passageiro vai pendurado",
+ "cores": {
+  "principal": "#37383d"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    1.5,
+    0.08,
+    0.45
+   ],
+   "pos": [
+    0,
+    -0.08,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.5,
+    0.02,
+    0.05
+   ],
+   "pos": [
+    0,
+    -0.005,
+    0.2
+   ],
+   "cor": "#e8b923"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.05,
+    1.1,
+    0.05
+   ],
+   "pos": [
+    -0.7,
+    0,
+    -0.15
+   ],
+   "cor": "#e8b923"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.05,
+    1.1,
+    0.05
+   ],
+   "pos": [
+    0.7,
+    0,
+    -0.15
+   ],
+   "cor": "#e8b923"
+  }
+ ]
+}

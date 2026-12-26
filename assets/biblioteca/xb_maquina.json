@@ -1,0 +1,123 @@
+{
+ "id": "xb_maquina",
+ "nome": "Máquina da assinatura",
+ "categoria": "tecnologia",
+ "descricao": "Armário azul de 1,4 × 2 m com tela escura grande (y de 1,0 a 1,75), alavanca e fenda; frente +Z",
+ "cores": {
+  "principal": "#2e9e4f"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    1.4,
+    2,
+    0.6
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "#1976d2"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.2,
+    0.85,
+    0.04
+   ],
+   "pos": [
+    0,
+    0.955,
+    0.31
+   ],
+   "cor": "#0c1b2a"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.7,
+    0.07,
+    0.05
+   ],
+   "pos": [
+    0,
+    0.685,
+    0.31
+   ],
+   "cor": "#101418"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.9,
+    0.34,
+    0.03
+   ],
+   "pos": [
+    0,
+    0.23,
+    0.31
+   ],
+   "cor": "#1565c0"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.07,
+   "pos": [
+    -0.3,
+    0.4,
+    0.34
+   ],
+   "cor": "#ffca28"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.07,
+   "pos": [
+    0,
+    0.4,
+    0.34
+   ],
+   "cor": "#ef5350"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.07,
+   "pos": [
+    0.3,
+    0.4,
+    0.34
+   ],
+   "cor": "#66bb6a"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 0.4776,
+   "pos": [
+    0.76,
+    1,
+    0
+   ],
+   "cor": "#b0bec5",
+   "giro": [
+    0,
+    0,
+    -19.5731
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1,
+   "pos": [
+    0.92,
+    1.45,
+    0
+   ],
+   "cor": "#e53935"
+  }
+ ]
+}

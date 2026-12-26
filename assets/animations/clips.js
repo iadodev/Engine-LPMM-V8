@@ -10,6 +10,7 @@ import { DIMS, HIP_HEIGHT } from '../characters/skeleton.js';
 import { registrarClipsV4, EXPRESSOES_V4, ALIASES_V4 } from './clips_v4.js';
 import { registrarClipsV5 } from './clips_v5.js';
 import { registrarClipsV7 } from './clips_v7.js';
+import { registrarClipsV8 } from './atuacao8.js';
 
 const TAU = Math.PI * 2;
 const rad = (d) => (d * Math.PI) / 180;
@@ -625,6 +626,15 @@ export const CLIPS = {
       };
     },
   },
+  pull_walk: {
+    description: 'Puxar andando de costas (a V8 usa este quando "pull" é movimento). Use "vira": false.',
+    loop: true, duration: 1.2, affects: ['torso', 'head', 'arms', 'legs'],
+    params: {},
+    pose(ph) {
+      const q = gait(ph, { A: 14, K: 30, B: 0, E: 0, twist: 2 });
+      return { ...CLIPS.pull.pose(ph), legL: R(-q.legL[0]), legR: R(-q.legR[0]), shinL: q.shinL, shinR: q.shinR };
+    },
+  },
   paint: {
     description: 'Pintar parede com rolo/pincel (sobe e desce o braço). Use o item "rolo".',
     loop: true, duration: 1.2, affects: ['armR', 'armL', 'head', 'torso'],
@@ -882,6 +892,8 @@ export const CLIPS = {
 export const INFO_V4 = registrarClipsV4(CLIPS, { R, curve, smooth, clamp01, scalePose, gait, speechMouth, EXPRESSIONS, HIP_HEIGHT });
 registrarClipsV5(CLIPS, { R, smooth, clamp01, scalePose }); // V5: apontar, mexer em partes, apresentador, corpo
 registrarClipsV7(CLIPS, { R, smooth, clamp01, scalePose, HIP_HEIGHT }); // V7: reações (choque, afundar, cair, ser lançado...)
+// V8: erro e acerto (proteger a cabeça, levantar do chão). chao = quanto o quadril desce para o pé tocar o chão
+registrarClipsV8(CLIPS, { chao: (p) => Math.max(legReach(p, 'L').y, legReach(p, 'R').y) - (DIMS.thigh + DIMS.shin + DIMS.foot) });
 export const CLIP_NAMES = Object.keys(CLIPS);
 
 // ---- calibração automática da velocidade de caminhada (pés não patinam) ----
@@ -903,7 +915,7 @@ export { legReach };
 // simétricas, então a altura do quadril não "pula".
 const gaitStance = (ph) => clamp01(0.5 - 3 * Math.cos(ph * TAU));
 const LOCO_V4 = CLIP_NAMES.filter((n) => CLIPS[n].locomocao && !CLIPS[n].combo);
-for (const name of ['walk', 'run', 'push', 'carry', 'walk_dog', 'jog', 'walk_slow', 'stairs', ...LOCO_V4]) CLIPS[name].stanceWeight = gaitStance;
+for (const name of ['walk', 'run', 'push', 'carry', 'walk_dog', 'jog', 'walk_slow', 'stairs', 'pull_walk', ...LOCO_V4]) CLIPS[name].stanceWeight = gaitStance;
 
 function calibrate(name, params = {}) {
   const clip = CLIPS[name];
@@ -923,6 +935,7 @@ function calibrate(name, params = {}) {
 }
 
 for (const name of ['walk', 'run', 'push', 'walk_dog', 'jog', 'walk_slow', 'stairs']) CLIPS[name].metersPerSecond = +calibrate(name).toFixed(3);
+CLIPS.pull_walk.metersPerSecond = +Math.abs(calibrate('pull_walk')).toFixed(3); // anda de costas
 // carry anda como walk quando walking=1
 CLIPS.carry.metersPerSecond = CLIPS.walk.metersPerSecond;
 // V4: locomoções novas e combinações (herdam apoio e velocidade da base)

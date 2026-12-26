@@ -10,7 +10,7 @@
 //   rosto     true | { expressao, olha, tamanho, altura }  olhinhos e boca (objeto com personalidade)
 //   murchar   [[t, 0..1]]  planta murcha e amarela;  crescer [[t, 0..1]] cresce do chão
 //   entrada   "pop" | "cai_do_ceu" | "sobe_do_chao" | "gira" | "icado" (no instante "aparece")
-//   saida     "encolhe" | "sobe" | "afunda" | "icado" (no instante "some")
+//   saida     "encolhe" | "sobe" | "afunda" | "icado" | "corte" (no instante "some"; "corte" troca de um quadro para o outro, vale em entrada e saida)
 //   "icado" desce/sobe pendurado num cabo de guindaste (o cabo é desenhado em cena.js)
 
 import { versaoDoCenario } from '../assets/scenery/kit.js';
@@ -288,7 +288,9 @@ export function prepararDidaticos(ent) {
         if (matizK) mt.color.lerp(new THREE.Color(d.matiz.cor || '#ff3b30'), matizK * 0.75);
         if (mu) {
           const hsl = {}; mt.color.getHSL(hsl);
-          if (hsl.h > 0.17 && hsl.h < 0.45) mt.color.lerp(new THREE.Color(mu > 0.7 ? '#a0772f' : '#d6b83a'), mu);
+          // planta com a cor nos vértices: a cor do material multiplica o verde e o leva ao marrom
+          if (mt.vertexColors) mt.color.lerp(new THREE.Color(1, 0.45, 0.5), mu);
+          else if (hsl.h > 0.17 && hsl.h < 0.45) mt.color.lerp(new THREE.Color(mu > 0.7 ? '#a0772f' : '#d6b83a'), mu);
         }
         if (mt.emissive) {
           const alvoB = (d.brilho || d.piscar) ? brilho * pisca : 0;
@@ -312,7 +314,7 @@ export function entradaSaida(d, t, alturaObj) {
   let giro = 0;
   if (d.aparece !== undefined) {
     const tipo = d.entrada || 'pop';
-    const dur = tipo === 'icado' ? 0.9 : tipo === 'cai_do_ceu' ? 0.8 : tipo === 'sobe_do_chao' ? 0.6 : 0.4;
+    const dur = tipo === 'corte' ? 1e-6 : tipo === 'icado' ? 0.9 : tipo === 'cai_do_ceu' ? 0.8 : tipo === 'sobe_do_chao' ? 0.6 : 0.4;
     const k = (t - d.aparece) / dur;
     if (k < 0) vis = false;
     else if (k < 1) {
@@ -324,7 +326,7 @@ export function entradaSaida(d, t, alturaObj) {
   }
   if (d.some !== undefined && t >= d.some) {
     const tipo = d.saida || 'encolhe';
-    const k = (t - d.some) / (tipo === 'icado' ? 1.1 : tipo === 'encolhe' ? 0.25 : 0.35);
+    const k = (t - d.some) / (tipo === 'corte' ? 1e-6 : tipo === 'icado' ? 1.1 : tipo === 'encolhe' ? 0.25 : 0.35);
     if (k >= 1) vis = false;
     else if (tipo === 'sobe') dy += k * k * 8;
     else if (tipo === 'icado') dy += k * k * Math.max(28, alturaObj * 3);

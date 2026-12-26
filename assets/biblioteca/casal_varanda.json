@@ -1,0 +1,228 @@
+{
+ "id": "casal_varanda",
+ "nome": "Varanda em L do pátio",
+ "categoria": "casas",
+ "descricao": "Telhadinho encostado nas paredes do pátio, com pilares de madeira",
+ "cores": {
+  "principal": "#b5482a"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    1.5,
+    0.1,
+    9.5
+   ],
+   "pos": [
+    0.5113,
+    2.4008,
+    2.75
+   ],
+   "cor": "$principal",
+   "giro": [
+    0,
+    0,
+    -10
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    5.45,
+    0.1,
+    1.5
+   ],
+   "pos": [
+    2.95,
+    2.4028,
+    -1.3387
+   ],
+   "cor": "$principal",
+   "giro": [
+    10,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.07,
+   "altura": 2.33,
+   "pos": [
+    1.15,
+    0,
+    -0.2
+   ],
+   "cor": "#8a5a33"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.07,
+   "altura": 2.33,
+   "pos": [
+    1.15,
+    0,
+    2.6
+   ],
+   "cor": "#8a5a33"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.07,
+   "altura": 2.33,
+   "pos": [
+    1.15,
+    0,
+    5.4
+   ],
+   "cor": "#8a5a33"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.07,
+   "altura": 2.33,
+   "pos": [
+    1.15,
+    0,
+    7.3
+   ],
+   "cor": "#8a5a33"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.07,
+   "altura": 2.33,
+   "pos": [
+    2.6,
+    0,
+    -0.7
+   ],
+   "cor": "#8a5a33"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.07,
+   "altura": 2.33,
+   "pos": [
+    4.2,
+    0,
+    -0.7
+   ],
+   "cor": "#8a5a33"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.07,
+   "altura": 2.33,
+   "pos": [
+    5.55,
+    0,
+    -0.7
+   ],
+   "cor": "#8a5a33"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     -0.1,
+     2.6,
+     -0.6
+    ],
+    [
+     -0.1,
+     2.6,
+     7.5
+    ]
+   ],
+   "raio": 0.018,
+   "cor": "#7f2f17"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     1.3,
+     2.6,
+     -2
+    ],
+    [
+     5.7,
+     2.6,
+     -2
+    ]
+   ],
+   "raio": 0.018,
+   "cor": "#7f2f17"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     0.35,
+     2.5208,
+     -0.6
+    ],
+    [
+     0.35,
+     2.5208,
+     7.5
+    ]
+   ],
+   "raio": 0.018,
+   "cor": "#7f2f17"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     1.3,
+     2.5208,
+     -1.55
+    ],
+    [
+     5.7,
+     2.5208,
+     -1.55
+    ]
+   ],
+   "raio": 0.018,
+   "cor": "#7f2f17"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     0.8,
+     2.4416,
+     -0.6
+    ],
+    [
+     0.8,
+     2.4416,
+     7.5
+    ]
+   ],
+   "raio": 0.018,
+   "cor": "#7f2f17"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     1.3,
+     2.4416,
+     -1.1
+    ],
+    [
+     5.7,
+     2.4416,
+     -1.1
+    ]
+   ],
+   "raio": 0.018,
+   "cor": "#7f2f17"
+  }
+ ]
+}

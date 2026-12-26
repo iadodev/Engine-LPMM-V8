@@ -1,0 +1,523 @@
+{
+ "id": "bandeja_frango",
+ "nome": "Bandeja de avião com frango",
+ "categoria": "objetos",
+ "descricao": "Bandeja de refeição de avião (44 × 30 cm): coxa de frango, arroz, salada, pão e suco",
+ "cores": {
+  "principal": "#d98a3d"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.44,
+    0.024,
+    0.3
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "#eceff1",
+   "arredondar": 0.01
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.44,
+    0.02,
+    0.012
+   ],
+   "pos": [
+    0,
+    0.02,
+    -0.145
+   ],
+   "cor": "#cfd8dc"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.44,
+    0.02,
+    0.012
+   ],
+   "pos": [
+    0,
+    0.02,
+    0.145
+   ],
+   "cor": "#cfd8dc"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.24,
+    0.03,
+    0.18
+   ],
+   "pos": [
+    -0.07,
+    0.02,
+    0.02
+   ],
+   "cor": "#ffffff",
+   "arredondar": 0.015
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.21,
+    0.006,
+    0.15
+   ],
+   "pos": [
+    -0.07,
+    0.049,
+    0.02
+   ],
+   "cor": "#f5f0e2"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.017,
+   "pos": [
+    -0.0943,
+    0.0788,
+    0.0537
+   ],
+   "cor": "#fffdf2",
+   "achatar": [
+    1,
+    0.7,
+    1.3
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.017,
+   "pos": [
+    -0.1467,
+    0.0737,
+    0.0781
+   ],
+   "cor": "#fffdf2",
+   "achatar": [
+    1,
+    0.7,
+    1.3
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.017,
+   "pos": [
+    -0.1431,
+    0.0672,
+    0.0755
+   ],
+   "cor": "#fffdf2",
+   "achatar": [
+    1,
+    0.7,
+    1.3
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.017,
+   "pos": [
+    -0.1292,
+    0.0764,
+    0.0506
+   ],
+   "cor": "#fffdf2",
+   "achatar": [
+    1,
+    0.7,
+    1.3
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.017,
+   "pos": [
+    -0.085,
+    0.0766,
+    0.0241
+   ],
+   "cor": "#fffdf2",
+   "achatar": [
+    1,
+    0.7,
+    1.3
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.017,
+   "pos": [
+    -0.1356,
+    0.0823,
+    0.0249
+   ],
+   "cor": "#fffdf2",
+   "achatar": [
+    1,
+    0.7,
+    1.3
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.017,
+   "pos": [
+    -0.122,
+    0.0707,
+    0.0403
+   ],
+   "cor": "#fffdf2",
+   "achatar": [
+    1,
+    0.7,
+    1.3
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.017,
+   "pos": [
+    -0.1493,
+    0.071,
+    0.0501
+   ],
+   "cor": "#fffdf2",
+   "achatar": [
+    1,
+    0.7,
+    1.3
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.017,
+   "pos": [
+    -0.0903,
+    0.0784,
+    0.0603
+   ],
+   "cor": "#fffdf2",
+   "achatar": [
+    1,
+    0.7,
+    1.3
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.017,
+   "pos": [
+    -0.1504,
+    0.0664,
+    0.0243
+   ],
+   "cor": "#fffdf2",
+   "achatar": [
+    1,
+    0.7,
+    1.3
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.017,
+   "pos": [
+    -0.1394,
+    0.0748,
+    0.0804
+   ],
+   "cor": "#fffdf2",
+   "achatar": [
+    1,
+    0.7,
+    1.3
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.017,
+   "pos": [
+    -0.1132,
+    0.0794,
+    0.0665
+   ],
+   "cor": "#fffdf2",
+   "achatar": [
+    1,
+    0.7,
+    1.3
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.017,
+   "pos": [
+    -0.0917,
+    0.0685,
+    0.0824
+   ],
+   "cor": "#fffdf2",
+   "achatar": [
+    1,
+    0.7,
+    1.3
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.017,
+   "pos": [
+    -0.1399,
+    0.0698,
+    0.0616
+   ],
+   "cor": "#fffdf2",
+   "achatar": [
+    1,
+    0.7,
+    1.3
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.02,
+   "pos": [
+    -0.02,
+    0.068,
+    0.07
+   ],
+   "cor": "#66bb6a",
+   "achatar": [
+    1,
+    0.6,
+    1
+   ],
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.02,
+   "pos": [
+    0.005,
+    0.068,
+    0.05
+   ],
+   "cor": "#43a047",
+   "achatar": [
+    1,
+    0.6,
+    1
+   ],
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.02,
+   "pos": [
+    -0.01,
+    0.068,
+    0.085
+   ],
+   "cor": "#e53935",
+   "achatar": [
+    1,
+    0.6,
+    1
+   ],
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.02,
+   "pos": [
+    0.02,
+    0.068,
+    0.075
+   ],
+   "cor": "#e53935",
+   "achatar": [
+    1,
+    0.6,
+    1
+   ],
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.02,
+   "pos": [
+    0,
+    0.068,
+    0.065
+   ],
+   "cor": "#ff9800",
+   "achatar": [
+    1,
+    0.6,
+    1
+   ],
+   "lados": 7
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.042,
+   "pos": [
+    -0.05,
+    0.085,
+    -0.03
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1.35,
+    0.8,
+    0.95
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.028,
+   "pos": [
+    0,
+    0.08,
+    -0.035
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.009,
+   "altura": 0.0465,
+   "pos": [
+    0.01,
+    0.082,
+    -0.035
+   ],
+   "cor": "#fff8e7",
+   "raioTopo": 0.008,
+   "giro": [
+    -12.6427,
+    10.628,
+    -80.0364
+   ]
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.013,
+   "pos": [
+    0.058,
+    0.09,
+    -0.046
+   ],
+   "cor": "#fff8e7"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.032,
+   "altura": 0.076,
+   "pos": [
+    0.15,
+    0.024,
+    -0.07
+   ],
+   "cor": "#ff9800",
+   "raioTopo": 0.037
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.038,
+   "altura": 0.015,
+   "pos": [
+    0.15,
+    0.1,
+    -0.07
+   ],
+   "cor": "#e1f5fe",
+   "raioTopo": 0.039
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.1,
+    0.035,
+    0.09
+   ],
+   "pos": [
+    0.14,
+    0.0225,
+    0.07
+   ],
+   "cor": "#fff59d",
+   "arredondar": 0.01
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.035,
+   "pos": [
+    0.14,
+    0.065,
+    0.07
+   ],
+   "cor": "#8d4e2a",
+   "achatar": [
+    1,
+    0.6,
+    1
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.012,
+    0.005,
+    0.15
+   ],
+   "pos": [
+    -0.205,
+    0.0275,
+    0.02
+   ],
+   "cor": "#b0bec5",
+   "metal": 0.6
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.026,
+    0.005,
+    0.04
+   ],
+   "pos": [
+    -0.205,
+    0.0275,
+    0.105
+   ],
+   "cor": "#b0bec5",
+   "metal": 0.6
+  }
+ ]
+}

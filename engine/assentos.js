@@ -35,6 +35,7 @@
 // ponta dos pés / pendurados quando o assento é alto demais), virado para a frente do lugar, andando junto com o objeto.
 // Dois personagens nunca dividem o mesmo lugar.
 
+import { rigFrame } from './v8/pickup.js';
 import * as THREE from 'three';
 import { makeScenery, definirVersaoCenario, versaoDoCenario, rng } from '../assets/scenery/kit.js';
 
@@ -67,7 +68,7 @@ const REGRAS = [
   [/^(mesa_jantar|mesa_bar_plastico|carteira)$/, { tipo: 'cadeira', bracos: 'table' }],
   [/^sofa/, { tipo: 'sofa' }],
   [/^(poltrona|cadeira_acompanhante)/, { tipo: 'poltrona', lugares: 1 }],
-  [/^cadeira_(dentista|praia)$/, { tipo: 'reclinada', lugares: 1, min: 0.2, max: 0.75 }],
+  [/^cadeira_praia$/, { tipo: 'reclinada', lugares: 1, min: 0.2, max: 0.4 }], // só o tecido: o braço fica a 0,44
   [/^cadeira_balanco$/, { tipo: 'cadeira', lugares: 1, mexe: 0 }],
   [/^cadeira_(rodas|escritorio|coleta)$/, { tipo: 'cadeira', lugares: 1 }],
   [/^cadeira/, { tipo: 'cadeira', lugares: 1 }],
@@ -78,11 +79,15 @@ const REGRAS = [
     return out;
   } }],
   [/^rede_descanso$/, { tipo: 'rede', pontos: [[0, 0, 0]], min: 0.3, max: 0.9, lugares: 1 }],
+  // V8: a prancha é a peça que mexe (mexem[0]); sem ela (V7) a gangorra continua sem lugar
+  [/^gangorra$/, { tipo: 'banco', fn: (g) => (g.userData.mexem ? [-1, 1].map((s) => ({ nome: `banco${(s + 3) / 2}`, pos: [s * 1.38, 0.62, 0], giro: -90 * s, pes: 0, borda: 0.2, joelho: 0.3, tipo: 'banco', mexe: 0, abre: 0.3, bracos: 'wheel' })) : []) }],
   [/^balanco$/, { tipo: 'banco', pontos: [[-0.75, 0, 0], [0.75, 0, 0]], min: 0.4, max: 0.7, mexePorLugar: true }],
   [/^arquibancada$/, { tipo: 'arquibancada', fn: lugaresArquibancada }],
 ];
 // assets em que dá para sentar (o teste confere que todos têm lugares)
-export const SENTAVEL = /^(cadeira|sofa|poltrona|banco$|banco_|banqueta|puff$|pufe$|vaso_sanitario$|cama(_madeira|_branco|_preto|_hospital)?$|carteira$|mesa_jantar$|mesa_bar_plastico$|ponto_onibus$|plataforma_trem$|arquibancada$|rede_descanso$|balanco$)/;
+const SENTAVEL_SEMPRE = /^(cadeira|sofa|poltrona|banco$|banco_|banqueta|puff$|pufe$|vaso_sanitario$|cama(_madeira|_branco|_preto|_hospital)?$|carteira$|mesa_jantar$|mesa_bar_plastico$|ponto_onibus$|plataforma_trem$|arquibancada$|rede_descanso$|balanco$)/;
+// a gangorra só ganha lugar no modelo da V8 (prancha que mexe)
+export const SENTAVEL = { test: (id) => SENTAVEL_SEMPRE.test(id) || (id === 'gangorra' && versaoDoCenario() >= 8) };
 const regraDe = (id) => REGRAS.find(([re]) => re.test(id || ''))?.[1] || null;
 
 // ---------------- geometria: superfícies viradas para cima ----------------
@@ -262,14 +267,15 @@ function lugaresArquibancada(g, p) {
 // ---------------- leitura (explícito, tabela ou detecção) ----------------
 const CACHE = new Map(); // id|params → lugares (local)
 const DOS_OBJETOS = new WeakMap();
-// lugares de um asset (modelo V7 montado fora da cena, só uma vez por id/params)
+// lugares de um asset (modelo montado fora da cena, só uma vez por versão, id e params). A V8 mede o modelo dela;
+// as versões antigas continuam medindo o da V7, para nenhum vídeo antigo mudar.
 export function assentosDoAsset(id, params = {}) {
-  const chave = `${id}|${JSON.stringify(params)}`;
+  const v0 = versaoDoCenario(); const v = v0 >= 8 ? 8 : 7;
+  const chave = `${v}|${id}|${JSON.stringify(params)}`;
   if (CACHE.has(chave)) return CACHE.get(chave);
   let r = [];
-  const v0 = versaoDoCenario();
   try {
-    definirVersaoCenario(7);
+    definirVersaoCenario(v);
     const g = makeScenery(id, params);
     r = lerAssentos(g, id, params);
   } catch { r = []; }
@@ -362,7 +368,7 @@ export function indiceDoLugar(lista, a) {
 // ---------------- postura: quadril, coxa e pés para um lugar (metros do personagem, escala 1) ----------------
 // A = altura da superfície acima do apoio dos pés; borda = do quadril (lugar) até a borda da frente.
 // Devolve { avanca (m para a frente do lugar), Dy (queda do quadril ao tornozelo), f (tornozelo à frente do quadril), ponta (rad) }
-export function planejarPostura(A, borda = 0.25, { joelho } = {}) {
+export function planejarPostura(A, borda = 0.25, { joelho, v8 } = {}) {
   const Hj = A + SOBRE_ASSENTO; // junta do quadril acima do chão
   const Dreq = Hj - PE; // queda até o tornozelo com o pé chato no chão
   if (joelho !== undefined) return { avanca: 0, Dy: Math.min(Dreq, COXA + CANELA - 0.02), f: joelho, ponta: 0 };
@@ -384,7 +390,7 @@ export function planejarPostura(A, borda = 0.25, { joelho } = {}) {
     if ((Dreq <= alcance + 0.045 && joelhoFora) || av >= maxAvanca) {
       const Dy = CANELA + COXA * Math.sin(t);
       const falta = Dreq - Dy; // > 0: pés não chegam ao chão → ponta dos pés (até ~6 cm), resto pendurado
-      return { avanca: av, Dy, f: COXA * Math.cos(t) + Math.max(0, Math.min(0.05, falta)) * 0.3, ponta: falta > 0.005 ? Math.min(55, (falta / 0.06) * 45) * DEG : 0 };
+      return { avanca: av, Dy, f: COXA * Math.cos(t) + Math.max(0, Math.min(0.05, falta)) * 0.3, ponta: falta > 0.005 ? (v8 ? 8 : Math.min(55, (falta / 0.06) * 45)) * DEG : 0 }; // V8: pé solto fica quase plano, sem bico
     }
   }
 }
@@ -547,7 +553,7 @@ export function prepararSentados(cena, fns) {
   function preparar(r) {
     const { ent, v, qual } = r;
     const s = ent.escala || 1; const ve = v.escala || 1;
-    r.post = qual.tipo === 'selim' || qual.tipo === 'chao' ? null : planejarPostura((qual.altura * ve) / s, ((qual.borda ?? 0.25) * ve) / s, { joelho: qual.joelho !== undefined ? (qual.joelho * ve) / s : undefined });
+    r.post = qual.tipo === 'selim' || qual.tipo === 'chao' ? null : planejarPostura((qual.altura * ve) / s, ((qual.borda ?? 0.25) * ve) / s, { joelho: qual.joelho !== undefined ? (qual.joelho * ve) / s : undefined, v8: cena.ctx.versao === 8 });
     const sh = Math.max(0.12, (qual.altura * ve) / s); // seatHeight do clip (metros do personagem)
     r.sh = sh;
     // camadas: os clips de sentar ganham a altura do lugar; de pé no trecho sentado vira a versão sentada
@@ -655,7 +661,7 @@ export function prepararSentados(cena, fns) {
       const hx = ch.joints.hips.position.x; const hz = ch.joints.hips.position.z;
       let x = P.x - (hx * Math.cos(yaw) + hz * Math.sin(yaw)) * s;
       let z = P.z - (-hx * Math.sin(yaw) + hz * Math.cos(yaw)) * s;
-      let y = qual.tipo === 'selim' ? Math.max(F.y, P.y - s * (hY - 0.045)) : Math.max(F.y, P.y + SOBRE_ASSENTO * s - s * hY);
+      let y = qual.tipo === 'selim' ? Math.max(F.y, P.y - s * (hY - 0.045)) : Math.max(qual.abre ? -Infinity : F.y, P.y + SOBRE_ASSENTO * s - s * hY); // prancha desce abaixo do quadril do clip: quem segura o pé no chão é a perna
       let ya = yaw;
       if (!r.inteiro && w < 1) {
         // levantando/sentando: sai da posição do trajeto (de pé na frente do lugar) e escorrega até o lugar
@@ -680,15 +686,39 @@ export function prepararSentados(cena, fns) {
         const pesLocal = (F.y - y) / s; // chão em relação à raiz
         const Dy = Math.min(post.Dy, hj.y - pesLocal - PE + 0.002); // o tornozelo não desce abaixo do chão
         for (const lado of ['L', 'R']) {
-          _T.set((lado === 'L' ? 0.115 : -0.115) + hj.x, hj.y - Dy, hj.z + post.f);
+          const abre = qual.abre ? (qual.abre * ve) / s : 0.115; // pernas por fora da prancha
+          _T.set((lado === 'L' ? abre : -abre) + hj.x, hj.y - Dy, hj.z + post.f);
           ikPerna(ch, lado, _T, w, post.ponta);
         }
+        if (cena.ctx.versao === 8 && soSentado(ent, t)) maosNasCoxas(ent, w);
       }
     }
   };
   atualizar.lista = lista;
   cena.sentadosV7 = lista;
   return atualizar;
+}
+
+// só o "sit" de mãos no colo mexendo nos braços: quem gesticula, come ou dirige fica com o clipe
+const soSentado = (ent, t) => ent.camadas.every((camada, i) => camada.every((seg) => t < (seg.start ?? -Infinity) || t > (seg.end ?? Infinity)
+  || (i === 0 ? seg.clip === 'sit' && (seg.params?.arms ?? 'lap') === 'lap' : seg.mask?.every((m) => ['head', 'face', 'chest', 'torso'].includes(m)))));
+// V8: palmas pousadas nas coxas, dedos para a frente (o clipe deixava os antebraços no ar, como quem dirige)
+function maosNasCoxas(ent, w) {
+  const { ch, holder } = ent; const J = ch.joints;
+  holder.updateWorldMatrix(true, true);
+  const { chain, point } = rigFrame(holder);
+  for (const [m, a] of [['L', 1], ['R', -1]]) {
+    const item = ch.config.held?.[m];
+    if (item && item !== 'none') continue;
+    const ossos = [J['arm' + m], J['forearm' + m], J['hand' + m]]; const antes = ossos.map((o) => o.quaternion.clone());
+    const alvo = point(J['leg' + m]).lerp(point(J['shin' + m]), 0.4); alvo.y += 0.1; // raio da coxa + meia mão
+    chain(...ossos, alvo, new THREE.Vector3(a * 0.8, -0.3, -0.7));
+    const mao = J['hand' + m];
+    mao.parent.updateWorldMatrix(true, false);
+    const giro = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, a * Math.PI / 2, 'ZYX'));
+    mao.quaternion.copy(mao.parent.getWorldQuaternion(new THREE.Quaternion()).invert()).multiply(holder.getWorldQuaternion(new THREE.Quaternion())).multiply(giro);
+    ossos.forEach((o, i) => o.quaternion.slerp(antes[i], 1 - w));
+  }
 }
 
 // lugar no mundo no instante t: quadril, chão debaixo dele, frente (onde a pessoa fica de pé antes de sentar) e giro

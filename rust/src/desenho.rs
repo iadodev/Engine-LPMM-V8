@@ -1219,8 +1219,15 @@ fn aces(cor: vec3<f32>) -> vec3<f32> {
 // inclusive p/ material toneMapped=false, que no JS tambem passa pelo
 // OutputPass. Na basica (sem composer) e direto: ACES se toneMapped,
 // sRGB, sem grade. pos_tela fica p/ nao mudar a chamada.
+// Teto do HDR: o alvo e Rgba16Float (maximo 65504). Um reflexo do sol em
+// superficie lisa passava disso, virava infinito e o borrao do bloom o
+// espalhava pela tela: um quadro preto isolado no video. 16000 deixa folga
+// para a soma do bloom; a comparacao tambem zera NaN.
+fn cor_finita(cor: vec3<f32>) -> vec3<f32> {
+    return select(vec3<f32>(0.0), min(cor, vec3<f32>(16000.0)), cor >= vec3<f32>(0.0));
+}
 fn saida_palco(cor_linear: vec3<f32>, tone_mapped: bool, pos_tela: vec2<f32>) -> vec3<f32> {
-    if (g.tela.w < 0.5) { return cor_linear; }
+    if (g.tela.w < 0.5) { return cor_finita(cor_linear); }
     var cor = cor_linear;
     if (tone_mapped) { cor = aces(cor); }
     return para_srgb(cor);
@@ -1472,7 +1479,7 @@ fn fs(s: Saida, @builtin(front_facing) frente: bool) -> @location(0) vec4<f32> {
                 let fator = smoothstep(g.nevoa_cor.w, max(g.nevoa_extra.x, g.nevoa_cor.w + 0.001), dist);
                 rgb = mix(rgb, g.nevoa_cor.rgb * a, fator);
             }
-            if (g.tela.w < 0.5) { return vec4<f32>(rgb, a); }
+            if (g.tela.w < 0.5) { return vec4<f32>(cor_finita(rgb), a); }
             // basica (saida direta): tom no valor nao multiplicado
             return vec4<f32>(saida_palco(rgb / max(a, 0.001), d.flags3.y > 0.5, s.clip.xy) * a, a);
         }

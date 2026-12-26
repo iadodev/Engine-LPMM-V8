@@ -1,0 +1,51 @@
+{
+ "id": "feixe_reflexo",
+ "nome": "Feixe de luz refletida",
+ "categoria": "objetos",
+ "descricao": "Feixe de luz dourada de 120 m em +Z, fino na origem e largo no fim",
+ "cores": {
+  "principal": "#fff3b0"
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.02,
+   "altura": 120,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "raioTopo": 1.5,
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "brilho": 1.8,
+   "opacidade": 0.34,
+   "lados": 14
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.008,
+   "altura": 120,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "#ffffff",
+   "raioTopo": 0.5,
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "brilho": 2,
+   "opacidade": 0.6,
+   "lados": 10
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "id": "cartao_video",
+ "nome": "Cartão de vídeo",
+ "categoria": "tecnologia",
+ "descricao": "Miniatura de vídeo de 0,92 × 0,62 m com botão de play (centro na origem), frente +Z",
+ "cores": {
+  "principal": "#1e88e5"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.92,
+    0.62,
+    0.06
+   ],
+   "pos": [
+    0,
+    -0.31,
+    0
+   ],
+   "cor": "#ffffff",
+   "arredondar": 0.02
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.84,
+    0.54,
+    0.008
+   ],
+   "pos": [
+    0,
+    -0.27,
+    0.034
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.13,
+   "altura": 0.01,
+   "pos": [
+    0,
+    0.05,
+    0.04
+   ],
+   "cor": "#ffffff",
+   "giro": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "extrusao",
+   "pontos": [
+    [
+     -0.045,
+     0.065
+    ],
+    [
+     0.075,
+     0
+    ],
+    [
+     -0.045,
+     -0.065
+    ]
+   ],
+   "profundidade": 0.01,
+   "pos": [
+    0,
+    0.05,
+    0.058
+   ],
+   "cor": "#e53935"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.76,
+    0.11,
+    0.006
+   ],
+   "pos": [
+    0,
+    -0.255,
+    0.042
+   ],
+   "cor": "#12263a"
+  }
+ ],
+ "variantes": {
+  "vermelho": {
+   "principal": "#e53935"
+  },
+  "verde": {
+   "principal": "#2e9a4c"
+  },
+  "roxo": {
+   "principal": "#8e24aa"
+  },
+  "laranja": {
+   "principal": "#ef6c00"
+  },
+  "turquesa": {
+   "principal": "#00897b"
+  }
+ }
+}

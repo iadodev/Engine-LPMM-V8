@@ -1,0 +1,25 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baía do Sol · Mundo Modelado</title>
+<style>
+body{margin:0;background:#0b1c28;color:#fbf6ea;font:15px system-ui}canvas{display:block;width:100vw;height:100dvh;touch-action:none}
+nav,aside{position:fixed;background:#102530ed;border:1px solid #3f525e;border-radius:14px;box-shadow:0 7px 30px #071e3140}
+nav{top:20px;left:22px;padding:18px;max-width:calc(100% - 82px)}h1{margin:4px 0 14px;font-size:22px;font-weight:600}
+small{font-size:10px;letter-spacing:.18em;color:#ffcc7f}select,button{border:1px solid #647b84;border-radius:8px;background:#193746;color:#fff;font:inherit;padding:9px;cursor:pointer}
+aside{bottom:18px;left:22px;right:22px;max-width:max-content;padding:12px 16px;font-size:13px}
+button{margin-left:6px}output{display:block;font-variant-numeric:tabular-nums;color:#bbd9e3;padding-top:8px}
+@media(max-width:560px){nav{top:10px;left:10px;padding:10px;max-width:calc(100% - 42px)}h1{font-size:17px}button,select{padding:6px}}
+nav{width:min(448px,calc(100% - 82px))}
+select{max-width:100%;margin-bottom:7px}nav.minimized{width:auto}
+#time{width:100%;accent-color:#f6be5f;margin:11px 0 3px;display:block}
+#clock{min-width:5em;display:inline-block;color:#ffda94;font-variant-numeric:tabular-nums}
+nav.minimized{padding:6px;border-radius:10px}
+nav.minimized > :not(#panel){display:none}
+nav.minimized #panel{margin:0}
+nav.minimized ~ aside{display:none}
+</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<canvas aria-label="Vista 3D de Baía do Sol"></canvas>
+<nav><small>MUNDO MODELADO　 /　 V8</small><h1>Baía do Sol</h1><select aria-label="Ponto de observação"></select><button id="pause">Pausar</button><button id="light">Entardecer</button><button id="panel" aria-expanded="true">Ocultar</button><div><input id="time" type="range" aria-label="Posição em segundos" min="0" max="50" step="0.01" value="0"><span id="clock">0 s</span><button id="replay">Voltar ao início</button></div><output>Preparando a cidade…</output></nav>
+<aside>Arraste para orbitar. Use a roda para aproximar e o botão direito para deslocar a câmera.</aside>
+<script type="module" src="cidade-v8.js"></script></html>

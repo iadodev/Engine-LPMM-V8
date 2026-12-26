@@ -168,6 +168,7 @@ export function criarEfeitos({ W, H, palco, canvas, fx, raiz }) {
       let ty = 0;
       let blur = 0;
       let rot = 0;
+      let folga = 0;
       for (const f of cena.def.efeitos || []) {
         const de = f.de ?? f.em;
         const ate = f.ate ?? (f.em !== undefined ? f.em + 0.6 : cena.def.fim);
@@ -176,11 +177,13 @@ export function criarEfeitos({ W, H, palco, canvas, fx, raiz }) {
         const rampa = smooth(clamp(Math.min((t - de) / 0.25, (ate - t) / 0.25), 0, 1));
         if (f.tipo === 'pretoebranco') { cinza = Math.max(cinza, rampa); zoom *= 1 + ((f.zoom ?? 1.12) - 1) * smooth(k); }
         else if (f.tipo === 'zoom') zoom *= 1 + ((f.para ?? 1.2) - 1) * smooth(k);
-        else if (f.tipo === 'tremor') { const a = (f.intensidade ?? 0.5) * 9 * u; tx += Math.sin(t * 61) * a; ty += Math.cos(t * 73) * a; }
+        else if (f.tipo === 'tremor') { const a = (f.intensidade ?? 0.5) * 9 * u; folga += Math.abs(a); tx += Math.sin(t * 61) * a; ty += Math.cos(t * 73) * a; }
         else if (f.tipo === 'congelar') { zoom *= 1 + 0.08 * CURVAS.freia(clamp((t - de) / 0.3, 0, 1)); cinza = Math.max(cinza, 0.35 * rampa); }
-        else if (f.tipo === 'explosao') { const kk = (t - de) / 0.6; const a = (1 - kk) * 22 * u; tx += Math.sin(t * 71) * a; ty += Math.cos(t * 83) * a; }
+        else if (f.tipo === 'explosao') { const kk = (t - de) / 0.6; const a = (1 - kk) * 22 * u; folga += Math.abs(a); tx += Math.sin(t * 71) * a; ty += Math.cos(t * 83) * a; }
         else if (f.tipo === 'rebobinar') cinza = Math.max(cinza, rampa); // a cor volta nos últimos 0,25 s
       }
+      // quem sacode também amplia o bastante para a borda preta nunca aparecer
+      if (folga) zoom = Math.max(zoom, 1 + 2 * folga / Math.min(W, H));
       // rebobinar: listras de fita correndo + "◀◀" piscando (o primeiro ativo manda)
       const rb = ativos(cena, t, 'rebobinar')[0];
       if (rb) {

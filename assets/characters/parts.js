@@ -28,9 +28,10 @@ function hairShell(parent, color, covered) {
 }
 
 // `hat`: tipo de chapéu em uso. Com chapéu o topo do cabelo some (senão atravessaria o chapéu).
-export function addHair(parent, style, color, hat = 'none') {
+// `curva` (V8): as barras retas de franja e lateral ficam de fora; acabamento_v8.js as desenha acompanhando a cabeça.
+export function addHair(parent, style, color, hat = 'none', curva = false) {
   if (!style || style === 'bald') return;
-  if (addHairV4(parent, style, color, hat)) return;
+  if (addHairV4(parent, style, color, hat, curva)) return;
   const covered = hat && hat !== 'none';
   const cy = H.cy;
 
@@ -40,7 +41,7 @@ export function addHair(parent, style, color, hat = 'none') {
       break;
     case 'fringe':
       hairShell(parent, color, covered);
-      if (!covered) {
+      if (!covered && !curva) {
         const s = headSurface(0, 0.37, 0.012);
         mesh(rbox(0.34, 0.05, 0.05, 0.02), color, { pos: s.pos, rot: [s.pitch, 0, 0], parent });
       }
@@ -76,7 +77,7 @@ export function addHair(parent, style, color, hat = 'none') {
       g.scale.set(H.rx * 1.06, H.ry * 1.06, H.rz * 1.06);
       parent.add(g);
       mesh(shell(1.35, 0.55, Math.PI, Math.PI), color, { parent: g });
-      for (const sx of [1, -1]) mesh(rbox(0.05, 0.14, 0.26, 0.02), color, { pos: [sx * 0.232, 0.25, -0.02], parent });
+      for (const sx of curva ? [] : [1, -1]) mesh(rbox(0.05, 0.14, 0.26, 0.02), color, { pos: [sx * 0.232, 0.25, -0.02], parent });
       break;
     }
     default:

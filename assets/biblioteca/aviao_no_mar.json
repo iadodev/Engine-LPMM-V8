@@ -1,4 +1,5 @@
 {
+ "ancoragem": {"origem": "referência da aeronave", "yMin": 0.12},
  "id": "aviao_no_mar",
  "nome": "Avião boiando com a porta aberta",
  "categoria": "transporte",

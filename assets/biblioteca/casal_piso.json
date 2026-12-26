@@ -1,0 +1,93 @@
+{
+ "id": "casal_piso",
+ "nome": "Piso da casa em L",
+ "categoria": "casas",
+ "descricao": "Contrapiso em L de 0,2 m com rodapé",
+ "cores": {
+  "principal": "#cfc8bb"
+ },
+ "pecas": [
+  {
+   "forma": "extrusao",
+   "pontos": [
+    [
+     -5.7,
+     7.5
+    ],
+    [
+     5.7,
+     7.5
+    ],
+    [
+     5.7,
+     2.1
+    ],
+    [
+     -0.3,
+     2.1
+    ],
+    [
+     -0.3,
+     -7.5
+    ],
+    [
+     -5.7,
+     -7.5
+    ]
+   ],
+   "profundidade": 0.2,
+   "pos": [
+    0,
+    0.1,
+    0
+   ],
+   "cor": "$principal",
+   "giro": [
+    -90,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "extrusao",
+   "pontos": [
+    [
+     -5.5,
+     7.3
+    ],
+    [
+     5.5,
+     7.3
+    ],
+    [
+     5.5,
+     2.3
+    ],
+    [
+     -0.5,
+     2.3
+    ],
+    [
+     -0.5,
+     -7.3
+    ],
+    [
+     -5.5,
+     -7.3
+    ]
+   ],
+   "profundidade": 0.02,
+   "pos": [
+    0,
+    0.205,
+    0
+   ],
+   "cor": "#e6d3b3",
+   "giro": [
+    -90,
+    0,
+    0
+   ]
+  }
+ ]
+}

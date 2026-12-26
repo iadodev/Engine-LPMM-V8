@@ -1,0 +1,741 @@
+{
+ "id": "pagode",
+ "nome": "Pagode japonês",
+ "categoria": "predios",
+ "descricao": "Pagode de cinco andares (9 × 18 m) com telhados curvos e ponta dourada; frente +Z",
+ "cores": {
+  "principal": "#d1382a"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    9,
+    0.8,
+    9
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "#cfc8ba"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    6.6,
+    2.2,
+    6.6
+   ],
+   "pos": [
+    0,
+    0.8,
+    0
+   ],
+   "cor": "#fbf6ea"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.13,
+   "altura": 2.2,
+   "pos": [
+    -3.3,
+    0.8,
+    3.3
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 4,
+    "passo": [
+     2.1999999999999997,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.716,
+    1.7,
+    0.06
+   ],
+   "pos": [
+    0,
+    0.9,
+    3.32
+   ],
+   "cor": "#6d3b22"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    7.5,
+    0.12,
+    0.1
+   ],
+   "pos": [
+    0,
+    1.04,
+    3.65
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 6.468,
+   "raioTopo": 3.432,
+   "altura": 0.9,
+   "pos": [
+    0,
+    3,
+    0
+   ],
+   "cor": "#37474f",
+   "lados": 4,
+   "giro": [
+    0,
+    45,
+    0
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    9.24,
+    0.12,
+    9.24
+   ],
+   "pos": [
+    0,
+    2.96,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "cone",
+   "raio": 0.16,
+   "altura": 0.8877,
+   "pos": [
+    -4.488,
+    3.02,
+    4.488
+   ],
+   "cor": "#37474f",
+   "giro": [
+    37.6722,
+    13.2753,
+    37.6722
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "cone",
+   "raio": 0.16,
+   "altura": 0.8877,
+   "pos": [
+    4.488,
+    3.02,
+    4.488
+   ],
+   "cor": "#37474f",
+   "giro": [
+    37.6722,
+    -13.2753,
+    -37.6722
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    5.8,
+    2.2,
+    5.8
+   ],
+   "pos": [
+    0,
+    3.75,
+    0
+   ],
+   "cor": "#f7efe0"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.13,
+   "altura": 2.2,
+   "pos": [
+    -2.9,
+    3.75,
+    2.9
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 4,
+    "passo": [
+     1.9333333333333333,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.508,
+    1.7,
+    0.06
+   ],
+   "pos": [
+    0,
+    3.85,
+    2.92
+   ],
+   "cor": "#6d3b22"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    6.7,
+    0.12,
+    0.1
+   ],
+   "pos": [
+    0,
+    3.99,
+    3.25
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 5.684,
+   "raioTopo": 3.016,
+   "altura": 0.9,
+   "pos": [
+    0,
+    5.95,
+    0
+   ],
+   "cor": "#37474f",
+   "lados": 4,
+   "giro": [
+    0,
+    45,
+    0
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    8.12,
+    0.12,
+    8.12
+   ],
+   "pos": [
+    0,
+    5.91,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "cone",
+   "raio": 0.16,
+   "altura": 0.813,
+   "pos": [
+    -3.944,
+    5.97,
+    3.944
+   ],
+   "cor": "#37474f",
+   "giro": [
+    35.6671,
+    11.8179,
+    35.6671
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "cone",
+   "raio": 0.16,
+   "altura": 0.813,
+   "pos": [
+    3.944,
+    5.97,
+    3.944
+   ],
+   "cor": "#37474f",
+   "giro": [
+    35.6671,
+    -11.8179,
+    -35.6671
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    5,
+    2.2,
+    5
+   ],
+   "pos": [
+    0,
+    6.7,
+    0
+   ],
+   "cor": "#fbf6ea"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.13,
+   "altura": 2.2,
+   "pos": [
+    -2.5,
+    6.7,
+    2.5
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 4,
+    "passo": [
+     1.6666666666666667,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.3,
+    1.7,
+    0.06
+   ],
+   "pos": [
+    0,
+    6.8,
+    2.52
+   ],
+   "cor": "#6d3b22"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    5.9,
+    0.12,
+    0.1
+   ],
+   "pos": [
+    0,
+    6.94,
+    2.85
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 4.9,
+   "raioTopo": 2.6,
+   "altura": 0.9,
+   "pos": [
+    0,
+    8.9,
+    0
+   ],
+   "cor": "#37474f",
+   "lados": 4,
+   "giro": [
+    0,
+    45,
+    0
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    7,
+    0.12,
+    7
+   ],
+   "pos": [
+    0,
+    8.86,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "cone",
+   "raio": 0.16,
+   "altura": 0.7419,
+   "pos": [
+    -3.4,
+    8.92,
+    3.4
+   ],
+   "cor": "#37474f",
+   "giro": [
+    33.2137,
+    10.1661,
+    33.2137
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "cone",
+   "raio": 0.16,
+   "altura": 0.7419,
+   "pos": [
+    3.4,
+    8.92,
+    3.4
+   ],
+   "cor": "#37474f",
+   "giro": [
+    33.2137,
+    -10.1661,
+    -33.2137
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    4.2,
+    2.2,
+    4.2
+   ],
+   "pos": [
+    0,
+    9.65,
+    0
+   ],
+   "cor": "#f7efe0"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.13,
+   "altura": 2.2,
+   "pos": [
+    -2.1,
+    9.65,
+    2.1
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 4,
+    "passo": [
+     1.3999999999999997,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.092,
+    1.7,
+    0.06
+   ],
+   "pos": [
+    0,
+    9.75,
+    2.12
+   ],
+   "cor": "#6d3b22"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    5.1,
+    0.12,
+    0.1
+   ],
+   "pos": [
+    0,
+    9.89,
+    2.45
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 4.116,
+   "raioTopo": 2.184,
+   "altura": 0.9,
+   "pos": [
+    0,
+    11.85,
+    0
+   ],
+   "cor": "#37474f",
+   "lados": 4,
+   "giro": [
+    0,
+    45,
+    0
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    5.88,
+    0.12,
+    5.88
+   ],
+   "pos": [
+    0,
+    11.81,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "cone",
+   "raio": 0.16,
+   "altura": 0.6754,
+   "pos": [
+    -2.856,
+    11.87,
+    2.856
+   ],
+   "cor": "#37474f",
+   "giro": [
+    30.1826,
+    8.3179,
+    30.1826
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "cone",
+   "raio": 0.16,
+   "altura": 0.6754,
+   "pos": [
+    2.856,
+    11.87,
+    2.856
+   ],
+   "cor": "#37474f",
+   "giro": [
+    30.1826,
+    -8.3179,
+    -30.1826
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    3.4,
+    2.2,
+    3.4
+   ],
+   "pos": [
+    0,
+    12.6,
+    0
+   ],
+   "cor": "#fbf6ea"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.13,
+   "altura": 2.2,
+   "pos": [
+    -1.7,
+    12.6,
+    1.7
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 4,
+    "passo": [
+     1.133333333333333,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.884,
+    1.7,
+    0.06
+   ],
+   "pos": [
+    0,
+    12.7,
+    1.72
+   ],
+   "cor": "#6d3b22"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    4.3,
+    0.12,
+    0.1
+   ],
+   "pos": [
+    0,
+    12.84,
+    2.05
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 3.332,
+   "raioTopo": 1.768,
+   "altura": 0.9,
+   "pos": [
+    0,
+    14.8,
+    0
+   ],
+   "cor": "#37474f",
+   "lados": 4,
+   "giro": [
+    0,
+    45,
+    0
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    4.76,
+    0.12,
+    4.76
+   ],
+   "pos": [
+    0,
+    14.76,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "cone",
+   "raio": 0.16,
+   "altura": 0.6151,
+   "pos": [
+    -2.312,
+    14.82,
+    2.312
+   ],
+   "cor": "#37474f",
+   "giro": [
+    26.4159,
+    6.3055,
+    26.4159
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "cone",
+   "raio": 0.16,
+   "altura": 0.6151,
+   "pos": [
+    2.312,
+    14.82,
+    2.312
+   ],
+   "cor": "#37474f",
+   "giro": [
+    26.4159,
+    -6.3055,
+    -26.4159
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.1,
+   "altura": 3.2,
+   "pos": [
+    0,
+    15.55,
+    0
+   ],
+   "cor": "#e0b84c",
+   "raioTopo": 0.05,
+   "metal": 0.5
+  },
+  {
+   "forma": "toro",
+   "raio": 0.26,
+   "espessura": 0.05,
+   "pos": [
+    0,
+    16.15,
+    0
+   ],
+   "cor": "#e0b84c",
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "metal": 0.5
+  },
+  {
+   "forma": "toro",
+   "raio": 0.26,
+   "espessura": 0.05,
+   "pos": [
+    0,
+    16.65,
+    0
+   ],
+   "cor": "#e0b84c",
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "metal": 0.5
+  },
+  {
+   "forma": "toro",
+   "raio": 0.26,
+   "espessura": 0.05,
+   "pos": [
+    0,
+    17.15,
+    0
+   ],
+   "cor": "#e0b84c",
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "metal": 0.5
+  },
+  {
+   "forma": "toro",
+   "raio": 0.26,
+   "espessura": 0.05,
+   "pos": [
+    0,
+    17.65,
+    0
+   ],
+   "cor": "#e0b84c",
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "metal": 0.5
+  }
+ ]
+}

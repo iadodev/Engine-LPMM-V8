@@ -1,0 +1,82 @@
+{
+ "id": "xb_selo_falso",
+ "nome": "Selo falsificado",
+ "categoria": "tecnologia",
+ "descricao": "Rodela de papel torta de 60 cm com rabisco vermelho (frente +Z, centro em y=0,3)",
+ "cores": {
+  "principal": "#2e9e4f"
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.3,
+   "altura": 0.03,
+   "pos": [
+    0,
+    0.3,
+    0
+   ],
+   "cor": "#f2ead2",
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "lados": 16
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     -0.19,
+     0.27,
+     0.06
+    ],
+    [
+     -0.09,
+     0.4,
+     0.06
+    ],
+    [
+     -0.03,
+     0.2,
+     0.06
+    ],
+    [
+     0.06,
+     0.39,
+     0.06
+    ],
+    [
+     0.11,
+     0.22,
+     0.06
+    ],
+    [
+     0.2,
+     0.33,
+     0.06
+    ]
+   ],
+   "raio": 0.022,
+   "cor": "#d9372c"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     -0.14,
+     0.17,
+     0.06
+    ],
+    [
+     0.16,
+     0.12,
+     0.06
+    ]
+   ],
+   "raio": 0.016,
+   "cor": "#d9372c"
+  }
+ ]
+}

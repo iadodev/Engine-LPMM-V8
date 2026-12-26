@@ -4,6 +4,22 @@
 // palavras pintadas como número; "um/uma" ficam de fora porque quase sempre são artigo
 export const NUMERO = /^(\d[\d.,]*%?|zero|dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|treze|catorze|quatorze|quinze|dezesseis|dezessete|dezoito|dezenove|vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa|cem|cento|duzentos|trezentos|quinhentos|mil|milhão|milhões|bilhão|bilhões|metade|dobro|triplo)$/i;
 
+// V8: regras de leitura no celular, as mesmas no motor JS e na camada 2D do Rust.
+const luz = (hex) => {
+  const h = hex.length === 4 ? hex.replace(/[^#]/g, '$&$&') : hex;
+  const [r, g, b] = [1, 3, 5].map((i) => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+export const contraste = (a, b) => { const [x, y] = [luz(a), luz(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+const HEX = /^#([0-9a-f]{3}){1,2}$/i;
+// Letra escura pedida pelo storyboard ganha contorno claro: preto em volta de azul-marinho some.
+export function contornoLegivel(cor, contorno) {
+  if (!HEX.test(cor) || !HEX.test(contorno) || contraste(cor, contorno) >= 4.5) return contorno;
+  return contraste(cor, '#000') >= 4.5 ? '#000' : '#fff';
+}
+// Vídeo sem voz: o texto escrito à mão fica o bastante para ser lido (sem passar do fim da cena).
+export const fimLegivel = (texto, de, ate, fimCena) => Math.max(ate, Math.min(fimCena, de + 0.45 + 0.25 * String(texto).trim().split(/\s+/).length));
+
 export function criarLegendas(container, palavras, cfg = {}) {
   const porBloco = cfg.palavrasPorBloco ?? 1; // padrão: uma palavra por vez, como nos Shorts de referência
   const maiusculas = cfg.maiusculas ?? false; // padrão: frase normal, como nos Shorts de referência
@@ -41,6 +57,7 @@ export function criarLegendas(container, palavras, cfg = {}) {
 
   let blocoAtual = -2;
   let spans = [];
+  const v8 = document.documentElement?.classList.contains('v8');
 
   function mostrar(i) {
     container.textContent = '';
@@ -51,8 +68,14 @@ export function criarLegendas(container, palavras, cfg = {}) {
       if (c) { s.classList.add('chave'); s.style.setProperty('--cor-chave', c); }
       container.appendChild(s);
       container.appendChild(document.createTextNode(' '));
+      if (v8 && c && contornoLegivel(c, '#000') !== '#000') s.style.webkitTextStrokeColor = contornoLegivel(c, '#000');
       return s;
     });
+    // palavra maior que a faixa: a fonte diminui em vez de cortar na borda
+    if (v8) {
+      container.style.fontSize = '';
+      if (container.scrollWidth > container.clientWidth) container.style.fontSize = `${parseFloat(getComputedStyle(container).fontSize) * container.clientWidth / container.scrollWidth}px`;
+    }
   }
 
   return {

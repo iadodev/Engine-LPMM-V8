@@ -1,2 +1,4 @@
 # build do Rust (cargo): só binários e gerados, não é código do kit
 rust/target/
+# cofre do Obsidian: recebe o grafo, não pode entrar nele
+memoria/

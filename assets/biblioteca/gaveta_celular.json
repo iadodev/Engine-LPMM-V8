@@ -1,0 +1,249 @@
+{
+ "id": "gaveta_celular",
+ "nome": "Criado-mudo com a gaveta aberta",
+ "categoria": "interior",
+ "descricao": "Criado-mudo (0,5 × 0,55 × 0,4 m) com a gaveta de cima aberta para +Z, cheia de cabos, pilhas e um lugar vazio para o celular (em y=0,42, z=0,36)",
+ "cores": {
+  "principal": "#a9713f"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.5,
+    0.54,
+    0.4
+   ],
+   "pos": [
+    0,
+    0,
+    -0.02
+   ],
+   "cor": "$principal",
+   "arredondar": 0.01
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.54,
+    0.03,
+    0.44
+   ],
+   "pos": [
+    0,
+    0.54,
+    -0.02
+   ],
+   "cor": "#c48b55"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.44,
+    0.2,
+    0.02
+   ],
+   "pos": [
+    0,
+    0.05,
+    0.185
+   ],
+   "cor": "#c48b55"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.018,
+   "pos": [
+    0,
+    0.15,
+    0.205
+   ],
+   "cor": "#e0b84c",
+   "metal": 0.5
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.44,
+    0.02,
+    0.36
+   ],
+   "pos": [
+    0,
+    0.35,
+    0.34
+   ],
+   "cor": "#e0b988"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.012,
+    0.12,
+    0.36
+   ],
+   "pos": [
+    -0.215,
+    0.36,
+    0.34
+   ],
+   "cor": "#c48b55",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.43,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.46,
+    0.15,
+    0.02
+   ],
+   "pos": [
+    0,
+    0.345,
+    0.525
+   ],
+   "cor": "#c48b55"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.018,
+   "pos": [
+    0,
+    0.42,
+    0.545
+   ],
+   "cor": "#e0b84c",
+   "metal": 0.5
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     -0.17,
+     0.38,
+     0.25
+    ],
+    [
+     -0.1,
+     0.385,
+     0.2
+    ],
+    [
+     -0.12,
+     0.39,
+     0.3
+    ],
+    [
+     -0.18,
+     0.385,
+     0.34
+    ],
+    [
+     -0.1,
+     0.39,
+     0.4
+    ]
+   ],
+   "raio": 0.006,
+   "cor": "#263238",
+   "lados": 6
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     0.16,
+     0.38,
+     0.22
+    ],
+    [
+     0.1,
+     0.385,
+     0.26
+    ],
+    [
+     0.17,
+     0.39,
+     0.32
+    ],
+    [
+     0.11,
+     0.385,
+     0.4
+    ]
+   ],
+   "raio": 0.006,
+   "cor": "#eceff1",
+   "lados": 6
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.009,
+   "altura": 0.05,
+   "pos": [
+    0.14,
+    0.385,
+    0.46
+   ],
+   "cor": "#43a047",
+   "giro": [
+    0,
+    0,
+    -90
+   ],
+   "metal": 0.3
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.009,
+   "altura": 0.05,
+   "pos": [
+    0.13,
+    0.385,
+    0.485
+   ],
+   "cor": "#e53935",
+   "giro": [
+    0,
+    0,
+    -90
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.1,
+    0.012,
+    0.07
+   ],
+   "pos": [
+    -0.14,
+    0.372,
+    0.46
+   ],
+   "cor": "#90caf9"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.05,
+    0.03,
+    0.05
+   ],
+   "pos": [
+    0.17,
+    0.375,
+    0.4
+   ],
+   "cor": "#ffffff",
+   "arredondar": 0.008
+  }
+ ]
+}

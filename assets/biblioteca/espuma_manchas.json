@@ -1,0 +1,326 @@
+{
+ "id": "espuma_manchas",
+ "nome": "Manchas de espuma",
+ "categoria": "natureza",
+ "descricao": "Manchas rasas e irregulares de espuma (1,8 m) para o rastro de barco ou jangada",
+ "cores": {
+  "principal": "#f4fcff"
+ },
+ "pecas": [
+  {
+   "forma": "esfera",
+   "raio": 0.1069,
+   "pos": [
+    0.0963,
+    0.01,
+    -0.3906
+   ],
+   "cor": "#bfe6f5",
+   "achatar": [
+    1.3039,
+    0.09,
+    0.9557
+   ],
+   "giro": [
+    0,
+    118,
+    0
+   ],
+   "lados": 9
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.2565,
+   "pos": [
+    -0.6029,
+    0.01,
+    -0.5272
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1.0489,
+    0.09,
+    0.7464
+   ],
+   "giro": [
+    0,
+    116,
+    0
+   ],
+   "lados": 9
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.3319,
+   "pos": [
+    0.2248,
+    0.01,
+    0.5691
+   ],
+   "cor": "$principal",
+   "achatar": [
+    0.8128,
+    0.09,
+    0.7091
+   ],
+   "giro": [
+    0,
+    58,
+    0
+   ],
+   "lados": 9
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1811,
+   "pos": [
+    -0.5898,
+    0.01,
+    -0.1821
+   ],
+   "cor": "$principal",
+   "achatar": [
+    0.89,
+    0.09,
+    0.7363
+   ],
+   "giro": [
+    0,
+    162,
+    0
+   ],
+   "lados": 9
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.2697,
+   "pos": [
+    -0.1845,
+    0.01,
+    -0.2439
+   ],
+   "cor": "#bfe6f5",
+   "achatar": [
+    0.8497,
+    0.09,
+    0.9323
+   ],
+   "giro": [
+    0,
+    136,
+    0
+   ],
+   "lados": 9
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1196,
+   "pos": [
+    0.3123,
+    0.01,
+    -0.1836
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1.146,
+    0.09,
+    0.9631
+   ],
+   "giro": [
+    0,
+    39,
+    0
+   ],
+   "lados": 9
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.284,
+   "pos": [
+    0.3685,
+    0.01,
+    0.5586
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1.2674,
+    0.09,
+    0.9718
+   ],
+   "giro": [
+    0,
+    158,
+    0
+   ],
+   "lados": 9
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.2544,
+   "pos": [
+    0.3238,
+    0.01,
+    -0.2131
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1.4793,
+    0.09,
+    0.9499
+   ],
+   "giro": [
+    0,
+    58,
+    0
+   ],
+   "lados": 9
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1601,
+   "pos": [
+    -0.3701,
+    0.01,
+    -0.3117
+   ],
+   "cor": "#bfe6f5",
+   "achatar": [
+    0.8117,
+    0.09,
+    0.5334
+   ],
+   "giro": [
+    0,
+    168,
+    0
+   ],
+   "lados": 9
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.3178,
+   "pos": [
+    0.158,
+    0.01,
+    0.4016
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1.1931,
+    0.09,
+    0.5642
+   ],
+   "giro": [
+    0,
+    36,
+    0
+   ],
+   "lados": 9
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1782,
+   "pos": [
+    -0.238,
+    0.01,
+    0.3309
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1.4187,
+    0.09,
+    0.7183
+   ],
+   "giro": [
+    0,
+    83,
+    0
+   ],
+   "lados": 9
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.3295,
+   "pos": [
+    -0.3836,
+    0.01,
+    0.4027
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1.1222,
+    0.09,
+    0.7498
+   ],
+   "giro": [
+    0,
+    44,
+    0
+   ],
+   "lados": 9
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1779,
+   "pos": [
+    -0.1854,
+    0.01,
+    -0.0027
+   ],
+   "cor": "#bfe6f5",
+   "achatar": [
+    1.08,
+    0.09,
+    0.7681
+   ],
+   "giro": [
+    0,
+    79,
+    0
+   ],
+   "lados": 9
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.2879,
+   "pos": [
+    -0.5293,
+    0.01,
+    -0.5139
+   ],
+   "cor": "$principal",
+   "achatar": [
+    0.8603,
+    0.09,
+    0.7364
+   ],
+   "giro": [
+    0,
+    103,
+    0
+   ],
+   "lados": 9
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.1444,
+   "pos": [
+    -0.5387,
+    0.01,
+    0.5203
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1.3301,
+    0.09,
+    0.762
+   ],
+   "giro": [
+    0,
+    51,
+    0
+   ],
+   "lados": 9
+  }
+ ]
+}

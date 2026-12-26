@@ -56,7 +56,7 @@ export function conferirObjetoNovo(d) {
     if (['cilindro', 'cone'].includes(p.forma) && !(num(p.altura) && p.altura > 0)) e.push(`${P}: "altura" deve ser maior que 0`);
     if (p.forma === 'tubo' && !(Array.isArray(p.pontos) && p.pontos.length >= 2 && p.pontos.every((q) => vec(q, 3)))) e.push(`${P}: "pontos" do tubo: lista de [x, y, z] (mínimo 2)`);
     if (p.cor !== undefined && !(typeof p.cor === 'string' && (/^#[0-9a-f]{3,8}$/i.test(p.cor) || /^\$\w+$/.test(p.cor)))) e.push(`${P}: "cor" deve ser "#rrggbb" ou "$principal"`);
-    if (p.repetir !== undefined && !(Number.isInteger(p.repetir?.n) && p.repetir.n >= 1 && p.repetir.n <= 40)) e.push(`${P}: "repetir.n" deve ser um inteiro de 1 a 40`);
+    if (p.repetir !== undefined && !(Number.isInteger(p.repetir?.n) && p.repetir.n >= 1)) e.push(`${P}: "repetir.n" deve ser um inteiro a partir de 1`); // sem teto fixo: quem limita é o custo da malha, abaixo
   });
   if(custo>350000)e.push(d.id+': custo de malha acima do orçamento. Reduza repetições, lados ou subdivida o objeto.');
   return e;
@@ -236,10 +236,18 @@ export function registrarObjetoNovo(d, origem = 'video') {
     category: d.categoria || 'objetos',
     label: d.nome || d.id,
     description: `${d.descricao || d.nome || d.id} (objeto criado para um vídeo, guardado na biblioteca)`,
-    params: Object.fromEntries(Object.entries(cores).map(([k, v]) => [k, [v, `cor ${k}`]])),
+    params: {baseNoChao:[false,'alinhar a parte mais baixa ao piso sem alterar o arquivo'],...Object.fromEntries(Object.entries(cores).map(([k, v]) => [k, [v, `cor ${k}`]]))},
     variants: d.variantes || {},
     objetoNovo: { origem, definicao: d },
-    make(g, p) { montarObjetoNovo(g, d, p); if (versaoDoCenario() >= 7) desempatar(g); }, // V7.2: sem faces coplanares piscando
+    make(g, p) {
+      montarObjetoNovo(g, d, p)
+      if (versaoDoCenario() >= 7) desempatar(g)
+      if (p.baseNoChao === true) {
+        const y = new THREE.Box3().setFromObject(g, true).min.y
+        if (!Number.isFinite(y)) throw Error(d.id + ' sem base mensurável')
+        for (const child of g.children) child.position.y -= y
+      }
+    },
   });
   return true;
 }

@@ -1,0 +1,997 @@
+{
+ "id": "chao_rachado",
+ "nome": "Chão rachado",
+ "categoria": "natureza",
+ "descricao": "Placa de 9,6 × 6,6 m de terra seca rachada em torrões",
+ "cores": {
+  "principal": "#b98a5e"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    9.6,
+    0.04,
+    6.6
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "#5b3520"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.613,
+   "raioTopo": 0.501,
+   "altura": 0.106,
+   "lados": 5,
+   "pos": [
+    -4.377,
+    0.03,
+    -2.752
+   ],
+   "giro": [
+    0,
+    45,
+    0
+   ],
+   "cor": "#ad7e54"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.567,
+   "raioTopo": 0.504,
+   "altura": 0.134,
+   "lados": 5,
+   "pos": [
+    -3.959,
+    0.03,
+    -1.696
+   ],
+   "giro": [
+    0,
+    40,
+    0
+   ],
+   "cor": "#b98a5e"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.567,
+   "raioTopo": 0.491,
+   "altura": 0.136,
+   "lados": 5,
+   "pos": [
+    -4.44,
+    0.03,
+    -0.501
+   ],
+   "giro": [
+    0,
+    57,
+    0
+   ],
+   "cor": "#ad7e54"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.616,
+   "raioTopo": 0.506,
+   "altura": 0.126,
+   "lados": 5,
+   "pos": [
+    -3.889,
+    0.03,
+    0.561
+   ],
+   "giro": [
+    0,
+    50,
+    0
+   ],
+   "cor": "#b98a5e"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.531,
+   "raioTopo": 0.501,
+   "altura": 0.093,
+   "lados": 6,
+   "pos": [
+    -4.384,
+    0.03,
+    1.564
+   ],
+   "giro": [
+    0,
+    37,
+    0
+   ],
+   "cor": "#ad7e54"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.564,
+   "raioTopo": 0.467,
+   "altura": 0.145,
+   "lados": 6,
+   "pos": [
+    -3.88,
+    0.03,
+    2.778
+   ],
+   "giro": [
+    0,
+    26,
+    0
+   ],
+   "cor": "#c79a6c"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.605,
+   "raioTopo": 0.531,
+   "altura": 0.111,
+   "lados": 6,
+   "pos": [
+    -3.38,
+    0.03,
+    -2.681
+   ],
+   "giro": [
+    0,
+    37,
+    0
+   ],
+   "cor": "#b98a5e"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.537,
+   "raioTopo": 0.472,
+   "altura": 0.123,
+   "lados": 6,
+   "pos": [
+    -2.951,
+    0.03,
+    -1.648
+   ],
+   "giro": [
+    0,
+    20,
+    0
+   ],
+   "cor": "#c79a6c"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.523,
+   "raioTopo": 0.534,
+   "altura": 0.099,
+   "lados": 6,
+   "pos": [
+    -3.363,
+    0.03,
+    -0.542
+   ],
+   "giro": [
+    0,
+    1,
+    0
+   ],
+   "cor": "#c79a6c"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.595,
+   "raioTopo": 0.509,
+   "altura": 0.119,
+   "lados": 6,
+   "pos": [
+    -2.867,
+    0.03,
+    0.503
+   ],
+   "giro": [
+    0,
+    58,
+    0
+   ],
+   "cor": "#c79a6c"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.592,
+   "raioTopo": 0.539,
+   "altura": 0.097,
+   "lados": 6,
+   "pos": [
+    -3.327,
+    0.03,
+    1.681
+   ],
+   "giro": [
+    0,
+    69,
+    0
+   ],
+   "cor": "#b98a5e"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.593,
+   "raioTopo": 0.53,
+   "altura": 0.144,
+   "lados": 6,
+   "pos": [
+    -2.91,
+    0.03,
+    2.675
+   ],
+   "giro": [
+    0,
+    14,
+    0
+   ],
+   "cor": "#b98a5e"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.522,
+   "raioTopo": 0.475,
+   "altura": 0.124,
+   "lados": 5,
+   "pos": [
+    -2.339,
+    0.03,
+    -2.688
+   ],
+   "giro": [
+    0,
+    31,
+    0
+   ],
+   "cor": "#c79a6c"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.596,
+   "raioTopo": 0.47,
+   "altura": 0.146,
+   "lados": 5,
+   "pos": [
+    -1.852,
+    0.03,
+    -1.542
+   ],
+   "giro": [
+    0,
+    5,
+    0
+   ],
+   "cor": "#ad7e54"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.551,
+   "raioTopo": 0.483,
+   "altura": 0.134,
+   "lados": 5,
+   "pos": [
+    -2.342,
+    0.03,
+    -0.476
+   ],
+   "giro": [
+    0,
+    66,
+    0
+   ],
+   "cor": "#c79a6c"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.599,
+   "raioTopo": 0.516,
+   "altura": 0.124,
+   "lados": 5,
+   "pos": [
+    -1.912,
+    0.03,
+    0.506
+   ],
+   "giro": [
+    0,
+    34,
+    0
+   ],
+   "cor": "#c79a6c"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.557,
+   "raioTopo": 0.514,
+   "altura": 0.126,
+   "lados": 5,
+   "pos": [
+    -2.397,
+    0.03,
+    1.691
+   ],
+   "giro": [
+    0,
+    58,
+    0
+   ],
+   "cor": "#c79a6c"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.55,
+   "raioTopo": 0.48,
+   "altura": 0.149,
+   "lados": 5,
+   "pos": [
+    -1.839,
+    0.03,
+    2.747
+   ],
+   "giro": [
+    0,
+    53,
+    0
+   ],
+   "cor": "#b98a5e"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.535,
+   "raioTopo": 0.481,
+   "altura": 0.111,
+   "lados": 6,
+   "pos": [
+    -1.265,
+    0.03,
+    -2.692
+   ],
+   "giro": [
+    0,
+    63,
+    0
+   ],
+   "cor": "#c79a6c"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.548,
+   "raioTopo": 0.475,
+   "altura": 0.093,
+   "lados": 5,
+   "pos": [
+    -0.777,
+    0.03,
+    -1.548
+   ],
+   "giro": [
+    0,
+    64,
+    0
+   ],
+   "cor": "#b98a5e"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.57,
+   "raioTopo": 0.515,
+   "altura": 0.134,
+   "lados": 5,
+   "pos": [
+    -1.229,
+    0.03,
+    -0.585
+   ],
+   "giro": [
+    0,
+    19,
+    0
+   ],
+   "cor": "#ad7e54"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.552,
+   "raioTopo": 0.48,
+   "altura": 0.119,
+   "lados": 6,
+   "pos": [
+    -0.739,
+    0.03,
+    0.471
+   ],
+   "giro": [
+    0,
+    22,
+    0
+   ],
+   "cor": "#ad7e54"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.55,
+   "raioTopo": 0.484,
+   "altura": 0.13,
+   "lados": 6,
+   "pos": [
+    -1.295,
+    0.03,
+    1.664
+   ],
+   "giro": [
+    0,
+    43,
+    0
+   ],
+   "cor": "#b98a5e"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.558,
+   "raioTopo": 0.491,
+   "altura": 0.132,
+   "lados": 6,
+   "pos": [
+    -0.815,
+    0.03,
+    2.751
+   ],
+   "giro": [
+    0,
+    17,
+    0
+   ],
+   "cor": "#b98a5e"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.564,
+   "raioTopo": 0.463,
+   "altura": 0.096,
+   "lados": 5,
+   "pos": [
+    -0.279,
+    0.03,
+    -2.624
+   ],
+   "giro": [
+    0,
+    1,
+    0
+   ],
+   "cor": "#c79a6c"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.601,
+   "raioTopo": 0.476,
+   "altura": 0.131,
+   "lados": 5,
+   "pos": [
+    0.254,
+    0.03,
+    -1.663
+   ],
+   "giro": [
+    0,
+    21,
+    0
+   ],
+   "cor": "#c79a6c"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.573,
+   "raioTopo": 0.486,
+   "altura": 0.142,
+   "lados": 5,
+   "pos": [
+    -0.213,
+    0.03,
+    -0.534
+   ],
+   "giro": [
+    0,
+    56,
+    0
+   ],
+   "cor": "#c79a6c"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.614,
+   "raioTopo": 0.493,
+   "altura": 0.098,
+   "lados": 5,
+   "pos": [
+    0.302,
+    0.03,
+    0.491
+   ],
+   "giro": [
+    0,
+    29,
+    0
+   ],
+   "cor": "#ad7e54"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.583,
+   "raioTopo": 0.53,
+   "altura": 0.123,
+   "lados": 5,
+   "pos": [
+    -0.127,
+    0.03,
+    1.542
+   ],
+   "giro": [
+    0,
+    65,
+    0
+   ],
+   "cor": "#c79a6c"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.557,
+   "raioTopo": 0.485,
+   "altura": 0.095,
+   "lados": 6,
+   "pos": [
+    0.264,
+    0.03,
+    2.694
+   ],
+   "giro": [
+    0,
+    53,
+    0
+   ],
+   "cor": "#c79a6c"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.597,
+   "raioTopo": 0.523,
+   "altura": 0.108,
+   "lados": 5,
+   "pos": [
+    0.86,
+    0.03,
+    -2.7
+   ],
+   "giro": [
+    0,
+    17,
+    0
+   ],
+   "cor": "#c79a6c"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.603,
+   "raioTopo": 0.48,
+   "altura": 0.119,
+   "lados": 5,
+   "pos": [
+    1.409,
+    0.03,
+    -1.661
+   ],
+   "giro": [
+    0,
+    52,
+    0
+   ],
+   "cor": "#c79a6c"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.548,
+   "raioTopo": 0.528,
+   "altura": 0.101,
+   "lados": 6,
+   "pos": [
+    0.81,
+    0.03,
+    -0.569
+   ],
+   "giro": [
+    0,
+    64,
+    0
+   ],
+   "cor": "#ad7e54"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.579,
+   "raioTopo": 0.48,
+   "altura": 0.146,
+   "lados": 5,
+   "pos": [
+    1.343,
+    0.03,
+    0.499
+   ],
+   "giro": [
+    0,
+    53,
+    0
+   ],
+   "cor": "#c79a6c"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.601,
+   "raioTopo": 0.465,
+   "altura": 0.135,
+   "lados": 6,
+   "pos": [
+    0.859,
+    0.03,
+    1.57
+   ],
+   "giro": [
+    0,
+    38,
+    0
+   ],
+   "cor": "#ad7e54"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.608,
+   "raioTopo": 0.492,
+   "altura": 0.095,
+   "lados": 5,
+   "pos": [
+    1.38,
+    0.03,
+    2.756
+   ],
+   "giro": [
+    0,
+    55,
+    0
+   ],
+   "cor": "#b98a5e"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.578,
+   "raioTopo": 0.472,
+   "altura": 0.109,
+   "lados": 5,
+   "pos": [
+    1.912,
+    0.03,
+    -2.634
+   ],
+   "giro": [
+    0,
+    16,
+    0
+   ],
+   "cor": "#c79a6c"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.619,
+   "raioTopo": 0.504,
+   "altura": 0.112,
+   "lados": 5,
+   "pos": [
+    2.373,
+    0.03,
+    -1.63
+   ],
+   "giro": [
+    0,
+    61,
+    0
+   ],
+   "cor": "#b98a5e"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.522,
+   "raioTopo": 0.496,
+   "altura": 0.119,
+   "lados": 6,
+   "pos": [
+    1.865,
+    0.03,
+    -0.608
+   ],
+   "giro": [
+    0,
+    70,
+    0
+   ],
+   "cor": "#c79a6c"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.524,
+   "raioTopo": 0.521,
+   "altura": 0.101,
+   "lados": 6,
+   "pos": [
+    2.45,
+    0.03,
+    0.499
+   ],
+   "giro": [
+    0,
+    49,
+    0
+   ],
+   "cor": "#b98a5e"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.544,
+   "raioTopo": 0.537,
+   "altura": 0.1,
+   "lados": 5,
+   "pos": [
+    1.882,
+    0.03,
+    1.665
+   ],
+   "giro": [
+    0,
+    33,
+    0
+   ],
+   "cor": "#c79a6c"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.543,
+   "raioTopo": 0.538,
+   "altura": 0.138,
+   "lados": 6,
+   "pos": [
+    2.471,
+    0.03,
+    2.736
+   ],
+   "giro": [
+    0,
+    53,
+    0
+   ],
+   "cor": "#ad7e54"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.587,
+   "raioTopo": 0.511,
+   "altura": 0.096,
+   "lados": 6,
+   "pos": [
+    3.021,
+    0.03,
+    -2.655
+   ],
+   "giro": [
+    0,
+    65,
+    0
+   ],
+   "cor": "#b98a5e"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.608,
+   "raioTopo": 0.462,
+   "altura": 0.103,
+   "lados": 6,
+   "pos": [
+    3.423,
+    0.03,
+    -1.68
+   ],
+   "giro": [
+    0,
+    67,
+    0
+   ],
+   "cor": "#ad7e54"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.579,
+   "raioTopo": 0.472,
+   "altura": 0.148,
+   "lados": 5,
+   "pos": [
+    2.966,
+    0.03,
+    -0.578
+   ],
+   "giro": [
+    0,
+    55,
+    0
+   ],
+   "cor": "#b98a5e"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.599,
+   "raioTopo": 0.494,
+   "altura": 0.1,
+   "lados": 5,
+   "pos": [
+    3.498,
+    0.03,
+    0.618
+   ],
+   "giro": [
+    0,
+    3,
+    0
+   ],
+   "cor": "#ad7e54"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.57,
+   "raioTopo": 0.48,
+   "altura": 0.092,
+   "lados": 5,
+   "pos": [
+    3.026,
+    0.03,
+    1.598
+   ],
+   "giro": [
+    0,
+    9,
+    0
+   ],
+   "cor": "#b98a5e"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.584,
+   "raioTopo": 0.514,
+   "altura": 0.109,
+   "lados": 5,
+   "pos": [
+    3.435,
+    0.03,
+    2.777
+   ],
+   "giro": [
+    0,
+    68,
+    0
+   ],
+   "cor": "#b98a5e"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.608,
+   "raioTopo": 0.48,
+   "altura": 0.119,
+   "lados": 5,
+   "pos": [
+    4.07,
+    0.03,
+    -2.668
+   ],
+   "giro": [
+    0,
+    69,
+    0
+   ],
+   "cor": "#b98a5e"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.571,
+   "raioTopo": 0.498,
+   "altura": 0.094,
+   "lados": 6,
+   "pos": [
+    4.442,
+    0.03,
+    -1.629
+   ],
+   "giro": [
+    0,
+    27,
+    0
+   ],
+   "cor": "#c79a6c"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.533,
+   "raioTopo": 0.484,
+   "altura": 0.128,
+   "lados": 6,
+   "pos": [
+    4.111,
+    0.03,
+    -0.507
+   ],
+   "giro": [
+    0,
+    11,
+    0
+   ],
+   "cor": "#ad7e54"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.604,
+   "raioTopo": 0.46,
+   "altura": 0.107,
+   "lados": 6,
+   "pos": [
+    4.479,
+    0.03,
+    0.48
+   ],
+   "giro": [
+    0,
+    33,
+    0
+   ],
+   "cor": "#b98a5e"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.526,
+   "raioTopo": 0.481,
+   "altura": 0.112,
+   "lados": 5,
+   "pos": [
+    4.058,
+    0.03,
+    1.657
+   ],
+   "giro": [
+    0,
+    26,
+    0
+   ],
+   "cor": "#b98a5e"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.568,
+   "raioTopo": 0.487,
+   "altura": 0.092,
+   "lados": 5,
+   "pos": [
+    4.472,
+    0.03,
+    2.64
+   ],
+   "giro": [
+    0,
+    5,
+    0
+   ],
+   "cor": "#b98a5e"
+  }
+ ]
+}

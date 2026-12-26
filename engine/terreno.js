@@ -1,3 +1,4 @@
+import {skylineTemplate} from './v8/art/horizon.js'
 // V6 (só com "versao": 6): chão em corte com camadas de solo (V6.1) e fundo povoado (V6.2).
 // Só malha padrão e InstancedMesh com cor por vértice/instância (o Rust desenha igual), semente fixa, nada depende de t.
 // O engine/fundos.js decide quando mostrar, troca o chão e pinta a perspectiva aérea.
@@ -363,8 +364,12 @@ function perfilMorro(d) {
 // névoa (perspectiva aérea) pela distância: 0,1 perto (120 m) até 0,42 longe (300 m); o anel de colinas (330 m) começa em 0,55
 const nevoaDe = (r) => 0.1 + 0.32 * THREE.MathUtils.clamp((r - 120) / 180, 0, 1);
 
-function instancias(nome, itens, cores) {
-  const m = new THREE.InstancedMesh(GEOS_POVOADO[nome](), new THREE.MeshBasicMaterial({ vertexColors: true, fog: false }), itens.length);
+function instancias(nome, itens, cores, v8=false) {
+  const tree=v8&&(nome==='pinheiros'||nome==='copas')
+  const geometry=tree?skylineTemplate(nome==='pinheiros'):GEOS_POVOADO[nome]()
+  const mat=new THREE.MeshBasicMaterial({vertexColors:true,fog:false})
+  if(tree)mat.side=THREE.DoubleSide
+  const m=new THREE.InstancedMesh(geometry,mat,itens.length)
   const base = new Float32Array(itens.length * 3); const nevoa = new Float32Array(itens.length);
   const C = new THREE.Color();
   itens.forEach((it, i) => {
@@ -381,7 +386,7 @@ function instancias(nome, itens, cores) {
 
 // morros médios em volta (eixo maior na tangente, borda de perto a ≥ 120 m) com casas, prédios ou árvores em cima e entre eles.
 // Tudo em volta da origem: fundos.js põe o grupo na posição da câmera (XZ), como o anel do horizonte.
-export function criarPovoado(tipo) {
+export function criarPovoado(tipo, v8 = false) {
   const plano = PLANO_POVOADO[tipo];
   const rnd = semente({ casas: 71, predios: 72, arvores: 73 }[tipo]);
   const [nM, hMin, hMax] = plano.morros;
@@ -429,7 +434,7 @@ export function criarPovoado(tipo) {
         pinheiros: (it) => { const h = 9 + it.k * 9; return [h * 0.32, h, h * 0.32]; },
         copas: (it) => { const e = 7 + it.k * 6; return [e, e, e]; },
       }[nome];
-      g.add(instancias(nome, itens.map((it) => ({ ...it, matriz: matriz(it.x, it.y, it.z, it.giro, ...escala(it)) })), CORES_POVOADO[nome]));
+      g.add(instancias(nome, itens.map((it) => ({ ...it, matriz: matriz(it.x, it.y, it.z, it.giro, ...escala(it)) })), CORES_POVOADO[nome],v8));
     }
   }
   g.visible = false;

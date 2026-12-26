@@ -1,0 +1,131 @@
+{
+ "id": "xb_parafuso",
+ "nome": "Parafuso gigante",
+ "categoria": "ferramentas",
+ "descricao": "Parafuso de 50 cm com cabeça Phillips para cima; base em y=0",
+ "cores": {
+  "principal": "#2e9e4f"
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.07,
+   "altura": 0.32,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "#b0bec5",
+   "metal": 0.7
+  },
+  {
+   "forma": "toro",
+   "raio": 0.075,
+   "espessura": 0.015,
+   "pos": [
+    0,
+    0.05,
+    0
+   ],
+   "cor": "#90a4ae",
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "metal": 0.7
+  },
+  {
+   "forma": "toro",
+   "raio": 0.075,
+   "espessura": 0.015,
+   "pos": [
+    0,
+    0.11,
+    0
+   ],
+   "cor": "#90a4ae",
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "metal": 0.7
+  },
+  {
+   "forma": "toro",
+   "raio": 0.075,
+   "espessura": 0.015,
+   "pos": [
+    0,
+    0.17,
+    0
+   ],
+   "cor": "#90a4ae",
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "metal": 0.7
+  },
+  {
+   "forma": "toro",
+   "raio": 0.075,
+   "espessura": 0.015,
+   "pos": [
+    0,
+    0.23,
+    0
+   ],
+   "cor": "#90a4ae",
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "metal": 0.7
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.18,
+   "altura": 0.1,
+   "pos": [
+    0,
+    0.32,
+    0
+   ],
+   "cor": "#cfd8dc",
+   "metal": 0.7
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.22,
+    0.02,
+    0.045
+   ],
+   "pos": [
+    0,
+    0.42,
+    0
+   ],
+   "cor": "#455a64"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.045,
+    0.022,
+    0.22
+   ],
+   "pos": [
+    0,
+    0.419,
+    0
+   ],
+   "cor": "#455a64"
+  }
+ ]
+}

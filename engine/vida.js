@@ -15,7 +15,8 @@ import { makeScenery, updateScenery, makeCharacter, animate, pessoaAleatoria, ge
 import { semente } from './util.js';
 import { fundirPersonagem, fundirAnimado } from './lotes.js';
 import { ligarLodAnimal } from '../assets/scenery/v72_animais.js';
-import { obstaculosEstaticos, distPegada } from './caminhos.js';
+import { obstaculosEstaticos, pegadasDeInstancias, naAlturaDoCorpo, distPegada, SENTA } from './caminhos.js';
+import { ocupacao, paredes8 } from './v8/ocupacao.js';
 
 export const VIDA_PADRAO = { populacao: 0.6, vegetacao: 0.7, detalhe: 'medio', animacao: 1, distancia: 1 };
 const TAU = Math.PI * 2;
@@ -41,6 +42,33 @@ export function polilinhaVida(pts, fechada = false) { return polilinha(pts, fech
 export function pontoLivreVida(x, z, zonas = [], corredores = [], folga = 0, corredor = 1.3) {
   return !zonas.some((zz) => (x - zz.x) ** 2 + (z - zz.z) ** 2 < (zz.r + folga) ** 2)
     && !corredores.some(([ax, az, bx, bz]) => distSeg(x, z, ax, az, bx, bz) < corredor + folga);
+}
+// V8: contorna poste, banco e carro parado. livre(x, z) diz se cabe alguém ali. A cada 40 cm escolhe o desvio lateral
+// (até 2 m) que soma o menor zigue-zague no caminho inteiro. Devolve o caminho (o mesmo, se já era livre) ou null sem vão.
+export function contornarVida(pl, livre) {
+  const n = Math.max(2, Math.ceil(pl.L / 0.4)); const P = 0.2; const M = 10; const W = 2 * M + 1;
+  const base = Array.from({ length: n + 1 }, (_, k) => pontoEm(pl, Math.min(k / n, 0.999999) * pl.L));
+  const em = (k, d) => [base[k].x + Math.cos(base[k].yaw) * d, base[k].z - Math.sin(base[k].yaw) * d];
+  if (base.every((q) => livre(q.x, q.z))) return pl;
+  let custo = new Float64Array(W).fill(Infinity); const veio = [];
+  for (let k = 0; k <= n; k++) {
+    const novo = new Float64Array(W).fill(Infinity); const de = new Int8Array(W);
+    for (let i = 0; i < W; i++) {
+      let m = k ? Infinity : 0;
+      if (k) for (const a of [i, i - 1, i + 1]) if (a >= 0 && a < W && custo[a] + (a === i ? 0 : 0.6) < m) { m = custo[a] + (a === i ? 0 : 0.6); de[i] = a; }
+      if (m < Infinity && livre(...em(k, (i - M) * P))) novo[i] = m + Math.abs(i - M) * 0.08;
+    }
+    custo = novo; veio.push(de);
+  }
+  // laço: o fim encontra o começo, então os dois ficam na linha original
+  let i = pl.fechada ? (custo[M] < Infinity ? M : -1) : custo.indexOf(Math.min(...custo));
+  if (i < 0 || custo[i] === Infinity) return null;
+  const desvio = []; for (let k = n; k >= 0; k--) { desvio[k] = (i - M) * P; i = veio[k][i]; }
+  const pts = desvio.map((d, k) => {
+    let soma = 0; let q = 0; for (let v = Math.max(0, k - 3); v <= Math.min(n, k + 3); v++) { soma += desvio[v]; q++; }
+    const liso = em(k, soma / q); return livre(...liso) ? liso : em(k, d); // curva suave onde couber
+  });
+  return polilinha(pl.fechada ? pts.slice(0, -1) : pts, pl.fechada);
 }
 // LOD em 3 níveis: completo (perto ou posto de detalhe, até o limite) · leve (figurante instanciado) · fora (>140 m)
 export function nivelLOD(dist, { detalhe = false, usados = 0, limite = 6 } = {}) {
@@ -70,6 +98,32 @@ export function posicaoFila(base, yaw, indice, t, fase = 0) {
   const avanco = Math.min(1, f / 7) * 0.65;
   const d = 1 + indice * 0.65 - avanco;
   return { x: base.x + Math.sin(yaw) * d, z: base.z + Math.cos(yaw) * d, yaw: yaw + Math.PI, andando: f < 7 && indice === 0, clip: indice % 3 === 2 ? 'phone' : 'idle', s: avanco };
+}
+// V8: calçada de centenas de metros deixava um pedestre a cada 40 m, quase nunca no quadro. Fica o trecho perto(x, z).
+// shortcut: quem chega na ponta volta à outra ponta de uma vez; com raio de 70 m isso fica longe do assunto
+export function recortarVida(pl, perto) {
+  const n = Math.ceil(pl.L); let melhor = []; let trecho = []; let de = 0;
+  for (let k = 0; k <= n; k++) {
+    const q = pontoEm(pl, Math.min(k / n, 0.999999) * pl.L);
+    if (!perto(q.x, q.z)) { trecho = []; continue; }
+    trecho.push([q.x, q.z]); if (trecho.length > melhor.length) { melhor = trecho; de = ((k - trecho.length + 1) / n) * pl.L; }
+  }
+  return melhor.length > n ? pl : melhor.length > 1 ? { ...polilinha(melhor), de } : null; // de: onde o trecho começa na linha original
+}
+// V8: a faixa de carros passa entre a câmera e o assunto (abaixo de 3,5 m) ou por dentro de quem está na cena?
+// cams: [{ pos, look }] · zonas: [{ x, z, r }]
+export function faixaAtrapalha(pl, cams, zonas = []) {
+  for (let s = 0; s < pl.L; s += 0.8) {
+    const q = pontoEm(pl, s);
+    if (zonas.some((z) => Math.hypot(q.x - z.x, q.z - z.z) < z.r)) return true;
+    for (const { pos, look } of cams) {
+      const dx = look.x - pos.x; const dz = look.z - pos.z;
+      const u = Math.max(0, ((q.x - pos.x) * dx + (q.z - pos.z) * dz) / (dx * dx + dz * dz || 1));
+      // perto do alvo (u > 0,85) o trânsito é o próprio assunto
+      if (u < 0.85 && pos.y + (look.y - pos.y) * u < 3.5 && Math.hypot(q.x - pos.x - dx * u, q.z - pos.z - dz * u) < 1.6) return true;
+    }
+  }
+  return false;
 }
 // V6: desvio entre pedestres. Função pura das posições e velocidades de todos no MESMO t (sem estado entre quadros):
 // cada par que vai se cruzar abre distância lateral (perpendicular ao movimento relativo) de forma suave antes do
@@ -254,6 +308,7 @@ const VEICULOS_V4 = [...VEICULOS,
   ['suv', 3, 9, { cor: ['#455a64', '#eceff1', '#c62828', '#212121'] }], ['picape', 1.6, 9, { cor: ['#c62828', '#b0bec5', '#2e7d32'] }],
   ['minivan', 1.4, 8.5, { cor: ['#90a4ae', '#1e88e5', '#fafafa'] }], ['van_entrega', 1, 8, {}], ['scooter', 1.2, 9.5, { cor: ['#00897b', '#e53935', '#fdd835'] }],
   ['onibus_escolar', 0.4, 7, {}], ['caminhao_lixo', 0.3, 6, {}], ['carro_policia', 0.25, 10, {}], ['esportivo', 0.3, 11, { cor: ['#e53935', '#fdd835'] }]];
+const VEICULOS_V8 = [...VEICULOS_V4, ['caminhao_cacamba', 0.5, 7, {}], ['betoneira', 0.3, 6, {}], ['caminhao_bombeiro', 0.15, 9, {}]];
 const PASTAM = new Set(['vaca', 'cavalo', 'ovelha', 'cabra', 'boi', 'burro', 'zebra', 'lhama', 'camelo', 'veado', 'alce', 'girafa', 'elefante', 'rinoceronte', 'capivara']);
 function sortear(rnd, lista) {
   const tot = lista.reduce((s, x) => s + x[1], 0);
@@ -302,10 +357,38 @@ function montar(cena, ctx, cfg, R) {
   const v5 = ctx.versao >= 5;
   // V7 (engine/caminhos.js, colisão 7.2): ninguém da vida fica ou passa dentro de objeto da cena ou do detalhamento
   const obstV7 = ctx.versao >= 7 ? obstaculosEstaticos(cena).filter((o) => o.tipo !== 'cenario') : [];
+  // V8: os móveis do cenário e o palco (cidade, casas, máquinas) também são parede para a vida do fundo
+  const v8 = ctx.versao >= 8;
+  const palco8 = v8 ? ocupacao(cena) : null;
+  const fundo8 = v8 ? cena.caminhosV7?.fundo ?? ctx.scene?.children.find((o) => o.visible && o.name?.startsWith('fundo:')) : null;
+  // onde as crianças brincam: a roda pode andar até 5 m para achar lugar, então poste e placa fundidos na cidade contam nessa área toda
+  const pontosBrincar = [...(R.flores || []).map((f) => ({ x: f.x, z: f.z })), ...(R.bancos || []).map((b) => ({ x: b.x + 1.6, z: b.z + 1.2 }))].slice(0, 2);
+  const raio8 = Math.max(70, ...cams.map((c) => 2 * Math.hypot(c.pos.x - c.look.x, c.pos.y - c.look.y, c.pos.z - c.look.z)));
+  const perto8 = (x, z) => cams.some((c) => Math.hypot(x - c.look.x, z - c.look.z) < raio8);
+  const moveis8 = v8 ? [...obstaculosEstaticos(cena, fundo8).filter((o) => o.tipo === 'cenario'), ...paredes8(cena, [...(R.postos || []).map((a) => [[a.x, a.y8 ?? 0, a.z]]), ...pontosBrincar.map((p) => [[p.x - 5, 0, p.z - 5], [p.x + 5, 0, p.z + 5]])], fundo8)] : [];
+  if (v8) cena.grp.children.find((o) => o.name === 'detalhes')?.traverse((o) => { if (o.isInstancedMesh) moveis8.push(...pegadasDeInstancias(o).map((p) => ({ ...p, hx: p.hx + 0.15, hz: p.hz + 0.15 }))); }); // folga do braço de quem gesticula ao lado do arbusto
+  moveis8.splice(0, moveis8.length, ...moveis8.map(naAlturaDoCorpo).filter(Boolean));
+  const quadras8 = new Map(); const q8 = (v) => Math.floor(v / 4);
+  for (const o of moveis8) { const r = Math.hypot(o.hx, o.hz) + 2.4; for (let i = q8(o.x - r); i <= q8(o.x + r); i++) for (let j = q8(o.z - r); j <= q8(o.z + r); j++) { const c = i + ',' + j; if (!quadras8.has(c)) quadras8.set(c, []); quadras8.get(c).push(o); } }
+  const vago = (x, z, r = 0.27, y = 0) => !v8 || (!palco8?.(x, z, r) && !(quadras8.get(q8(x) + ',' + q8(z)) ?? []).some((o) => o.y1 > y + 0.05 && o.y0 < y + 1.6 && distPegada(o, x, z) < r));
+  const trecho = (a, b, r) => { const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.4); for (let k = 0; k <= n; k++) { const u = n ? k / n : 0; if (!vago(a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, r)) return false; } return true; };
+  // lugar vago mais perto, de preferência para trás de quem está de frente para o balcão
+  const afasta = (x, z, r, yaw = null, longe = 1.4, y = 0) => {
+    if (vago(x, z, r, y)) return { x, z };
+    let m = null;
+    for (let d = 0.15; d <= longe; d += 0.15) for (let k = 0; k < 16; k++) {
+      const a = (k / 16) * TAU; const X = x + Math.sin(a) * d; const Z = z + Math.cos(a) * d; const nota = d + (yaw === null ? 0 : 0.6 * d * Math.cos(a - yaw));
+      if ((!m || nota < m.nota) && vago(X, Z, r, y)) m = { x: X, z: Z, nota };
+    }
+    return m;
+  };
   const foraV7 = (x, z, r) => !obstV7.some((o) => distPegada(o, x, z) < r);
   const livre = (x, z, folga = 0, corredor = 1.3) => pontoLivreVida(x, z, zonas, corredores, folga, corredor) && (!obstV7.length || foraV7(x, z, 0.3 + folga));
   const distCam = (x, z) => Math.min(...cams.map((c) => Math.hypot(c.pos.x - x, c.pos.z - z)), 999);
-  const caminhoLivre = (pl) => { for (let k = 0; k <= 40; k++) { const p = pontoEm(pl, (k / 40) * pl.L * (pl.fechada ? 1 : 0.999)); if (!livre(p.x, p.z)) return false; } return true; };
+  const caminhoLivre = (pl) => { const n = v8 ? Math.max(40, Math.ceil(pl.L / 0.5)) : 40; for (let k = 0; k <= n; k++) { const p = pontoEm(pl, (k / n) * pl.L * (pl.fechada ? 1 : 0.999)); if (!livre(p.x, p.z)) return false; } return true; };
+  const rota = (pl, y = 0) => { const c = v8 ? contornarVida(pl, (x, z) => vago(x, z, undefined, y)) : pl; return c && caminhoLivre(c) ? c : null; };
+
+  const rotaCalcada = (pts) => { const pl = v8 ? recortarVida(polilinha(pts), perto8) : polilinha(pts); return pl && rota(pl); };
 
   const atualizadores = [];
   // ----- pessoas -----
@@ -326,12 +409,14 @@ function montar(cena, ctx, cfg, R) {
   const calcadas = (R.calcadas || []).map((c) => ({ ...c, pl: polilinha(c.pts) }));
   const nCalcada = Math.round((R.pedestres ?? 26) * dens);
   for (let i = 0; i < nCalcada && calcadas.length; i++) {
-    const c = calcadas[i % calcadas.length];
+    let c = calcadas[i % calcadas.length];
     const sentido = i % 2 ? 1 : -1;
-    const lateral = ((i % 6) / 5 - 0.5) * (c.larg ?? 2) * 0.8;
+    let lateral = ((i % 6) / 5 - 0.5) * (c.larg ?? 2) * 0.8;
     const desloc = (pts) => pts.map(([x, z], k) => { const a = pts[Math.max(0, k - 1)]; const b = pts[Math.min(pts.length - 1, k + 1)]; const dx = b[0] - a[0]; const dz = b[1] - a[1]; const l = Math.hypot(dx, dz) || 1; return [x + (-dz / l) * lateral * sentido, z + (dx / l) * lateral * sentido]; });
-    const pl = polilinha(desloc(c.pts));
-    if (!caminhoLivre(pl)) continue;
+    let pl = rotaCalcada(desloc(c.pts));
+    // V8: calçada na frente da câmera fica vazia e a gente dela vai para as outras
+    for (let j = 1; v8 && !pl && j < calcadas.length; j++) { c = calcadas[(i + j) % calcadas.length]; lateral = ((i % 6) / 5 - 0.5) * (c.larg ?? 2) * 0.8; pl = rotaCalcada(desloc(c.pts)); }
+    if (!pl) continue;
     const idade = rnd() < 0.12 ? 'idoso' : rnd() < 0.12 ? 'crianca' : 'adulto';
     const v = (idade === 'idoso' ? 0.75 : idade === 'crianca' ? 1.15 : 1.05 + rnd() * 0.35) * anim;
     novaPessoa({ tipo: 'linha', pl, s0: rnd() * pl.L, v: v * sentido, idade, cfg: cfgPessoa(i, { idade }), clip: idade === 'idoso' ? 'walk_slow' : 'walk' });
@@ -342,8 +427,8 @@ function montar(cena, ctx, cfg, R) {
   for (let i = 0; i < nLaco && lacos.length; i++) {
     const l = lacos[i % lacos.length];
     const lateral = ((i % 4) / 3 - 0.5) * 1.2;
-    const pl = polilinha(l.pts.map(([x, z]) => { const cx = l.centro?.[0] ?? 0; const cz = l.centro?.[1] ?? 0; const d = Math.hypot(x - cx, z - cz) || 1; return [x + ((x - cx) / d) * lateral, z + ((z - cz) / d) * lateral]; }), true);
-    if (!caminhoLivre(pl)) continue;
+    const pl = rota(polilinha(l.pts.map(([x, z]) => { const cx = l.centro?.[0] ?? 0; const cz = l.centro?.[1] ?? 0; const d = Math.hypot(x - cx, z - cz) || 1; return [x + ((x - cx) / d) * lateral, z + ((z - cz) / d) * lateral]; }), true));
+    if (!pl) continue;
     const corre = rnd() < 0.25;
     const comCao = !corre && rnd() < 0.3;
     const sentido = rnd() < 0.5 ? 1 : -1;
@@ -351,14 +436,14 @@ function montar(cena, ctx, cfg, R) {
   }
   // gente parada conversando (em pares) e sentada nos bancos
   for (const [k, b] of (R.bancos || []).entries()) {
-    if (rnd() > 0.55 * dens + 0.15 || !livre(b.x, b.z, 0.3, 0.6)) continue;
+    if (rnd() > 0.55 * dens + 0.15 || !livre(b.x, b.z, 0.3, 0.6) || palco8?.(b.x, b.z, 0.3)) continue;
     novaPessoa({ tipo: 'sentado', x: b.x, z: b.z, yaw: b.giro ?? 0, altura: b.altura ?? 0.45, cfg: cfgPessoa(k + 200), clip: rnd() < 0.5 ? 'sit_talk' : 'sit', fase: rnd() * 5 });
   }
   for (const [k, p] of (R.conversas || []).entries()) {
     if (rnd() > 0.7 * dens + 0.1) continue;
     for (const lado of [-1, 1]) {
       const x = p.x + lado * 0.55; const z = p.z;
-      if (!livre(x, z, 0.3)) continue;
+      if (!livre(x, z, 0.3) || !vago(x, z)) continue;
       novaPessoa({ tipo: 'parado', x, z, yaw: lado > 0 ? -Math.PI / 2 : Math.PI / 2, cfg: cfgPessoa(k * 2 + (lado > 0 ? 1 : 0) + 300), clip: lado > 0 ? 'talk' : 'nod', fase: rnd() * 4 });
     }
   }
@@ -371,33 +456,38 @@ function montar(cena, ctx, cfg, R) {
       const a = ida ? tr.a : tr.b; const b = ida ? tr.b : tr.a;
       const dx = b[0] - a[0]; const dz = b[1] - a[1]; const l = Math.hypot(dx, dz);
       const nx = -dz / l; const nz = dx / l;
-      const A = [a[0] + nx * lat - (dx / l) * 1.2, a[1] + nz * lat - (dz / l) * 1.2]; const B = [b[0] + nx * lat + (dx / l) * 1.2, b[1] + nz * lat + (dz / l) * 1.2];
-      const pl = polilinha([A, B]);
-      if (!caminhoLivre(pl)) continue;
-      novaPessoa({ tipo: 'travessia', pl, atraso: rnd() * 1.2, sem: R.semaforo, cfg: cfgPessoa(i + 400 + k * 10) });
+      const e = v8 ? 0.2 : 1.2; // a e b já estão na calçada
+      const A = [a[0] + nx * lat - (dx / l) * e, a[1] + nz * lat - (dz / l) * e]; const B = [b[0] + nx * lat + (dx / l) * e, b[1] + nz * lat + (dz / l) * e];
+      const pl = rota(polilinha([A, B]));
+      if (!pl) continue;
+      const atraso = rnd() * (v8 ? 0.5 : 1.2);
+      const passoV = v8 ? Math.max(1.15, pl.L / ((R.semaforo?.ciclo ?? 16) - (R.semaforo?.verde ?? 8.5) - (R.semaforo?.amarelo ?? 1.5) - 0.5 - atraso)) : 1.15;
+      novaPessoa({ tipo: 'travessia', pl, atraso, v: passoV, sem: R.semaforo, cfg: cfgPessoa(i + 400 + k * 10) });
     }
   }
   // interiores: assentos (trabalhando, estudando, comendo) e postos (de pé), corredores
-  for (const [k, a] of (R.assentos || []).entries()) {
-    if (rnd() > Math.min(1, dens + 0.35) || !livre(a.x, a.z, 0.1, 0.45)) continue;
-    novaPessoa({ tipo: 'sentado', x: a.x, z: a.z, yaw: a.giro ?? 0, altura: a.altura ?? 0.45, cfg: a.perfil ? pessoaAleatoria(k + 600, { profissao: a.perfil, idade: a.idade }) : cfgPessoa(k + 600, { idade: a.idade }), clip: a.acao || 'sit_type', fase: rnd() * 5, detalhe: true });
+  for (let [k, a] of (R.assentos || []).entries()) {
+    if (rnd() > Math.min(1, dens + 0.35) || !livre(a.x, a.z, 0.1, 0.45) || palco8?.(a.x, a.z, 0.3)) continue;
+    if (v8) a = { ...a, altura: (a.altura ?? 0.45) - (a.y8 ?? 0), acao: !a.acao || SENTA.test(a.acao) ? a.acao : { type_stand: 'sit_type', study: 'sit_read', read_clipboard: 'sit_read' }[a.acao] ?? 'sit' }; // na cadeira, ação de sentado
+    novaPessoa({ tipo: 'sentado', y: v8 ? a.y8 ?? 0 : 0, x: a.x, z: a.z, yaw: a.giro ?? 0, altura: a.altura ?? 0.45, cfg: a.perfil ? pessoaAleatoria(k + 600, { profissao: a.perfil, idade: a.idade }) : cfgPessoa(k + 600, { idade: a.idade }), clip: a.acao || 'sit_type', fase: rnd() * 5, detalhe: true, fixa: !!a.perfil });
   }
   for (const [k, a] of (R.postos || []).entries()) {
     if (!livre(a.x, a.z, 0.1)) continue;
-    novaPessoa({ tipo: 'parado', x: a.x, z: a.z, yaw: a.giro ?? 0, cfg: a.perfil ? pessoaAleatoria(k + 700, { profissao: a.perfil }) : cfgPessoa(k + 700), clip: a.acao || 'idle', fase: rnd() * 5, detalhe: true, item: a.item });
+    const y = v8 ? a.y8 ?? 0 : 0; const vaga = afasta(a.x, a.z, 0.2, a.giro ?? 0, 1.4, y); if (!vaga) continue;
+    novaPessoa({ tipo: 'parado', y, x: vaga.x, z: vaga.z, yaw: a.giro ?? 0, cfg: a.perfil ? pessoaAleatoria(k + 700, { profissao: a.perfil }) : cfgPessoa(k + 700), clip: a.acao || 'idle', fase: rnd() * 5, detalhe: true, item: a.item, fixa: !!a.perfil });
   }
   for (const [k, c] of (R.corredores || []).entries()) {
-    const pl = polilinha(c.pts, !!c.fechado);
-    if (!caminhoLivre(pl)) continue;
+    const y = v8 ? c.y8 ?? 0 : 0; const pl = rota(polilinha(v8 && c.pts8 ? c.pts8 : c.pts, !!c.fechado), y);
+    if (!pl) continue;
     const n = c.n ?? 1;
-    for (let i = 0; i < n; i++) novaPessoa({ tipo: 'linha', pl, s0: (i / n) * pl.L + rnd(), v: (c.v ?? 0.9) * anim * (i % 2 && !c.fechado ? -1 : 1), cfg: c.perfil ? pessoaAleatoria(k + 800 + i, { profissao: c.perfil }) : cfgPessoa(k + 800 + i), clip: c.clip || 'walk', detalhe: true, item: c.item });
+    for (let i = 0; i < n; i++) novaPessoa({ tipo: 'linha', pl, y, s0: (i / n) * pl.L + rnd(), v: (c.v ?? 0.9) * anim * (i % 2 && !c.fechado ? -1 : 1), cfg: c.perfil ? pessoaAleatoria(k + 800 + i, { profissao: c.perfil }) : cfgPessoa(k + 800 + i), clip: c.clip || 'walk', detalhe: true, item: c.item, fixa: !!c.perfil });
   }
 
   // ----- V5: rotinas assadas, filas, vendedor e crianças brincando (só onde é livre) -----
   if (v5 && dens > 0) {
     for (const [k, c] of calcadas.slice(0, 2).entries()) {
-      const pl = polilinha(c.pts);
-      if (!caminhoLivre(pl) || pl.L < 12) continue;
+      const pl = rotaCalcada(c.pts);
+      if (!pl || pl.L < 12) continue;
       const n = Math.max(1, Math.round(3 * dens));
       for (let i = 0; i < n; i++) novaPessoa({ tipo: 'rotina', pl, agenda: agendaRotina(pl, rnd() * 40, (1.0 + rnd() * 0.25) * anim), v: 1.1, cfg: cfgPessoa(k * 10 + i + 900), clip: 'walk', fase: rnd() * 4 });
     }
@@ -405,8 +495,8 @@ function montar(cena, ctx, cfg, R) {
     const basesFila = comerciais.map((a) => ({ x: a.x, z: a.z, yaw: a.giro ?? 0 }));
     if (!comerciais.length && (R.conversas || []).length && R.tipo !== 'interior') {
       const p0 = R.conversas[0];
-      if (livre(p0.x + 1.4, p0.z, 0.3)) {
-        novaPessoa({ tipo: 'parado', x: p0.x + 1.4, z: p0.z, yaw: -Math.PI / 2, cfg: pessoaAleatoria(950, { profissao: 'vendedor' }), clip: 'talk', fase: rnd() * 4, detalhe: true, vendedor: true });
+      if (livre(p0.x + 1.4, p0.z, 0.3) && vago(p0.x + 1.4, p0.z)) {
+        novaPessoa({ tipo: 'parado', x: p0.x + 1.4, z: p0.z, yaw: -Math.PI / 2, cfg: pessoaAleatoria(950, { profissao: 'vendedor' }), clip: 'talk', fase: rnd() * 4, detalhe: true, vendedor: true, fixa: true });
         basesFila.push({ x: p0.x + 1.4, z: p0.z, yaw: -Math.PI / 2 });
       }
     }
@@ -415,14 +505,31 @@ function montar(cena, ctx, cfg, R) {
       for (let i = 0; i < n; i++) {
         const q = posicaoFila(base, base.yaw, i, 0);
         if (!livre(q.x, q.z, 0.15)) continue;
-        novaPessoa({ tipo: 'fila', x: q.x, z: q.z, base, yawFila: base.yaw, indice: i, cfg: cfgPessoa(k * 10 + i + 960), clip: 'idle', fase: rnd() * 3 });
+        const p = { tipo: 'fila', x: q.x, z: q.z, base, yawFila: base.yaw, indice: i, cfg: cfgPessoa(k * 10 + i + 960), clip: 'idle', fase: rnd() * 3 };
+        let cabe = true; for (let tt = 0; v8 && tt <= fim - ini; tt += 0.25) { const f = posicaoFila(base, base.yaw, i, tt, p.fase); cabe &&= vago(f.x, f.z, 0.3); } // a fila anda
+        if (cabe) novaPessoa(p);
       }
     }
-    const pontosBrincar = [...(R.flores || []).map((f) => ({ x: f.x, z: f.z })), ...(R.bancos || []).map((b) => ({ x: b.x + 1.6, z: b.z + 1.2 }))];
-    for (const [k, spot] of pontosBrincar.slice(0, 2).entries()) {
+    for (const [k, spot0] of pontosBrincar.entries()) {
       const r = 1.3 + rnd() * 0.5;
+      const spot = afasta(spot0.x, spot0.z, r + 0.3, null, 5); if (!spot) continue;
       if (!livre(spot.x, spot.z, r, 0.8)) continue;
       for (let i = 0; i < 3; i++) novaPessoa({ tipo: 'brincar', x: spot.x, z: spot.z, centro: spot, r, w: (0.7 + rnd() * 0.4) * anim, v: 1.6, cfg: cfgPessoa(k * 10 + i + 980, { idade: 'crianca' }), clip: ['run', 'play', 'hop'][i % 3], fase: (i / 3) * TAU + rnd() });
+    }
+  }
+
+  // V8: duas pessoas nunca com o mesmo tipo e cor de blusa; uniforme e profissão ficam como são
+  if (v8) {
+    const tipos = contexto === 'praia' ? ['camiseta', 'regata', 'polo'] : contexto === 'frio' ? ['moletom', 'casaco'] : ['camiseta', 'polo', 'camisa', 'moletom'];
+    const CORES = ['#e57373', '#64b5f6', '#81c784', '#ffd54f', '#ba68c8', '#4db6ac', '#ff8a65', '#90a4ae', '#f06292', '#aed581', '#7986cb', '#fff176', '#eceff1', '#455a64', '#8d6e63', '#c62828', '#1565c0', '#2e7d32', '#6a1b9a', '#212121'];
+    const usadas = new Set(); let n = 0;
+    for (const p of pessoas) {
+      const { top, acessorios = [] } = p.cfg;
+      if (p.fixa || /jaleco|terno|uniforme|macacao|vestido/.test(top.type) || acessorios.some((a) => /colete|avental|bolsa_entrega/.test(a.tipo || a))) continue;
+      let tipo = top.type || 'camiseta'; let cor = top.color;
+      while (usadas.has(tipo + cor) && n < CORES.length * tipos.length) { tipo = tipos[Math.floor(n / CORES.length)]; cor = CORES[(n * 7) % CORES.length]; n++; } // 7 é primo com 20: passa por todas
+      usadas.add(tipo + cor);
+      if (tipo + cor !== (top.type || 'camiseta') + top.color) p.cfg = { ...p.cfg, top: { ...top, type: tipo, color: cor, sleeves: /camisa$|moletom|casaco/.test(tipo) ? 'long' : 'short' } };
     }
   }
 
@@ -448,12 +555,6 @@ function montar(cena, ctx, cfg, R) {
     fig.cores(i, { camisa: c.top.color, calca: c.bottom.type === 'skirt' ? c.skin : c.bottom.color, pele: c.skin, cabelo: c.hair?.style === 'bald' ? c.skin : c.hair.color, braco: c.top.sleeves === 'long' ? c.top.color : c.skin });
     p.k = c.height || 1;
   });
-  for (const p of pessoas.filter((q) => q.lod === 'completo')) {
-    p.ch = makeCharacter({ ...p.cfg, ...(p.item ? { held: { R: p.item } } : {}) });
-    if (ctx.lotes) fundirPersonagem(p.ch);
-    p.ch.root.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-    grp.add(p.ch.root);
-  }
   // cachorros de quem passeia
   for (const p of pessoas.filter((q) => q.cao)) {
     p.dog = makeScenery('cachorro', { fase: rnd() * 3, escala: 0.8 + rnd() * 0.4 });
@@ -462,6 +563,14 @@ function montar(cena, ctx, cfg, R) {
     p.guia = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 1, 4), new THREE.MeshBasicMaterial({ color: '#c62828' }));
     grp.add(p.guia);
   }
+  // cão ao lado e à frente do dono, e as duas pontas da guia: a mão e a coleira
+  const caoEm = (p, q, t) => {
+    const d = pontoEm(p.pl, p.s0 + p.v * (t - ini + 30) + Math.sign(p.v) * 1.1);
+    const lado = 0.55; const yaw = d.yaw + (p.v < 0 ? Math.PI : 0);
+    const x = d.x + Math.cos(yaw) * lado + (q.dx || 0); const z = d.z - Math.sin(yaw) * lado + (q.dz || 0);
+    return { x, z, mao: new THREE.Vector3(q.x + Math.sin(q.yaw) * 0.35 + Math.cos(q.yaw) * 0.2, 0.95, q.z + Math.cos(q.yaw) * 0.35 - Math.sin(q.yaw) * 0.2),
+      col: new THREE.Vector3(x + Math.sin(q.yaw) * 0.35, 0.45, z + Math.cos(q.yaw) * 0.35) };
+  };
 
   const posPessoa = (p, t) => {
     if (p.tipo === 'linha') { const s = p.s0 + p.v * (t - ini + 30); const q = pontoEm(p.pl, s); return { x: q.x, z: q.z, yaw: q.yaw + (p.v < 0 ? Math.PI : 0), andando: true, s: Math.abs(s) }; }
@@ -469,7 +578,7 @@ function montar(cena, ctx, cfg, R) {
       // espera na calçada com o sinal aberto para os carros; atravessa quando fecha
       const ciclo = p.sem?.ciclo ?? 16; const verde = (p.sem?.verde ?? 8.5) + (p.sem?.amarelo ?? 1.5);
       const f = (((t + (p.sem?.fase ?? 0)) % ciclo) + ciclo) % ciclo;
-      const dur = p.pl.L / 1.15;
+      const dur = p.pl.L / p.v;
       const k = Math.max(0, Math.min(1, (f - verde - 0.4 - p.atraso) / dur));
       const nCiclo = Math.floor((t + (p.sem?.fase ?? 0)) / ciclo);
       const ida = nCiclo % 2 === 0; // vai num ciclo, volta no outro
@@ -500,6 +609,21 @@ function montar(cena, ctx, cfg, R) {
     return q;
   };
 
+  // V8: quem chega a 9 m da câmera ou do assunto ganha o acabamento dos principais (+900 triângulos); no máximo 8 por cena
+  if (v8) {
+    const olhos = [];
+    for (let t = ini; t <= fim; t += 0.5) { try { olhos.push([t, ctx.cameraEm(cena, t)]); } catch { /* câmera sem alvo */ } }
+    const chega = (p) => Math.min(999, ...olhos.map(([t, c]) => { const q = posPessoa(p, t); return Math.min(Math.hypot(c.pos.x - q.x, c.pos.y - 1.2 - (p.y ?? 0), c.pos.z - q.z), Math.hypot(c.look.x - q.x, c.look.z - q.z)); }));
+    pessoas.filter((p) => p.lod === 'completo').map((p) => [chega(p), p]).filter(([d]) => d < 9).sort((a, b) => a[0] - b[0]).slice(0, 8).forEach(([, p]) => { p.acabado = true; });
+  }
+  for (const p of pessoas.filter((q) => q.lod === 'completo')) {
+    p.ch = makeCharacter({ ...p.cfg, ...(p.acabado ? { v8: true } : {}), ...(p.item ? { held: { R: p.item } } : {}) });
+    if (ctx.lotes) fundirPersonagem(p.ch);
+    p.ch.root.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    p.ch.root.userData.vida = p.tipo; // o detector de travessias diz quem é
+    grp.add(p.ch.root);
+  }
+
   // V6: posições de todos no mesmo t com o desvio entre vizinhos (velocidade por diferença finita: puro em t)
   const v6 = ctx.versao >= 6;
   const v7 = ctx.versao >= 7;
@@ -519,6 +643,18 @@ function montar(cena, ctx, cfg, R) {
     desviarPedestres(pts).forEach(([dx, dz], k) => { if (pts[k].i < 0) return; const q = qs[pts[k].i]; qs[pts[k].i] = { ...q, x: q.x + dx, z: q.z + dz, dx, dz }; });
     return qs;
   };
+  if (v8 && pessoas.some((p) => p.dog)) { // alguém passaria por dentro da guia ou do cão: esse dono passeia sozinho
+    const passa = new Set();
+    for (let t = ini; t <= fim; t += 0.25) {
+      const qs = posicoesEm(t);
+      for (const [i, p] of pessoas.entries()) {
+        if (!p.dog || !qs[i] || passa.has(p)) continue;
+        const { mao, col } = caoEm(p, qs[i], t); const vx = col.x - mao.x; const vz = col.z - mao.z; const L2 = vx * vx + vz * vz || 1;
+        if (qs.some((q, j) => { if (!q || j === i) return false; const u = Math.max(0, Math.min(1, ((q.x - mao.x) * vx + (q.z - mao.z) * vz) / L2)); return Math.hypot(q.x - mao.x - vx * u, q.z - mao.z - vz * u) < 0.4; })) passa.add(p);
+      }
+    }
+    for (const p of passa) { grp.remove(p.dog, p.guia); p.dog = p.guia = null; if (p.clip === 'walk_dog') p.clip = 'walk'; }
+  }
   atualizadores.push((t) => {
     const qs = posicoesEm(t);
     for (const [i, p] of pessoas.entries()) {
@@ -532,29 +668,25 @@ function montar(cena, ctx, cfg, R) {
         else if (q.clip === 'scared' || q.clip === 'surprised') pose = { bE: -2.5, bD: -2.5, bob: 0.02 };
         else pose = { bD: p.clip === 'talk' ? -0.4 + Math.sin(t * 2.6 + (p.fase || 0)) * 0.35 : q.clip === 'phone' ? -0.9 : q.clip === 'browse' ? -0.6 : 0, bob: Math.sin(t * 1.3 + (p.fase || 0)) * 0.006 };
         if (p.clip === 'jog' && q.andando) pose.inclina = 0.12;
-        fig.pos(p.idx, q.x, 0, q.z, q.yaw, p.k, pose);
+        fig.pos(p.idx, q.x, p.y ?? 0, q.z, q.yaw, p.k, pose);
       } else {
-        p.ch.root.position.set(q.x, p.tipo === 'sentado' ? 0 : 0, q.z);
+        p.ch.root.position.set(q.x, p.y ?? 0, q.z);
         p.ch.root.rotation.y = q.yaw;
         let clip = q.clip || p.clip || 'idle';
         let speed = 1;
-        if (p.tipo === 'travessia') clip = q.andando ? 'walk' : 'idle';
+        if (p.tipo === 'travessia') clip = q.andando ? (p.v > 2.2 ? 'jog' : 'walk') : 'idle'; // avenida larga: corre
         if (q.andando && CLIPS[clip]?.metersPerSecond) speed = Math.abs(p.v ?? 1.15) / (CLIPS[clip].metersPerSecond * (p.cfg.height || 1));
         const params = p.tipo === 'sentado' ? { seatHeight: Math.max(0.2, (p.altura ?? 0.45) / (p.cfg.height || 1) - 0.06) } : {};
         animate(p.ch, [[{ clip, start: -(p.fase || 0) - 30, speed, params }]], t);
       }
       if (p.dog) {
         const s = q.s + 1.1;
-        const d = pontoEm(p.pl, p.s0 + p.v * (t - ini + 30) + Math.sign(p.v) * 1.1);
-        const lado = 0.55;
-        const dx = Math.cos(d.yaw + (p.v < 0 ? Math.PI : 0)) * lado; const dz = -Math.sin(d.yaw + (p.v < 0 ? Math.PI : 0)) * lado;
-        p.dog.position.set(d.x + dx + (q.dx || 0), 0, d.z + dz + (q.dz || 0));
+        const { x, z, mao, col } = caoEm(p, q, t);
+        p.dog.position.set(x, 0, z);
         p.dog.rotation.y = q.yaw;
         updateScenery(p.dog, t);
-        p.dog.userData.andar?.(s * 1.3);
+        p.dog.userData.andar?.(v8 ? s : s * 1.3); // o cão V8 anda a pata na medida do chão
         // guia: da mão até a coleira
-        const mao = new THREE.Vector3(q.x + Math.sin(q.yaw) * 0.35 + Math.cos(q.yaw) * 0.2, 0.95, q.z + Math.cos(q.yaw) * 0.35 - Math.sin(q.yaw) * 0.2);
-        const col = new THREE.Vector3(p.dog.position.x + Math.sin(q.yaw) * 0.35, 0.45, p.dog.position.z + Math.cos(q.yaw) * 0.35);
         p.guia.position.copy(mao).add(col).multiplyScalar(0.5);
         p.guia.scale.set(1, mao.distanceTo(col), 1);
         p.guia.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), col.clone().sub(mao).normalize());
@@ -564,16 +696,24 @@ function montar(cena, ctx, cfg, R) {
   });
 
   // ----- trânsito -----
-  const faixas = (R.faixas || []).map((f) => ({ ...f, pl: polilinha(f.pts) }));
+  // V8: faixa de 600 m deixava um carro a cada 150 m. Fica o trecho perto do assunto, com a linha de parada e o ponto no mesmo lugar
+  const raioCarros = Math.max(90, raio8);
+  const recorteFaixa = (f) => {
+    const pl = v8 ? recortarVida(f.pl, (x, z) => cams.some((c) => Math.hypot(x - c.look.x, z - c.look.z) < raioCarros)) : f.pl;
+    if (!pl || pl === f.pl) return pl ? f : null;
+    const muda = (s) => { if (s == null) return s; const v = (s - pl.de + f.pl.L) % f.pl.L; return v < pl.L ? v : undefined; };
+    return { ...f, pl, parada: muda(f.parada), pontoOnibus: muda(f.pontoOnibus) };
+  };
+  const faixas = (R.faixas || []).map((f) => recorteFaixa({ ...f, pl: polilinha(f.pts) })).filter(Boolean).filter((f) => { for (let s = 0; palco8 && s < f.pl.L; s += 1) { const q = pontoEm(f.pl, s); if (palco8(q.x, q.z, 1.2)) return false; } return !v8 || !faixaAtrapalha(f.pl, cams, zonas); });
   if (faixas.length && dens > 0) {
     const pilotos = [];
     for (const [fi, f] of faixas.entries()) {
       const n = Math.max(1, Math.round((f.n ?? 6) * dens));
       const carros = [];
       for (let i = 0; i < n; i++) {
-        const frota = ctx.versao >= 4 ? VEICULOS_V4 : VEICULOS;
+        const frota = v8 ? VEICULOS_V8 : ctx.versao >= 4 ? VEICULOS_V4 : VEICULOS;
         let tipo = sortear(rnd, f.tipos ? frota.filter((v) => f.tipos.includes(v[0])) : frota);
-        if (v5 && i === 0 && (!f.tipos || f.tipos.includes('onibus'))) tipo = frota.find((v) => v[0] === 'onibus') || tipo;
+        if (v5 && i === 0 && (!v8 || fi === 0) && (!f.tipos || f.tipos.includes('onibus'))) tipo = frota.find((v) => v[0] === 'onibus') || tipo;
         const params = {};
         for (const [k, cores] of Object.entries(tipo[3])) params[k] = cores[Math.floor(rnd() * cores.length)];
         let obj;
@@ -640,11 +780,12 @@ function montar(cena, ctx, cfg, R) {
       for (const f of faixas) {
         for (const c of f.carros) {
           const q = pontoEm(f.pl, c.s);
-          c.obj.position.set(q.x, 0, q.z);
+          const y = v8 ? f.y8 ?? 0 : 0;
+          c.obj.position.set(q.x, y, q.z);
           c.obj.rotation.y = q.yaw;
           for (const r of c.rodas) r.rotation.x = c.dist / r.userData.wheelRadius;
           c.obj.userData.andar?.(c.dist);
-          if (c.piloto) figPil.pos(c.idxPiloto, q.x - Math.sin(q.yaw) * 0.15, 0.55, q.z - Math.cos(q.yaw) * 0.15, q.yaw, 1, { sentado: 0.85, bE: -1.1, bD: -1.1, inclina: 0.25 });
+          if (c.piloto) figPil.pos(c.idxPiloto, q.x - Math.sin(q.yaw) * 0.15, y + 0.55, q.z - Math.cos(q.yaw) * 0.15, q.yaw, 1, { sentado: 0.85, bE: -1.1, bD: -1.1, inclina: 0.25 });
         }
       }
       figPil?.fim();
@@ -688,6 +829,7 @@ function montar(cena, ctx, cfg, R) {
         if(agenda.some(seg=>seg.t1>=ini&&seg.t0<=fim&&[seg.a,seg.b].some(([x,z])=>
           cams.some(c=>distSeg(x,z,c.pos.x,c.pos.z,c.look.x,c.look.z)<2 ||
           (titulo && Math.hypot(x-c.look.x,z-c.look.z)<24)))))obj.visible=false;
+        if(v8 && agenda.some(seg=>seg.t1>=ini&&seg.t0<=fim&&!trecho(seg.a,seg.b,.6)))obj.visible=false; // some quem passaria por dentro de algo
       }
       let distAcum = 0;
       const distAte = agenda.map((s) => { const d0 = distAcum; if (s.anda) distAcum += Math.hypot(s.b[0] - s.a[0], s.b[1] - s.a[1]); return d0; });
@@ -811,7 +953,7 @@ function montar(cena, ctx, cfg, R) {
   for (const m of R.maquinas || []) if (m.atualizar) atualizadores.push(m.atualizar);
 
   const contagem = { pessoas: pessoas.length, completos: pessoas.filter((p) => p.lod === 'completo').length, leves: leves.length, fora: pessoas.filter((p) => p.lod === 'fora').length, rotinas: pessoas.filter((p) => p.tipo === 'rotina').length, filas: pessoas.filter((p) => p.tipo === 'fila').length, criancas: pessoas.filter((p) => p.tipo === 'brincar').length, ambiente: ambienteContagem, veiculos: faixas.reduce((s, f) => s + (f.carros?.length || 0), 0) };
-  grp.userData.vida = { zonas, corredores, pessoas: pessoas.map((p) => ({ tipo: p.tipo, lod: p.lod, dist: p.dist })) };
+  grp.userData.vida = { zonas, corredores, pessoas: pessoas.map((p) => ({ tipo: p.tipo, lod: p.lod, dist: p.dist, acabado: !!p.acabado, blusa: p.fixa ? null : `${p.cfg.top.type || 'camiseta'} ${p.cfg.top.color}` })) };
   grp.userData.contagem = contagem;
   // V6 (testes): posições no instante t; cru = sem o desvio
   if (v6) grp.userData.vida.posicoesEm = (t, cru = false) => (cru ? pessoas.map((p) => (p.lod === 'fora' ? null : posPessoa(p, t))) : posicoesEm(t)).map((q, i) => q && { x: q.x, z: q.z, tipo: pessoas[i].tipo });

@@ -1,0 +1,56 @@
+{
+ "id": "prancha_surf",
+ "nome": "Prancha de surfe",
+ "categoria": "lazer",
+ "descricao": "Prancha deitada de 2 m, bico para +X",
+ "cores": {
+  "principal": "#ffca28"
+ },
+ "pecas": [
+  {
+   "forma": "esfera",
+   "raio": 0.5,
+   "pos": [
+    0,
+    0.05,
+    0
+   ],
+   "cor": "$principal",
+   "achatar": [
+    2.1,
+    0.09,
+    0.55
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.7,
+    0.01,
+    0.05
+   ],
+   "pos": [
+    0,
+    0.095,
+    0
+   ],
+   "cor": "#e53935"
+  },
+  {
+   "forma": "cone",
+   "raio": 0.07,
+   "altura": 0.191,
+   "pos": [
+    -0.8,
+    0.05,
+    0
+   ],
+   "cor": "#37474f",
+   "giro": [
+    0,
+    0,
+    173.991
+   ]
+  }
+ ]
+}

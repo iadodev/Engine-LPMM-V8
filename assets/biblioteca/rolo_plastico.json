@@ -1,0 +1,104 @@
+{
+ "id": "rolo_plastico",
+ "nome": "Rolo de plástico filme",
+ "categoria": "viagem",
+ "descricao": "Rolo de plástico filme de 50 cm, em pé, com pontas vermelhas",
+ "cores": {
+  "principal": "#e8f6fc"
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.055,
+   "altura": 0.47,
+   "pos": [
+    0,
+    0.03,
+    0
+   ],
+   "cor": "$principal",
+   "opacidade": 0.85
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.025,
+   "altura": 0.53,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "#a1887f"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.04,
+   "altura": 0.04,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "#e53935"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.04,
+   "altura": 0.04,
+   "pos": [
+    0,
+    0.5,
+    0
+   ],
+   "cor": "#e53935"
+  },
+  {
+   "forma": "toro",
+   "raio": 0.056,
+   "espessura": 0.003,
+   "pos": [
+    0,
+    0.12,
+    0
+   ],
+   "cor": "#ffffff",
+   "giro": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "toro",
+   "raio": 0.056,
+   "espessura": 0.003,
+   "pos": [
+    0,
+    0.25,
+    0
+   ],
+   "cor": "#ffffff",
+   "giro": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "toro",
+   "raio": 0.056,
+   "espessura": 0.003,
+   "pos": [
+    0,
+    0.38,
+    0
+   ],
+   "cor": "#ffffff",
+   "giro": [
+    90,
+    0,
+    0
+   ]
+  }
+ ]
+}

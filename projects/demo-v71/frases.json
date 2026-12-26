@@ -1,0 +1,50 @@
+[
+ {
+  "n": 1,
+  "texto": "Agora dá para achatar um objeto de uma vez, como esta caixa.",
+  "inicio": 0.0,
+  "fim": 3.8
+ },
+ {
+  "n": 2,
+  "texto": "Murchar também: a almofada perde o ar e enruga.",
+  "inicio": 3.8,
+  "fim": 7.6
+ },
+ {
+  "n": 3,
+  "texto": "A geladeira se parte ao meio e cada metade cai para um lado.",
+  "inicio": 7.6,
+  "fim": 11.4
+ },
+ {
+  "n": 4,
+  "texto": "E lascar: só a quina da mesa sai voando.",
+  "inicio": 11.4,
+  "fim": 15.2
+ },
+ {
+  "n": 5,
+  "texto": "Marcas em PNG: queimado, ferrugem, mofo, mancha de água e sujeira.",
+  "inicio": 15.2,
+  "fim": 19.0
+ },
+ {
+  "n": 6,
+  "texto": "Seis cômodos novos, como a cozinha de restaurante.",
+  "inicio": 19.0,
+  "fim": 22.8
+ },
+ {
+  "n": 7,
+  "texto": "E a sala de servidores, cheia de luzinhas.",
+  "inicio": 22.8,
+  "fim": 26.6
+ },
+ {
+  "n": 8,
+  "texto": "Na festa, o mascote assopra as velas do bolo.",
+  "inicio": 26.6,
+  "fim": 30.4
+ }
+]

@@ -1,0 +1,150 @@
+{
+ "id": "casal_rufos",
+ "nome": "Rufos de metal",
+ "categoria": "casas",
+ "descricao": "Chapas de metal dobradas onde o telhado da varanda encosta na parede",
+ "cores": {
+  "principal": "#d7e0e6"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.07,
+    0.24,
+    9.6
+   ],
+   "pos": [
+    -0.17,
+    2.56,
+    2.75
+   ],
+   "cor": "$principal",
+   "metal": 0.9
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.36,
+    0.03,
+    9.6
+   ],
+   "pos": [
+    0.0174,
+    2.5702,
+    2.75
+   ],
+   "cor": "$principal",
+   "giro": [
+    0,
+    0,
+    -10
+   ],
+   "metal": 0.9
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    5.95,
+    0.24,
+    0.07
+   ],
+   "pos": [
+    2.75,
+    2.56,
+    -1.97
+   ],
+   "cor": "$principal",
+   "metal": 0.9
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    5.95,
+    0.03,
+    0.36
+   ],
+   "pos": [
+    2.75,
+    2.5702,
+    -1.7826
+   ],
+   "cor": "$principal",
+   "giro": [
+    10,
+    0,
+    0
+   ],
+   "metal": 0.9
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.028,
+   "pos": [
+    -0.12,
+    2.74,
+    -1.2
+   ],
+   "cor": "#546e7a",
+   "metal": 0.8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.028,
+   "pos": [
+    -0.12,
+    2.74,
+    0.4
+   ],
+   "cor": "#546e7a",
+   "metal": 0.8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.028,
+   "pos": [
+    -0.12,
+    2.74,
+    2
+   ],
+   "cor": "#546e7a",
+   "metal": 0.8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.028,
+   "pos": [
+    -0.12,
+    2.74,
+    3.6
+   ],
+   "cor": "#546e7a",
+   "metal": 0.8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.028,
+   "pos": [
+    -0.12,
+    2.74,
+    5.2
+   ],
+   "cor": "#546e7a",
+   "metal": 0.8
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.028,
+   "pos": [
+    -0.12,
+    2.74,
+    6.8
+   ],
+   "cor": "#546e7a",
+   "metal": 0.8
+  }
+ ],
+ "ancoragem": {
+  "yMin": 2.539
+ }
+}

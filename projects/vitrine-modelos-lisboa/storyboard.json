@@ -1,0 +1,1613 @@
+{
+ "versao": 6,
+ "titulo": "Vitrine",
+ "narrador": "ninguem",
+ "ritmo": "corte",
+ "diretor": false,
+ "creditos": false,
+ "cenas": [
+  {
+   "ambiente": {
+    "fundo": "aeroporto",
+    "horario": "dia",
+    "sol": true,
+    "vida": false
+   },
+   "objetos": [
+    {
+     "id": "a",
+     "asset": "aviao_comercial",
+     "pos": [
+      100,
+      0,
+      -12
+     ],
+     "giro": -90
+    },
+    {
+     "id": "zz",
+     "asset": "nuvem",
+     "pos": [
+      -5000,
+      0,
+      -5000
+     ],
+     "movimentos": [
+      {
+       "de": 0,
+       "ate": 1.2,
+       "para": [
+        -5001,
+        0,
+        -5000
+       ]
+      }
+     ],
+     "anim": {
+      "pulsa": 0.1
+     }
+    }
+   ],
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     72,
+     9,
+     20
+    ],
+    "olha": [
+     100,
+     3,
+     -12
+    ],
+    "antiParede": false
+   },
+   "inicio": 0,
+   "fim": 1.2,
+   "transicao": "corte",
+   "narrador": false,
+   "diretor": false,
+   "fluxos": [
+    {
+     "material": "fumaca",
+     "origem": [
+      -5000,
+      0,
+      -5000
+     ],
+     "taxa": 2,
+     "de": 0,
+     "ate": 1.2
+    }
+   ]
+  },
+  {
+   "ambiente": {
+    "fundo": "aeroporto",
+    "horario": "dia",
+    "sol": true,
+    "vida": false
+   },
+   "objetos": [
+    {
+     "id": "a",
+     "asset": "aviao_comercial",
+     "pos": [
+      100,
+      0,
+      -12
+     ],
+     "giro": -90
+    },
+    {
+     "id": "zz",
+     "asset": "nuvem",
+     "pos": [
+      -5000,
+      0,
+      -5000
+     ],
+     "movimentos": [
+      {
+       "de": 1.2,
+       "ate": 2.4,
+       "para": [
+        -5001,
+        0,
+        -5000
+       ]
+      }
+     ],
+     "anim": {
+      "pulsa": 0.1
+     }
+    }
+   ],
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     118,
+     5,
+     14
+    ],
+    "olha": [
+     96,
+     3,
+     -12
+    ],
+    "antiParede": false
+   },
+   "inicio": 1.2,
+   "fim": 2.4,
+   "transicao": "corte",
+   "narrador": false,
+   "diretor": false,
+   "fluxos": [
+    {
+     "material": "fumaca",
+     "origem": [
+      -5000,
+      0,
+      -5000
+     ],
+     "taxa": 2,
+     "de": 1.2,
+     "ate": 2.4
+    }
+   ]
+  },
+  {
+   "ambiente": {
+    "fundo": "aeroporto",
+    "horario": "dia",
+    "sol": true,
+    "vida": false
+   },
+   "objetos": [
+    {
+     "id": "a",
+     "asset": "aviao_comercial",
+     "pos": [
+      100,
+      0,
+      -12
+     ],
+     "giro": -90
+    },
+    {
+     "id": "e",
+     "asset": "escada_embarque",
+     "pos": [
+      88.55,
+      0,
+      -8.1
+     ],
+     "giro": 180
+    },
+    {
+     "id": "p",
+     "asset": "patio_aeroporto",
+     "pos": [
+      95,
+      0,
+      -5
+     ]
+    },
+    {
+     "id": "zz",
+     "asset": "nuvem",
+     "pos": [
+      -5000,
+      0,
+      -5000
+     ],
+     "movimentos": [
+      {
+       "de": 2.4,
+       "ate": 3.6,
+       "para": [
+        -5001,
+        0,
+        -5000
+       ]
+      }
+     ],
+     "anim": {
+      "pulsa": 0.1
+     }
+    }
+   ],
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     95,
+     4.5,
+     8
+    ],
+    "olha": [
+     89,
+     2.2,
+     -8
+    ],
+    "antiParede": false
+   },
+   "inicio": 2.4,
+   "fim": 3.6,
+   "transicao": "corte",
+   "narrador": false,
+   "diretor": false,
+   "fluxos": [
+    {
+     "material": "fumaca",
+     "origem": [
+      -5000,
+      0,
+      -5000
+     ],
+     "taxa": 2,
+     "de": 2.4,
+     "ate": 3.6
+    }
+   ]
+  },
+  {
+   "ambiente": {
+    "fundo": "litoral",
+    "horario": "dia",
+    "vida": false
+   },
+   "objetos": [
+    {
+     "id": "c",
+     "asset": "interior_cabine",
+     "pos": [
+      3000,
+      150,
+      0
+     ]
+    },
+    {
+     "id": "k",
+     "asset": "cockpit_a320",
+     "pos": [
+      3000,
+      150,
+      0
+     ]
+    },
+    {
+     "id": "w",
+     "asset": "asa_externa",
+     "pos": [
+      3000,
+      150,
+      3.5
+     ]
+    },
+    {
+     "id": "zz",
+     "asset": "nuvem",
+     "pos": [
+      -5000,
+      0,
+      -5000
+     ],
+     "movimentos": [
+      {
+       "de": 3.6,
+       "ate": 4.8,
+       "para": [
+        -5001,
+        0,
+        -5000
+       ]
+      }
+     ],
+     "anim": {
+      "pulsa": 0.1
+     }
+    }
+   ],
+   "luzes": [
+    {
+     "tipo": "ponto",
+     "pos": [
+      3000,
+      152.05,
+      2
+     ],
+     "cor": "#fff3e0",
+     "intensidade": 3,
+     "bulbo": false
+    },
+    {
+     "tipo": "ponto",
+     "pos": [
+      3000,
+      152.05,
+      -3
+     ],
+     "cor": "#fff3e0",
+     "intensidade": 3,
+     "bulbo": false
+    }
+   ],
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     3000,
+     151.7,
+     -6.5
+    ],
+    "olha": [
+     3000,
+     151,
+     4
+    ],
+    "antiParede": false
+   },
+   "inicio": 3.6,
+   "fim": 4.8,
+   "transicao": "corte",
+   "narrador": false,
+   "diretor": false,
+   "fluxos": [
+    {
+     "material": "fumaca",
+     "origem": [
+      -5000,
+      0,
+      -5000
+     ],
+     "taxa": 2,
+     "de": 3.6,
+     "ate": 4.8
+    }
+   ]
+  },
+  {
+   "ambiente": {
+    "fundo": "litoral",
+    "horario": "dia",
+    "vida": false
+   },
+   "objetos": [
+    {
+     "id": "c",
+     "asset": "interior_cabine",
+     "pos": [
+      3000,
+      150,
+      0
+     ]
+    },
+    {
+     "id": "k",
+     "asset": "cockpit_a320",
+     "pos": [
+      3000,
+      150,
+      0
+     ]
+    },
+    {
+     "id": "w",
+     "asset": "asa_externa",
+     "pos": [
+      3000,
+      150,
+      3.5
+     ]
+    },
+    {
+     "id": "zz",
+     "asset": "nuvem",
+     "pos": [
+      -5000,
+      0,
+      -5000
+     ],
+     "movimentos": [
+      {
+       "de": 4.8,
+       "ate": 6,
+       "para": [
+        -5001,
+        0,
+        -5000
+       ]
+      }
+     ],
+     "anim": {
+      "pulsa": 0.1
+     }
+    }
+   ],
+   "luzes": [
+    {
+     "tipo": "ponto",
+     "pos": [
+      3000,
+      152,
+      6.4
+     ],
+     "cor": "#fff3e0",
+     "intensidade": 3.5,
+     "bulbo": false
+    }
+   ],
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     3000,
+     151.55,
+     5.4
+    ],
+    "olha": [
+     3000,
+     150.95,
+     8.2
+    ],
+    "antiParede": false
+   },
+   "inicio": 4.8,
+   "fim": 6,
+   "transicao": "corte",
+   "narrador": false,
+   "diretor": false,
+   "fluxos": [
+    {
+     "material": "fumaca",
+     "origem": [
+      -5000,
+      0,
+      -5000
+     ],
+     "taxa": 2,
+     "de": 4.8,
+     "ate": 6
+    }
+   ]
+  },
+  {
+   "ambiente": {
+    "fundo": "litoral",
+    "horario": "dia",
+    "vida": false
+   },
+   "objetos": [
+    {
+     "id": "c",
+     "asset": "interior_cabine",
+     "pos": [
+      3000,
+      150,
+      0
+     ]
+    },
+    {
+     "id": "w",
+     "asset": "asa_externa",
+     "pos": [
+      3000,
+      150,
+      3.5
+     ]
+    },
+    {
+     "id": "zz",
+     "asset": "nuvem",
+     "pos": [
+      -5000,
+      0,
+      -5000
+     ],
+     "movimentos": [
+      {
+       "de": 6,
+       "ate": 7.2,
+       "para": [
+        -5001,
+        0,
+        -5000
+       ]
+      }
+     ],
+     "anim": {
+      "pulsa": 0.1
+     }
+    }
+   ],
+   "luzes": [
+    {
+     "tipo": "ponto",
+     "pos": [
+      3000,
+      152.05,
+      2
+     ],
+     "cor": "#fff3e0",
+     "intensidade": 3,
+     "bulbo": false
+    }
+   ],
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     2998.15,
+     151.05,
+     1.25
+    ],
+    "olha": [
+     2994.3,
+     149.1,
+     3
+    ],
+    "antiParede": false
+   },
+   "inicio": 6,
+   "fim": 7.2,
+   "transicao": "corte",
+   "narrador": false,
+   "diretor": false,
+   "fluxos": [
+    {
+     "material": "fumaca",
+     "origem": [
+      -5000,
+      0,
+      -5000
+     ],
+     "taxa": 2,
+     "de": 6,
+     "ate": 7.2
+    }
+   ]
+  },
+  {
+   "ambiente": {
+    "fundo": "quarto",
+    "horario": "noite"
+   },
+   "objetos": [
+    {
+     "id": "t",
+     "asset": "celular_tiktok",
+     "pos": [
+      0.4,
+      1,
+      -1
+     ]
+    },
+    {
+     "id": "s",
+     "asset": "celular_site",
+     "pos": [
+      0.5,
+      1,
+      -1
+     ]
+    },
+    {
+     "id": "v",
+     "asset": "celular_compra",
+     "pos": [
+      0.6,
+      1,
+      -1
+     ]
+    },
+    {
+     "id": "zz",
+     "asset": "nuvem",
+     "pos": [
+      -5000,
+      0,
+      -5000
+     ],
+     "movimentos": [
+      {
+       "de": 7.2,
+       "ate": 8.4,
+       "para": [
+        -5001,
+        0,
+        -5000
+       ]
+      }
+     ],
+     "anim": {
+      "pulsa": 0.1
+     }
+    }
+   ],
+   "escritas": [
+    {
+     "texto": "PROMOÇÃO!",
+     "ancora": "t",
+     "face": "tras",
+     "altura": 0.14,
+     "cor": "#ffffff",
+     "largura": 0.05,
+     "estilo": "pintura"
+    },
+    {
+     "texto": "LISBOA",
+     "ancora": "t",
+     "face": "tras",
+     "altura": 0.077,
+     "cor": "#0d47a1",
+     "largura": 0.04,
+     "estilo": "pintura"
+    },
+    {
+     "texto": "R$ 2.200 IDA E VOLTA",
+     "ancora": "t",
+     "face": "tras",
+     "altura": 0.022,
+     "cor": "#ffffff",
+     "largura": 0.056,
+     "estilo": "pintura"
+    },
+    {
+     "texto": "pousar.com",
+     "ancora": "s",
+     "face": "tras",
+     "altura": 0.141,
+     "cor": "#ffffff",
+     "largura": 0.045,
+     "estilo": "pintura"
+    },
+    {
+     "texto": "LISBOA",
+     "ancora": "s",
+     "face": "tras",
+     "altura": 0.072,
+     "cor": "#0d47a1",
+     "largura": 0.04,
+     "estilo": "pintura"
+    },
+    {
+     "texto": "R$ 2.200",
+     "ancora": "s",
+     "face": "tras",
+     "altura": 0.047,
+     "cor": "#ff6d00",
+     "largura": 0.046,
+     "estilo": "pintura"
+    },
+    {
+     "texto": "COMPRAR",
+     "ancora": "s",
+     "face": "tras",
+     "altura": 0.022,
+     "cor": "#ffffff",
+     "largura": 0.04,
+     "estilo": "pintura"
+    },
+    {
+     "texto": "pousar.com",
+     "ancora": "v",
+     "face": "tras",
+     "altura": 0.141,
+     "cor": "#ffffff",
+     "largura": 0.045,
+     "estilo": "pintura"
+    },
+    {
+     "texto": "COMPRA APROVADA",
+     "ancora": "v",
+     "face": "tras",
+     "altura": 0.084,
+     "cor": "#2e7d32",
+     "largura": 0.06,
+     "estilo": "pintura"
+    },
+    {
+     "texto": "SÃO PAULO - LISBOA",
+     "ancora": "v",
+     "face": "tras",
+     "altura": 0.055,
+     "cor": "#0d47a1",
+     "largura": 0.05,
+     "estilo": "pintura"
+    },
+    {
+     "texto": "VOO EM 4 DIAS",
+     "ancora": "v",
+     "face": "tras",
+     "altura": 0.037,
+     "cor": "#e65100",
+     "largura": 0.046,
+     "estilo": "pintura"
+    }
+   ],
+   "luzes": [
+    {
+     "tipo": "ponto",
+     "pos": [
+      0.5,
+      1.3,
+      -1.6
+     ],
+     "cor": "#fff3e0",
+     "intensidade": 1.5,
+     "bulbo": false
+    }
+   ],
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     0.5,
+     1.085,
+     -1.62
+    ],
+    "olha": [
+     0.5,
+     1.085,
+     -1
+    ],
+    "antiParede": false
+   },
+   "inicio": 7.2,
+   "fim": 8.4,
+   "transicao": "corte",
+   "narrador": false,
+   "diretor": false,
+   "fluxos": [
+    {
+     "material": "fumaca",
+     "origem": [
+      -5000,
+      0,
+      -5000
+     ],
+     "taxa": 2,
+     "de": 7.2,
+     "ate": 8.4
+    }
+   ]
+  },
+  {
+   "ambiente": {
+    "fundo": "quarto",
+    "horario": "noite"
+   },
+   "objetos": [
+    {
+     "id": "m",
+     "asset": "mala_base",
+     "pos": [
+      -1.45,
+      0.52,
+      -3.35
+     ]
+    },
+    {
+     "id": "t",
+     "asset": "mala_tampa",
+     "pos": [
+      -1.45,
+      0.75,
+      -3.68
+     ]
+    },
+    {
+     "id": "r1",
+     "asset": "roupa_dobrada",
+     "variante": "amarela",
+     "pos": [
+      -1.45,
+      0.56,
+      -3.5
+     ]
+    },
+    {
+     "id": "r2",
+     "asset": "roupa_dobrada",
+     "variante": "vermelha",
+     "pos": [
+      -1.45,
+      0.6,
+      -3.22
+     ]
+    },
+    {
+     "id": "r3",
+     "asset": "roupa_dobrada",
+     "pos": [
+      -0.7,
+      0.52,
+      -3.35
+     ]
+    },
+    {
+     "id": "zz",
+     "asset": "nuvem",
+     "pos": [
+      -5000,
+      0,
+      -5000
+     ],
+     "movimentos": [
+      {
+       "de": 8.4,
+       "ate": 9.6,
+       "para": [
+        -5001,
+        0,
+        -5000
+       ]
+      }
+     ],
+     "anim": {
+      "pulsa": 0.1
+     }
+    }
+   ],
+   "luzes": [
+    {
+     "tipo": "ponto",
+     "pos": [
+      -0.4,
+      1.6,
+      -2.4
+     ],
+     "cor": "#fff3e0",
+     "intensidade": 2.2,
+     "bulbo": false
+    }
+   ],
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     0.2,
+     1.6,
+     -2
+    ],
+    "olha": [
+     -1.3,
+     0.6,
+     -3.4
+    ],
+    "antiParede": false
+   },
+   "inicio": 8.4,
+   "fim": 9.6,
+   "transicao": "corte",
+   "narrador": false,
+   "diretor": false,
+   "fluxos": [
+    {
+     "material": "fumaca",
+     "origem": [
+      -5000,
+      0,
+      -5000
+     ],
+     "taxa": 2,
+     "de": 8.4,
+     "ate": 9.6
+    }
+   ]
+  },
+  {
+   "ambiente": {
+    "fundo": "bairro",
+    "horario": "dia",
+    "sol": true,
+    "vida": false
+   },
+   "objetos": [
+    {
+     "id": "car",
+     "asset": "carro_app",
+     "pos": [
+      -0.5,
+      -5.6
+     ],
+     "giro": 90
+    },
+    {
+     "id": "p",
+     "asset": "porta_carro_tras",
+     "pos": [
+      -0.55,
+      0,
+      -4.75
+     ],
+     "giro": 155
+    },
+    {
+     "id": "zz",
+     "asset": "nuvem",
+     "pos": [
+      -5000,
+      0,
+      -5000
+     ],
+     "movimentos": [
+      {
+       "de": 9.6,
+       "ate": 10.8,
+       "para": [
+        -5001,
+        0,
+        -5000
+       ]
+      }
+     ],
+     "anim": {
+      "pulsa": 0.1
+     }
+    }
+   ],
+   "personagens": [
+    {
+     "id": "mot",
+     "preset": "taxista_homem",
+     "pos": [
+      -0.35,
+      0,
+      -5.98
+     ],
+     "giro": 90,
+     "acoes": [
+      {
+       "clip": "sit",
+       "params": {
+        "seatHeight": 0.5,
+        "arms": "wheel"
+       }
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     2.8,
+     1.9,
+     -1.2
+    ],
+    "olha": [
+     -0.5,
+     0.9,
+     -5.6
+    ],
+    "antiParede": false
+   },
+   "inicio": 9.6,
+   "fim": 10.8,
+   "transicao": "corte",
+   "narrador": false,
+   "diretor": false,
+   "fluxos": [
+    {
+     "material": "fumaca",
+     "origem": [
+      -5000,
+      0,
+      -5000
+     ],
+     "taxa": 2,
+     "de": 9.6,
+     "ate": 10.8
+    }
+   ]
+  },
+  {
+   "ambiente": {
+    "fundo": "recepcao",
+    "vida": false
+   },
+   "objetos": [
+    {
+     "id": "b",
+     "asset": "balcao_checkin",
+     "pos": [
+      0,
+      -2.2
+     ]
+    },
+    {
+     "id": "f",
+     "asset": "organizador_fila",
+     "pos": [
+      -0.4,
+      -1.4
+     ]
+    },
+    {
+     "id": "m",
+     "asset": "mala_viagem",
+     "variante": "amarela",
+     "escala": 1.25,
+     "pos": [
+      1.6,
+      0.29,
+      -2.05
+     ]
+    },
+    {
+     "id": "zz",
+     "asset": "nuvem",
+     "pos": [
+      -5000,
+      0,
+      -5000
+     ],
+     "movimentos": [
+      {
+       "de": 10.8,
+       "ate": 12,
+       "para": [
+        -5001,
+        0,
+        -5000
+       ]
+      }
+     ],
+     "anim": {
+      "pulsa": 0.1
+     }
+    }
+   ],
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     -2.4,
+     2.25,
+     2.2
+    ],
+    "olha": [
+     0.55,
+     1,
+     -2.6
+    ],
+    "antiParede": false
+   },
+   "inicio": 10.8,
+   "fim": 12,
+   "transicao": "corte",
+   "narrador": false,
+   "diretor": false,
+   "fluxos": [
+    {
+     "material": "fumaca",
+     "origem": [
+      -5000,
+      0,
+      -5000
+     ],
+     "taxa": 2,
+     "de": 10.8,
+     "ate": 12
+    }
+   ]
+  },
+  {
+   "ambiente": {
+    "fundo": "recepcao",
+    "vida": false
+   },
+   "objetos": [
+    {
+     "id": "r",
+     "asset": "raio_x_bagagem",
+     "pos": [
+      0,
+      -1.5
+     ]
+    },
+    {
+     "id": "d",
+     "asset": "detector_metais",
+     "pos": [
+      -2.8,
+      0.4
+     ]
+    },
+    {
+     "id": "m",
+     "asset": "mala_base",
+     "pos": [
+      3.1,
+      0.86,
+      -1.5
+     ],
+     "escala": 0.85
+    },
+    {
+     "id": "t",
+     "asset": "mala_tampa",
+     "pos": [
+      3.1,
+      1.056,
+      -1.78
+     ],
+     "escala": 0.85
+    },
+    {
+     "id": "zz",
+     "asset": "nuvem",
+     "pos": [
+      -5000,
+      0,
+      -5000
+     ],
+     "movimentos": [
+      {
+       "de": 12,
+       "ate": 13.2,
+       "para": [
+        -5001,
+        0,
+        -5000
+       ]
+      }
+     ],
+     "anim": {
+      "pulsa": 0.1
+     }
+    }
+   ],
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     1,
+     2.4,
+     3.2
+    ],
+    "olha": [
+     1.2,
+     0.9,
+     -1.5
+    ],
+    "antiParede": false
+   },
+   "inicio": 12,
+   "fim": 13.2,
+   "transicao": "corte",
+   "narrador": false,
+   "diretor": false,
+   "fluxos": [
+    {
+     "material": "fumaca",
+     "origem": [
+      -5000,
+      0,
+      -5000
+     ],
+     "taxa": 2,
+     "de": 12,
+     "ate": 13.2
+    }
+   ]
+  },
+  {
+   "ambiente": {
+    "fundo": "recepcao",
+    "vida": false
+   },
+   "objetos": [
+    {
+     "id": "g",
+     "asset": "cabine_imigracao",
+     "pos": [
+      0,
+      -1.5
+     ]
+    },
+    {
+     "id": "p",
+     "asset": "passaporte_aberto",
+     "escala": 1.3,
+     "pos": [
+      -0.05,
+      0.77,
+      -1.62
+     ]
+    },
+    {
+     "id": "c",
+     "asset": "carimbo",
+     "escala": 1.4,
+     "pos": [
+      0.35,
+      0.77,
+      -1.75
+     ]
+    },
+    {
+     "id": "k",
+     "asset": "marca_carimbo",
+     "escala": 1.3,
+     "pos": [
+      0,
+      0.787,
+      -1.62
+     ]
+    },
+    {
+     "id": "zz",
+     "asset": "nuvem",
+     "pos": [
+      -5000,
+      0,
+      -5000
+     ],
+     "movimentos": [
+      {
+       "de": 13.2,
+       "ate": 14.4,
+       "para": [
+        -5001,
+        0,
+        -5000
+       ]
+      }
+     ],
+     "anim": {
+      "pulsa": 0.1
+     }
+    }
+   ],
+   "luzes": [
+    {
+     "tipo": "ponto",
+     "pos": [
+      0,
+      2,
+      -2
+     ],
+     "cor": "#fff3e0",
+     "intensidade": 2.5,
+     "bulbo": false
+    }
+   ],
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     -0.55,
+     1.45,
+     -2.65
+    ],
+    "olha": [
+     0,
+     0.8,
+     -1.62
+    ],
+    "antiParede": false
+   },
+   "inicio": 13.2,
+   "fim": 14.4,
+   "transicao": "corte",
+   "narrador": false,
+   "diretor": false,
+   "fluxos": [
+    {
+     "material": "fumaca",
+     "origem": [
+      -5000,
+      0,
+      -5000
+     ],
+     "taxa": 2,
+     "de": 13.2,
+     "ate": 14.4
+    }
+   ]
+  },
+  {
+   "ambiente": {
+    "fundo": "aeroporto",
+    "horario": "dia",
+    "sol": true,
+    "vida": false
+   },
+   "objetos": [
+    {
+     "id": "s",
+     "asset": "sala_embarque",
+     "pos": [
+      100,
+      0,
+      30
+     ]
+    },
+    {
+     "id": "l1",
+     "asset": "longarina_aeroporto",
+     "pos": [
+      95.8,
+      0,
+      30.5
+     ],
+     "giro": 180
+    },
+    {
+     "id": "l2",
+     "asset": "longarina_aeroporto",
+     "pos": [
+      98.8,
+      0,
+      30.5
+     ],
+     "giro": 180
+    },
+    {
+     "id": "l3",
+     "asset": "longarina_aeroporto",
+     "pos": [
+      95.8,
+      0,
+      33
+     ],
+     "giro": 180
+    },
+    {
+     "id": "a",
+     "asset": "aviao_comercial",
+     "pos": [
+      100,
+      0,
+      -12
+     ],
+     "giro": -90
+    },
+    {
+     "id": "zz",
+     "asset": "nuvem",
+     "pos": [
+      -5000,
+      0,
+      -5000
+     ],
+     "movimentos": [
+      {
+       "de": 14.4,
+       "ate": 15.6,
+       "para": [
+        -5001,
+        0,
+        -5000
+       ]
+      }
+     ],
+     "anim": {
+      "pulsa": 0.1
+     }
+    }
+   ],
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     93,
+     1.75,
+     34.4
+    ],
+    "olha": [
+     99,
+     1.2,
+     26.5
+    ],
+    "antiParede": false
+   },
+   "inicio": 14.4,
+   "fim": 15.6,
+   "transicao": "corte",
+   "narrador": false,
+   "diretor": false,
+   "fluxos": [
+    {
+     "material": "fumaca",
+     "origem": [
+      -5000,
+      0,
+      -5000
+     ],
+     "taxa": 2,
+     "de": 14.4,
+     "ate": 15.6
+    }
+   ]
+  },
+  {
+   "ambiente": {
+    "fundo": "litoral",
+    "horario": "dia",
+    "vida": false
+   },
+   "objetos": [
+    {
+     "id": "c",
+     "asset": "interior_cabine",
+     "pos": [
+      3000,
+      150,
+      0
+     ]
+    },
+    {
+     "id": "k",
+     "asset": "carrinho_bordo",
+     "pos": [
+      3000,
+      150,
+      2.75
+     ],
+     "giro": 90
+    },
+    {
+     "id": "zz",
+     "asset": "nuvem",
+     "pos": [
+      -5000,
+      0,
+      -5000
+     ],
+     "movimentos": [
+      {
+       "de": 15.6,
+       "ate": 16.8,
+       "para": [
+        -5001,
+        0,
+        -5000
+       ]
+      }
+     ],
+     "anim": {
+      "pulsa": 0.1
+     }
+    }
+   ],
+   "luzes": [
+    {
+     "tipo": "ponto",
+     "pos": [
+      3000,
+      152.05,
+      2
+     ],
+     "cor": "#fff3e0",
+     "intensidade": 3,
+     "bulbo": false
+    }
+   ],
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     3000.6,
+     151.5,
+     0.6
+    ],
+    "olha": [
+     3000,
+     150.6,
+     2.75
+    ],
+    "antiParede": false
+   },
+   "inicio": 15.6,
+   "fim": 16.8,
+   "transicao": "corte",
+   "narrador": false,
+   "diretor": false,
+   "fluxos": [
+    {
+     "material": "fumaca",
+     "origem": [
+      -5000,
+      0,
+      -5000
+     ],
+     "taxa": 2,
+     "de": 15.6,
+     "ate": 16.8
+    }
+   ]
+  },
+  {
+   "ambiente": {
+    "fundo": "litoral",
+    "horario": "dia",
+    "vida": false
+   },
+   "objetos": [
+    {
+     "id": "o",
+     "asset": "oceano",
+     "pos": [
+      3000,
+      0.3,
+      -300
+     ]
+    },
+    {
+     "id": "i",
+     "asset": "ilha_grande",
+     "pos": [
+      3260,
+      0.3,
+      40
+     ]
+    },
+    {
+     "id": "j",
+     "asset": "aviao_comercial_voo",
+     "pos": [
+      3000,
+      90,
+      -400
+     ],
+     "anim": {
+      "eixo": "x",
+      "giro": [
+       [
+        0,
+        30
+       ]
+      ]
+     }
+    },
+    {
+     "id": "zz",
+     "asset": "nuvem",
+     "pos": [
+      -5000,
+      0,
+      -5000
+     ],
+     "movimentos": [
+      {
+       "de": 16.8,
+       "ate": 18,
+       "para": [
+        -5001,
+        0,
+        -5000
+       ]
+      }
+     ],
+     "anim": {
+      "pulsa": 0.1
+     }
+    }
+   ],
+   "camera": {
+    "tipo": "fixa",
+    "pos": [
+     2990,
+     115,
+     -460
+    ],
+    "olha": [
+     3080,
+     40,
+     -150
+    ],
+    "antiParede": false
+   },
+   "inicio": 16.8,
+   "fim": 18,
+   "transicao": "corte",
+   "narrador": false,
+   "diretor": false,
+   "fluxos": [
+    {
+     "material": "fumaca",
+     "origem": [
+      -5000,
+      0,
+      -5000
+     ],
+     "taxa": 2,
+     "de": 16.8,
+     "ate": 18
+    }
+   ]
+  }
+ ]
+}

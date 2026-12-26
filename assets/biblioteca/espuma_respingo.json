@@ -1,4 +1,5 @@
 {
+ "ancoragem": {"origem": "origem do respingo", "yMin": -0.214},
  "id": "espuma_respingo",
  "nome": "Respingo na água",
  "categoria": "natureza",

@@ -1,0 +1,48 @@
+{
+ "id": "casal_poca",
+ "nome": "Poça de água",
+ "categoria": "interior",
+ "descricao": "Poça azul no chão, crescendo da quina",
+ "cores": {
+  "principal": "#4fc3f7"
+ },
+ "pecas": [
+  {
+   "forma": "esfera",
+   "raio": 1,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "achatar": [
+    2.2,
+    0.02,
+    1.8
+   ],
+   "opacidade": 0.72,
+   "lados": 32
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.8,
+   "pos": [
+    1.3,
+    0.004,
+    0.8
+   ],
+   "cor": "$principal",
+   "achatar": [
+    1.2,
+    0.02,
+    1
+   ],
+   "opacidade": 0.72,
+   "lados": 24
+  }
+ ],
+ "ancoragem": {
+  "yMin": -0.02
+ }
+}

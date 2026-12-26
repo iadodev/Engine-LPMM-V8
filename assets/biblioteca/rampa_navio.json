@@ -1,0 +1,217 @@
+{
+ "id": "rampa_navio",
+ "nome": "Escada de bordo",
+ "categoria": "transporte",
+ "descricao": "Escada de embarque de navio (18 degraus com corrimão): do chão em x=0 até y=5,4 em x=-5",
+ "cores": {
+  "principal": "#607d8b"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.42,
+    0.06,
+    1.1
+   ],
+   "pos": [
+    -0.28,
+    0.27,
+    0
+   ],
+   "cor": "#cfd8dc",
+   "repetir": {
+    "n": 18,
+    "passo": [
+     -0.278,
+     0.3,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    7.3593,
+    0.2,
+    0.06
+   ],
+   "pos": [
+    -2.4266,
+    2.7179,
+    -0.58
+   ],
+   "cor": "$principal",
+   "giro": [
+    0,
+    0,
+    132.7974
+   ]
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     0.1,
+     1.05,
+     -0.58
+    ],
+    [
+     -5,
+     6.5,
+     -0.58
+    ],
+    [
+     -5.8,
+     6.5,
+     -0.58
+    ]
+   ],
+   "raio": 0.035,
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     0.1,
+     0.6,
+     -0.58
+    ],
+    [
+     -5,
+     6.05,
+     -0.58
+    ]
+   ],
+   "raio": 0.022,
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.025,
+   "altura": 1.15,
+   "pos": [
+    -0.15,
+    0.15,
+    -0.58
+   ],
+   "cor": "#eceff1",
+   "repetir": {
+    "n": 7,
+    "passo": [
+     -0.8,
+     0.86,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    7.3593,
+    0.2,
+    0.06
+   ],
+   "pos": [
+    -2.4266,
+    2.7179,
+    0.58
+   ],
+   "cor": "$principal",
+   "giro": [
+    0,
+    0,
+    132.7974
+   ]
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     0.1,
+     1.05,
+     0.58
+    ],
+    [
+     -5,
+     6.5,
+     0.58
+    ],
+    [
+     -5.8,
+     6.5,
+     0.58
+    ]
+   ],
+   "raio": 0.035,
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     0.1,
+     0.6,
+     0.58
+    ],
+    [
+     -5,
+     6.05,
+     0.58
+    ]
+   ],
+   "raio": 0.022,
+   "cor": "#eceff1"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.025,
+   "altura": 1.15,
+   "pos": [
+    -0.15,
+    0.15,
+    0.58
+   ],
+   "cor": "#eceff1",
+   "repetir": {
+    "n": 7,
+    "passo": [
+     -0.8,
+     0.86,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.16,
+   "altura": 1.1,
+   "pos": [
+    0,
+    0.16,
+    -0.55
+   ],
+   "cor": "#263238",
+   "giro": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1,
+    0.08,
+    1.2
+   ],
+   "pos": [
+    -5.4,
+    5.38,
+    0
+   ],
+   "cor": "#cfd8dc"
+  }
+ ]
+}

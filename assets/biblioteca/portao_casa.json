@@ -1,0 +1,298 @@
+{
+ "id": "portao_casa",
+ "nome": "Muro baixo com portão",
+ "categoria": "urbano",
+ "descricao": "Frente de casa de 8 m: muro de 1,05 m com capeamento, dois pilares e portão de grade fechado no meio (1,3 m); frente +Z",
+ "cores": {
+  "principal": "#f5dca8",
+  "grade": "#2e6f5e"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    3.1,
+    1,
+    0.16
+   ],
+   "pos": [
+    -2.45,
+    0,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    3.2,
+    0.07,
+    0.24
+   ],
+   "pos": [
+    -2.45,
+    0.995,
+    0
+   ],
+   "cor": "#ffffff"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    3.12,
+    0.28,
+    0.18
+   ],
+   "pos": [
+    -2.45,
+    0,
+    0.01
+   ],
+   "cor": "#b98d5f"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.3,
+    1.44,
+    0.3
+   ],
+   "pos": [
+    -0.8,
+    0,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.38,
+    0.08,
+    0.38
+   ],
+   "pos": [
+    -0.8,
+    1.43,
+    0
+   ],
+   "cor": "#ffffff"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.11,
+   "pos": [
+    -0.8,
+    1.6,
+    0
+   ],
+   "cor": "#fff3c4",
+   "brilho": 0.5
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    3.1,
+    1,
+    0.16
+   ],
+   "pos": [
+    2.45,
+    0,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    3.2,
+    0.07,
+    0.24
+   ],
+   "pos": [
+    2.45,
+    0.995,
+    0
+   ],
+   "cor": "#ffffff"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    3.12,
+    0.28,
+    0.18
+   ],
+   "pos": [
+    2.45,
+    0,
+    0.01
+   ],
+   "cor": "#b98d5f"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.3,
+    1.44,
+    0.3
+   ],
+   "pos": [
+    0.8,
+    0,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.38,
+    0.08,
+    0.38
+   ],
+   "pos": [
+    0.8,
+    1.43,
+    0
+   ],
+   "cor": "#ffffff"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.11,
+   "pos": [
+    0.8,
+    1.6,
+    0
+   ],
+   "cor": "#fff3c4",
+   "brilho": 0.5
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.28,
+    0.06,
+    0.05
+   ],
+   "pos": [
+    0,
+    0.09,
+    0
+   ],
+   "cor": "$grade"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.28,
+    0.05,
+    0.05
+   ],
+   "pos": [
+    0,
+    0.595,
+    0
+   ],
+   "cor": "$grade"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.28,
+    0.06,
+    0.05
+   ],
+   "pos": [
+    0,
+    1.15,
+    0
+   ],
+   "cor": "$grade"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.016,
+   "altura": 1.18,
+   "pos": [
+    -0.6,
+    0.1,
+    0
+   ],
+   "cor": "$grade",
+   "repetir": {
+    "n": 11,
+    "passo": [
+     0.12,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cone",
+   "raio": 0.026,
+   "altura": 0.08,
+   "pos": [
+    -0.6,
+    1.28,
+    0
+   ],
+   "cor": "$grade",
+   "repetir": {
+    "n": 11,
+    "passo": [
+     0.12,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.1,
+    0.14,
+    0.04
+   ],
+   "pos": [
+    0.04,
+    0.65,
+    0.04
+   ],
+   "cor": "#c9a24a",
+   "metal": 0.5
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.3,
+    0.2,
+    0.06
+   ],
+   "pos": [
+    1.5,
+    0.68,
+    0.1
+   ],
+   "cor": "#1e5fa8",
+   "arredondar": 0.01
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.2,
+    0.02,
+    0.01
+   ],
+   "pos": [
+    1.5,
+    0.82,
+    0.135
+   ],
+   "cor": "#0b2340"
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "id": "anel_ciclo",
+ "nome": "Anel do ciclo",
+ "categoria": "objetos",
+ "descricao": "Anel verde deitado de 9 m de raio com uma abertura (do ângulo 335° ao 360°) e setas no sentido da volta",
+ "cores": {
+  "principal": "#ffd54f"
+ },
+ "pecas": [
+  {
+   "forma": "toro",
+   "raio": 9,
+   "espessura": 0.36,
+   "pos": [
+    0,
+    0.25,
+    0
+   ],
+   "cor": "$principal",
+   "giro": [
+    -90,
+    0,
+    0
+   ],
+   "arco": 335,
+   "brilho": 0.4,
+   "lados": 72
+  },
+  {
+   "forma": "cone",
+   "raio": 1,
+   "altura": 1.6,
+   "pos": [
+    4.5,
+    0.25,
+    -7.7942
+   ],
+   "cor": "$principal",
+   "giro": [
+    -33.6901,
+    -25.6589,
+    73.8979
+   ],
+   "brilho": 0.4,
+   "lados": 14
+  },
+  {
+   "forma": "cone",
+   "raio": 1,
+   "altura": 1.6,
+   "pos": [
+    -7.7942,
+    0.25,
+    -4.5
+   ],
+   "cor": "$principal",
+   "giro": [
+    73.8979,
+    25.6589,
+    33.6901
+   ],
+   "brilho": 0.4,
+   "lados": 14
+  },
+  {
+   "forma": "cone",
+   "raio": 1,
+   "altura": 1.6,
+   "pos": [
+    -4.5,
+    0.25,
+    7.7942
+   ],
+   "cor": "$principal",
+   "giro": [
+    33.6901,
+    -25.6589,
+    -73.8979
+   ],
+   "brilho": 0.4,
+   "lados": 14
+  },
+  {
+   "forma": "cone",
+   "raio": 1,
+   "altura": 1.6,
+   "pos": [
+    7.7942,
+    0.25,
+    4.5
+   ],
+   "cor": "$principal",
+   "giro": [
+    -73.8979,
+    25.6589,
+    -33.6901
+   ],
+   "brilho": 0.4,
+   "lados": 14
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "id": "asa_flex_5",
+ "nome": "Asa que dobra, pedaço 5 de 6",
+ "categoria": "transporte",
+ "descricao": "Pedaço 5 da asa de avião que dobra (2,6 m para -X; dobradiça no eixo Z da origem)",
+ "cores": {
+  "principal": "#c8d0d7",
+  "faixa": "#00897b",
+  "faixa2": "#fdd835",
+  "motor": "#e6eaed"
+ },
+ "pecas": [
+  {
+   "forma": "extrusao",
+   "pontos": [
+    [
+     0.02,
+     -3.066
+    ],
+    [
+     0.02,
+     -4.756
+    ],
+    [
+     -2.62,
+     -5.484
+    ],
+    [
+     -2.62,
+     -4.216
+    ]
+   ],
+   "profundidade": 0.219,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "giro": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "extrusao",
+   "pontos": [
+    [
+     0.02,
+     -2.884
+    ],
+    [
+     0.02,
+     -3.118
+    ],
+    [
+     -2.62,
+     -4.256
+    ],
+    [
+     -2.62,
+     -4.08
+    ]
+   ],
+   "profundidade": 0.1314,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "#eef2f5",
+   "giro": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "extrusao",
+   "pontos": [
+    [
+     0.02,
+     -4.782
+    ],
+    [
+     0.02,
+     -5.484
+    ],
+    [
+     -2.62,
+     -6.03
+    ],
+    [
+     -2.62,
+     -5.503
+    ]
+   ],
+   "profundidade": 0.08760000000000001,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "#aeb8c0",
+   "giro": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "extrusao",
+   "pontos": [
+    [
+     0.02,
+     -4.743
+    ],
+    [
+     0.02,
+     -4.795
+    ],
+    [
+     -2.62,
+     -5.513
+    ],
+    [
+     -2.62,
+     -5.474
+    ]
+   ],
+   "profundidade": 0.1095,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "#5f6b75",
+   "giro": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    2.6,
+    0.012,
+    0.05
+   ],
+   "pos": [
+    -1.3,
+    0.1085,
+    -4.392
+   ],
+   "cor": "#8f9aa3",
+   "giro": [
+    0,
+    -24.702,
+    0
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.24,
+    0.3,
+    1.6
+   ],
+   "pos": [
+    -1.56,
+    -0.3395,
+    -5.577
+   ],
+   "cor": "#aeb8c0",
+   "arredondar": 0.08
+  }
+ ]
+}

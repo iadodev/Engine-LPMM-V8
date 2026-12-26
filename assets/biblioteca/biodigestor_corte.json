@@ -1,0 +1,169 @@
+{
+ "id": "biodigestor_corte",
+ "nome": "Biodigestor em corte",
+ "categoria": "energia",
+ "descricao": "Tanque enterrado de 5 × 2,6 m de fundo visto em corte (boca no chão, y=0; fundo em y=-2,6): paredes, caixa de entrada à esquerda, saída à direita e bocal do gás; ponha \"agua_subindo\" dentro e \"cupula_gas\" em cima",
+ "cores": {
+  "principal": "#b7bbb8"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.22,
+    2.8,
+    3
+   ],
+   "pos": [
+    -2.6,
+    -2.7,
+    -1
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.22,
+    2.8,
+    3
+   ],
+   "pos": [
+    2.6,
+    -2.7,
+    -1
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    5.42,
+    0.2,
+    3
+   ],
+   "pos": [
+    0,
+    -2.8,
+    -1
+   ],
+   "cor": "#9ea3a0"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    5.2,
+    2.8,
+    0.16
+   ],
+   "pos": [
+    0,
+    -2.7,
+    -2.45
+   ],
+   "cor": "#8b908d"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.5,
+    0.7,
+    1.5
+   ],
+   "pos": [
+    -4.1,
+    0,
+    -0.8
+   ],
+   "cor": "#c9cdc9"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.16,
+    0.05,
+    1.16
+   ],
+   "pos": [
+    -4.1,
+    0.685,
+    -0.8
+   ],
+   "cor": "#5d4024"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     -4.1,
+     0.1,
+     0.1
+    ],
+    [
+     -3.7,
+     -0.5,
+     0.3
+    ],
+    [
+     -2.5,
+     -1.9,
+     0.3
+    ]
+   ],
+   "raio": 0.2,
+   "cor": "#e8ece9"
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     2.5,
+     -1.2,
+     0.3
+    ],
+    [
+     3.5,
+     -0.4,
+     0.3
+    ],
+    [
+     4,
+     0.15,
+     0.1
+    ]
+   ],
+   "raio": 0.2,
+   "cor": "#e8ece9"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.5,
+    0.6,
+    1.5
+   ],
+   "pos": [
+    4.4,
+    -0.55,
+    -0.5
+   ],
+   "cor": "#c9cdc9"
+  },
+  {
+   "forma": "toro",
+   "raio": 2.45,
+   "espessura": 0.12,
+   "pos": [
+    0,
+    0.06,
+    -1
+   ],
+   "cor": "#37474f",
+   "giro": [
+    90,
+    0,
+    0
+   ]
+  }
+ ]
+}

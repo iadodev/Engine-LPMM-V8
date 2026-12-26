@@ -1,0 +1,164 @@
+{
+ "id": "piso_praca",
+ "nome": "Piso de praça",
+ "categoria": "urbano",
+ "descricao": "Piso de pedra de 260 × 260 m com juntas em grade (topo em y=0)",
+ "cores": {
+  "principal": "#d9c7a3",
+  "junta": "#c2ad86"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    260,
+    0.3,
+    260
+   ],
+   "pos": [
+    0,
+    -0.3,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.09,
+    0.012,
+    200
+   ],
+   "pos": [
+    -60,
+    -0.001,
+    0
+   ],
+   "cor": "$junta",
+   "repetir": {
+    "n": 20,
+    "passo": [
+     2,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    200,
+    0.012,
+    0.09
+   ],
+   "pos": [
+    0,
+    -0.001,
+    0
+   ],
+   "cor": "$junta",
+   "repetir": {
+    "n": 20,
+    "passo": [
+     0,
+     0,
+     2
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.09,
+    0.012,
+    200
+   ],
+   "pos": [
+    -20,
+    -0.001,
+    0
+   ],
+   "cor": "$junta",
+   "repetir": {
+    "n": 20,
+    "passo": [
+     2,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    200,
+    0.012,
+    0.09
+   ],
+   "pos": [
+    0,
+    -0.001,
+    40
+   ],
+   "cor": "$junta",
+   "repetir": {
+    "n": 20,
+    "passo": [
+     0,
+     0,
+     2
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.09,
+    0.012,
+    200
+   ],
+   "pos": [
+    20,
+    -0.001,
+    0
+   ],
+   "cor": "$junta",
+   "repetir": {
+    "n": 20,
+    "passo": [
+     2,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    200,
+    0.012,
+    0.09
+   ],
+   "pos": [
+    0,
+    -0.001,
+    80
+   ],
+   "cor": "$junta",
+   "repetir": {
+    "n": 20,
+    "passo": [
+     0,
+     0,
+     2
+    ]
+   }
+  }
+ ],
+ "variantes": {
+  "areia": {
+   "principal": "#e0b98a",
+   "junta": "#c99a66"
+  }
+ }
+}

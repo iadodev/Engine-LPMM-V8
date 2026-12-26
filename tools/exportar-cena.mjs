@@ -62,6 +62,7 @@
 // Node); no JSON vai só o hash dos pixels. Escritas são forçadas p/ a
 // resolução cheia do canvas (como perto da câmera no render JS).
 
+import {planeNear} from '../engine/v8/depth.js'
 import { createHash } from 'node:crypto';
 import { deflateRawSync } from 'node:zlib';
 import { Canvas2D, fontesUsadas } from './canvas2d.mjs';
@@ -96,6 +97,7 @@ const { prepararStoryboard } = await import('../engine/padroes.js');
 const { construirCena, atualizarCena, trajeto, resolverPonto } = await import('../engine/cena.js');
 const { sincronizarInstancias } = await import('../engine/lotes.js');
 const { criarCameraEm } = await import('../engine/camera.js');
+const { solDeCinema, posicionarSol, luzDeCinema, contraluz, posicionarContraluz, noiteDeCinema } = await import('../engine/v8/cinema.js');
 const { aplicarSubmerso } = await import('../engine/submerso.js');
 const { horarioEm, aplicarHorario, ELEV } = await import('../engine/horario.js');
 // V7: imagens PNG (rachaduras) lidas do disco na hora em que a textura é criada
@@ -122,13 +124,19 @@ const modoBinario = args.includes('--binario');
 const modoTrilhas = args.includes('--trilhas') || modoBinario;
 const modoPartes = args.includes('--em-partes');
 const modoPrevia = args.includes('--previa');
-const cenaFiltro = valorArg('--cena') === null ? null : Number(valorArg('--cena'));
-if (cenaFiltro !== null && (!Number.isInteger(cenaFiltro) || cenaFiltro < 0)) uso();
+// uma ou mais cenas (--cena 0,3), sempre no tempo e no cenário que elas têm no filme inteiro
+const cenaFiltro = valorArg('--cena')?.split(',').map(Number) ?? null;
+if (cenaFiltro?.some((i) => !Number.isInteger(i) || i < 0)) uso();
+// modo cinema: sombra dura só com sol; nublado, chuva, noite e dentro de casa mantêm a luz macia
+const solAberto = (horario) => ['dia', 'tarde', 'amanhecer'].includes(horario) && ambInfo?.clima === 'limpo' && !ambInfo.interno && !ambInfo.fundoAgua;
+const pedida = (_, i) => !cenaFiltro || cenaFiltro.includes(i);
 if (modoPartes && (!modoBinario || cenaFiltro !== null)) uso(); // em partes = binário, todas as cenas, --saida é pasta
 if (modoPrevia && !modoTrilhas) uso(); // prévia = trilhas/binário subamostrados
 const tempos = (valorArg('--tempos') || '0').split(',').map(Number);
 if (!modoTrilhas && (!tempos.length || tempos.some((t) => !Number.isFinite(t)))) uso();
-const saida = valorArg('--saida');
+const arquivoEnquadre = valorArg('--enquadre'); // tools/v8/enquadre.mjs: mede o que a câmera vê e sai
+const arquivoTravessias = valorArg('--travessias'); // tools/v8/travessias.mjs: mede quem atravessa o quê e sai
+const saida = arquivoTravessias || arquivoEnquadre || valorArg('--saida');
 if (!saida) uso();
 const dirProjeto = resolve(RAIZ, pastaProjeto);
 definirPastaProjeto(pathToFileURL(dirProjeto + '/'));
@@ -197,6 +205,7 @@ const perfil = nomePerfil ? montarPerfil(nomePerfil, desemp) : null;
 // perfil ela manda; com perfil, perfil.qualidade vence no palco) e
 // profundidade de campo resolvida como no player/palco (visual.profundidade
 // na V4+ ou perfil.profundidade, ja com o ajuste desempenho.profundidade)
+const cinema = sb.versao >= 8 && sb.visual?.cinema === true;
 const profundidadePalco = (!!sb.visual?.profundidade && sb.versao >= 4) || !!perfil?.profundidade;
 const lotes = desemp.lotes ?? true;
 const sobDemanda = desemp.sobDemanda ?? true;
@@ -219,6 +228,7 @@ const horarioInicial = (() => {
 })();
 const env = setupEnvironment(scene, { time: horarioInicial, area: 30, fogFar: 420 });
 scene.add(env.sun.target);
+if (cinema) env.contra = contraluz();
 env.sun.shadow.bias = -0.0004;
 env.sun.shadow.normalBias = 0.04;
 // palco.js: basica/media sem perfil usa mapa 1536 (o env nasce 2048);
@@ -265,6 +275,7 @@ const projetar2d = (p) => {
   return [(v.x * 0.5 + 0.5) * W, (-v.y * 0.5 + 0.5) * H, v.z < 1];
 };
 const ponto3d2d = (cena, p, t) => {
+  if (Array.isArray(p.ancora)) p = p.ancora;
   if (Array.isArray(p)) return new THREE.Vector3(...norm3(p, 0));
   if (p.ancora && p.parte) {
     const pt = cena.ents[p.ancora]?.obj?.userData.partes?.[p.parte];
@@ -273,7 +284,7 @@ const ponto3d2d = (cena, p, t) => {
   if (p.ancora && !p.desloca) {
     const ent = cena.ents[p.ancora];
     const tr = trajeto(ent, t);
-    return new THREE.Vector3(tr.x, tr.y + (ent.baseY || 0) + ent.tamanho[1] * (p.alturaRel ?? 0.5) + (p.y || 0), tr.z);
+    return new THREE.Vector3(tr.x, tr.y + (ent.baseY || 0) + ent.tamanho[1] * (p.alturaRel ?? 0.5) + (p.y || 0), tr.z).add(ent.leva8 || { x: 0, y: 0, z: 0 });
   }
   return resolverPonto(cena, p, t, new THREE.Vector3());
 };
@@ -353,14 +364,14 @@ function aplicarAmbiente(cena) {
   const clima = amb.clima || 'limpo';
   const fundo = amb.fundo ?? 'campo';
   const temRua = (cena.def.objetos || []).some((o) => o.asset === 'rua_reta' || o.asset === 'cruzamento');
-  const v3 = !!cena.def.vida;
+  const v3 = !!cena.def.vida || sb.versao >= 8; // V8: parque, obra e praia completos mesmo sem figurantes
   const v4 = sb.versao >= 4;
-  const chave = JSON.stringify([horario, clima, fundo, amb.chao, amb.decoracao, amb.nuvens, amb.sol, temRua, v3, cena.def.vida?.vegetacao, v4, amb.variacao, amb.horizonte, amb.corte, amb.buraco, amb.povoado, amb.raios, ...(sb.versao >= 7 && (amb.ciclo || Array.isArray(amb.horario)) ? [amb.horario, amb.ciclo] : [])]); // V7: cena fixa depois de uma que anoitece não herda a noite
+  const chave = JSON.stringify([horario, clima, fundo, amb.chao, amb.decoracao, amb.nuvens, amb.sol, temRua, v3, cena.def.vida?.vegetacao, v4, amb.variacao, amb.horizonte, amb.corte, amb.buraco, amb.povoado, amb.raios, cena.def.v8?.city?.cinematic, ...(sb.versao >= 7 && (amb.ciclo || Array.isArray(amb.horario)) ? [amb.horario, amb.ciclo] : [])]); // V7: cena fixa depois de uma que anoitece não herda a noite
   if (chave === ambAtual) return { horario, clima, fundo };
   if (sb.versao >= 7) fundos.estrelas.material.opacity = 1; // igual ao player
   ambAtual = chave;
   setEnvironmentTime(scene, env, horario);
-  ambInfo = fundos.aplicar(env, { fundo, chao: amb.chao, clima, horario, nuvens: amb.nuvens, sol: amb.sol, v3, v4, v5: sb.versao >= 5, horizonte: amb.horizonte, v6: sb.versao >= 6, v7: sb.versao >= 7, corte: amb.corte, buraco: amb.buraco, povoado: amb.povoado, raios: amb.raios, variacao: amb.variacao || 0, vegetacao: (cena.def.vida?.vegetacao ?? 1) * (v4 && perfil ? perfil.vegetacao : 1) });
+  ambInfo = fundos.aplicar(env, { terrenoProprio: cena.def.v8?.city?.cinematic, fundo, chao: amb.chao, clima, horario, nuvens: amb.nuvens, sol: amb.sol, v3, v4, v5: sb.versao >= 5, horizonte: amb.horizonte, v6: sb.versao >= 6, v7: sb.versao >= 7, v8: sb.versao >= 8, corte: amb.corte, buraco: amb.buraco, povoado: amb.povoado, raios: amb.raios, variacao: amb.variacao || 0, vegetacao: (cena.def.vida?.vegetacao ?? 1) * (v4 && perfil ? perfil.vegetacao : 1) });
   fundos.noite(horario === 'noite' ? 1 : 0);
   noiteAgora = horario === 'noite' ? 1 : 0;
   const horiz = ambInfo.ceu[1];
@@ -372,12 +383,13 @@ function aplicarAmbiente(cena) {
   if (clima === 'chuva' || clima === 'tempestade') { env.sun.intensity *= 0.45; env.hemi.intensity *= 0.9; scene.fog.near = 25; }
   if (clima === 'neblina') { scene.fog.near = 8; scene.fog.far = 90; }
   const noite = horario === 'noite';
+  if (cinema && solAberto(horario)) luzDeCinema(env);
   if (ambInfo.interno) { scene.background = new THREE.Color('#e9dfcc'); scene.fog.color.set('#e9dfcc'); scene.fog.near = 26; scene.fog.far = 80; }
   if (ambInfo.fundoAgua) { const rio = ambInfo.fundo === 'fundo_rio'; scene.fog.color.set(rio ? '#4f7f4a' : '#1b7fb3'); scene.background = new THREE.Color(rio ? '#4f7f4a' : '#1b7fb3'); scene.fog.near = rio ? 6 : 12; env.sun.color.set(rio ? '#e6f5c8' : '#bfe9ff'); }
   if (ambInfo.espaco) { scene.background = new THREE.Color('#05060f'); scene.fog.near = 400; }
   const decorar = amb.decoracao !== false && ambInfo.chao === 'grama' && !temRua && !ambInfo.interno;
   if (ambInfo.fixo && ambInfo.chao !== 'grama') fundos.chaoMesh.material.color.set(ambInfo.chao === 'terra' ? '#9c7a52' : ambInfo.chao === 'areia' ? '#e6d3a1' : ambInfo.chao !== 'concreto' && CHAO[ambInfo.chao] ? CHAO[ambInfo.chao] : '#bdbdb7');
-  fundos.decoracao.visible = decorar;
+  fundos.decoracao.visible = decorar && !cena.def.v8?.city?.cinematic;
   return { horario, clima, fundo };
 }
 
@@ -856,6 +868,7 @@ function descreverMaterial(mat, registro, achados) {
   return hash;
 }
 
+let luzAmbiente; // intensidade do ambiente e exposição do quadro preparado
 function prepararQuadro(tReal) {
   const t = clamp(tReal, 0, sb.duracao);
   const cena = garantir(cenaEm(t));
@@ -872,6 +885,11 @@ function prepararQuadro(tReal) {
   // efeitos.js: cena e câmera no tempo visual (lenta/acelerado/congelar);
   // legenda/textos/elementos/fundo seguem o tempo real, como no player
   const tv = tempoVisualEfeitos(cena.def, t);
+  if (cinema && cena._sol8 === undefined) { // um lado do sol por cena, medido no meio dela: igual em qualquer trabalhador
+    const meio = (cena.def.inicio + cena.def.fim) / 2;
+    cena._sol8 = null;
+    if (!ambInfo?.interno) { atualizarCena(cena, meio, palavras); scene.updateMatrixWorld(true); cena._sol8 = solDeCinema(scene, cameraEm(cena, meio), ELEV[amb.horario] ?? 1, [].concat(cena.def.assunto ?? Object.keys(cena.ents)).map((id) => cena.ents[id]?.ch?.root).find(Boolean)); }
+  }
   atualizarCena(cena, tv, palavras);
   cena._tPos = tv;
 
@@ -884,16 +902,26 @@ function prepararQuadro(tReal) {
   }
   camera.position.copy(cam.pos);
   camera.lookAt(cam.look);
+  const cityCinema = cena.def.v8?.city?.cinematic === true;
+  const near = planeNear(cena.def,sb.versao);
+  if (camera.near !== near) { camera.near = near; camera.updateProjectionMatrix(); }
   camera.fov = cam.fov;
   camera.updateProjectionMatrix();
   const distCam = cam.pos.distanceTo(cam.look);
   const area = clamp(distCam * 0.9, 14, 90);
   const elevSol = amb.dinamico?.elevSol ?? ELEV[amb.horario] ?? 1;
-  env.sun.target.position.copy(cam.look);
-  env.sun.position.copy(cam.look).add(new THREE.Vector3(area * 0.5, area * 1.1 * elevSol, area * 0.8));
+  posicionarSol(env.sun, cam.look, area, elevSol, cena._sol8);
+  if (cinema) posicionarContraluz(env.contra, scene, cam, W / H, cena._sol8, ambInfo?.interno ? { forca: .4 } : { refletor: noiteAgora > .5 || cena._sol8 == null, forca: noiteAgora > .5 ? .75 : 1 });
+  luzAmbiente = {
+    intensidadeAmbiente: amb.dinamico ? amb.dinamico.intensidadeAmbiente : amb.horario === 'noite' ? 0.07 : ambInfo?.fundoAgua ? 0.22 : cinema && solAberto(amb.horario) ? 0.15 : 0.32,
+    exposicao: amb.dinamico ? amb.dinamico.exposicao : amb.horario === 'noite' ? 0.72 : 0.88,
+  };
+  if (cinema && !ambInfo?.fundoAgua && !ambInfo?.espaco) luzAmbiente = noiteDeCinema(env, noiteAgora, ambInfo?.interno, luzAmbiente);
   Object.assign(env.sun.shadow.camera, { left: -area, right: area, top: area, bottom: -area, far: area * 5 });
   env.sun.shadow.camera.updateProjectionMatrix();
   if (ambInfo?.clima !== 'neblina') scene.fog.far = Math.max(520, distCam * 6);
+  if (cinema && !ambInfo?.interno && ambInfo?.clima === 'limpo') { scene.fog.near = 40; scene.fog.far = 330; } // ar entre o assunto e o horizonte
+  if (cityCinema && ambInfo?.clima !== 'neblina') { scene.fog.near = 46; scene.fog.far = 196; }
   fundos.atualizar(t, cam.pos, cam.look, ambInfo);
   if (sb.versao >= 7) aplicarSubmerso(scene, cena, cam.pos); // V7: câmera debaixo d'água
   // etapa 11: escrita na resolução cheia do canvas (o render JS só reduz
@@ -1030,8 +1058,8 @@ function amostrar(tReal, objetosOut = null) {
     // 0,32/0,88) — o Rust usa os dois no modelo de luz físico
     ambiente: {
       fundo: ambInfo?.fundo ?? amb.fundo, horario: amb.horario, clima: amb.clima, interno: !!ambInfo?.interno,
-      intensidadeAmbiente: amb.dinamico ? r6(amb.dinamico.intensidadeAmbiente) : amb.horario === 'noite' ? 0.07 : ambInfo?.fundoAgua ? 0.22 : 0.32,
-      exposicao: amb.dinamico ? r6(amb.dinamico.exposicao) : amb.horario === 'noite' ? 0.72 : 0.88,
+      intensidadeAmbiente: r6(luzAmbiente.intensidadeAmbiente),
+      exposicao: r6(luzAmbiente.exposicao),
     },
     camera: {
       posicao: vec(cam.pos), alvo: vec(cam.look), fov: r6(cam.fov),
@@ -1219,7 +1247,7 @@ function exportarTrilhasCena(indiceCena) {
       fundo: scene.background?.isColor ? cor(scene.background) : null,
       nevoa: scene.fog ? { cor: cor(scene.fog.color), near: r6(scene.fog.near), far: r6(scene.fog.far) } : null,
     });
-    if (horarioDinamico) ambienteQuadros.push([r6(amb.dinamico.intensidadeAmbiente), r6(amb.dinamico.exposicao), ...cor(env.hemi.groundColor)]);
+    if (horarioDinamico) ambienteQuadros.push([r6(luzAmbiente.intensidadeAmbiente), r6(luzAmbiente.exposicao), ...cor(env.hemi.groundColor)]);
     const luzesQuadro = [];
     cacheMaterial.clear();
     const vistos = new Set();
@@ -1866,7 +1894,7 @@ function escreverPacoteBinario(trilhas, dadosBinarios, hashPacoteTrilhas, destin
     storyboard: {
       versao: sb.versao, duracao: sb.duracao, formato: sb.formato,
       cenas: sb.cenas.length, perfil: nomePerfil, lotes,
-      qualidade: sb.qualidade || null, profundidade: profundidadePalco,
+      qualidade: sb.qualidade || null, profundidade: profundidadePalco, ...(cinema && { cinema }),
       grao: typeof sb.visual?.grao === 'number' ? sb.visual.grao : 0,
     },
     hashPacoteTrilhas,
@@ -1997,7 +2025,7 @@ function exportarParte(i, dirPartes) {
     storyboard: {
       versao: sb.versao, duracao: sb.duracao, formato: sb.formato,
       cenas: sb.cenas.length, perfil: nomePerfil, lotes,
-      qualidade: sb.qualidade || null, profundidade: profundidadePalco,
+      qualidade: sb.qualidade || null, profundidade: profundidadePalco, ...(cinema && { cinema }),
       grao: typeof sb.visual?.grao === 'number' ? sb.visual.grao : 0,
     },
     modo: 'trilhas',
@@ -2060,7 +2088,7 @@ async function exportarEmPartes() {
     storyboard: {
       versao: sb.versao, duracao: sb.duracao, formato: sb.formato,
       cenas: sb.cenas.length, perfil: nomePerfil, lotes,
-      qualidade: sb.qualidade || null, profundidade: profundidadePalco,
+      qualidade: sb.qualidade || null, profundidade: profundidadePalco, ...(cinema && { cinema }),
       grao: typeof sb.visual?.grao === 'number' ? sb.visual.grao : 0,
     },
     registro: 'por parte (geometria/material/textura repetem entre partes; cada parte é um .mmcena v1 comum, desenhável sozinha)',
@@ -2069,6 +2097,37 @@ async function exportarEmPartes() {
   return partes;
 }
 
+// percorre só o que o quadro mostra: a cena da vez e o cenário, nunca as outras cenas já montadas
+const soDaCena = (cena) => (fn) => { const outras = new Set(cenas.filter((o) => o !== cena && o.grp).map((o) => o.grp)); for (const o of scene.children) if (o.visible && !outras.has(o)) fn(o); };
+if (arquivoEnquadre) {
+  const { criarMedidor, parecer, INSTANTES } = await import('./v8/enquadre.mjs');
+  const medidor = criarMedidor();
+  sb.cenas.forEach((c, indice) => {
+    if (!pedida(c, indice)) return;
+    for (const f of INSTANTES) {
+      const t = c.inicio + (c.fim - c.inicio) * f;
+      const { cena } = prepararQuadro(t);
+      medidor.quadro({ cena, indice, f, camera, percorrer: soDaCena(cena), elementos: camada2d.quadroEm(cena, t, { tv: tempoVisualEfeitos(cena.def, t), primeira: indice === 0 }).elementos, largura: W, altura: H });
+    }
+  });
+  writeFileSync(arquivoEnquadre, JSON.stringify(sb.cenas.flatMap((c, i) => pedida(c, i) ? [{ cena: i + 1, ...parecer(c, medidor.cenas[i]) }] : [])));
+  process.exit(0);
+}
+if (arquivoTravessias) {
+  const { criarDetector } = await import('./v8/travessias.mjs');
+  const detector = criarDetector({ folhagem: args.includes('--folhagem') });
+  const fps = sb.formato.fps;
+  sb.cenas.forEach((c, indice) => {
+    if (!pedida(c, indice)) return;
+    for (let k = 0, n = Math.max(1, Math.round((c.fim - c.inicio) * fps)); k < n; k++) {
+      const t = c.inicio + (k + 0.5) / fps;
+      const { cena, tv } = prepararQuadro(t);
+      detector.quadro({ cena, indice, t: tv, percorrer: soDaCena(cena) });
+    }
+  });
+  writeFileSync(arquivoTravessias, JSON.stringify({ pessoas: detector.vistos, achados: [...detector.achados.values()].map((a) => ({ ...a, de: +(a.de - sb.cenas[a.cena - 1].inicio).toFixed(2), ate: +(a.ate - sb.cenas[a.cena - 1].inicio).toFixed(2) })) }));
+  process.exit(0);
+}
 const amostras = modoTrilhas ? [] : medirFase('avaliar', () => tempos.map((t) => amostrar(t)));
 const inicioExport = performance.now();
 let trilhas = null;
@@ -2079,7 +2138,7 @@ if (modoPartes) {
   partes = await exportarEmPartes();
 } else {
   trilhas = modoTrilhas
-    ? medirFase('avaliar', () => sb.cenas.map((_, i) => i).filter((i) => cenaFiltro === null || i === cenaFiltro).map(exportarTrilhasCena))
+    ? medirFase('avaliar', () => sb.cenas.map((_, i) => i).filter(pedida).map(exportarTrilhasCena))
     : null;
   if (modoTrilhas && !trilhas.length) uso();
   const dadosBinarios = modoBinario
@@ -2093,7 +2152,7 @@ if (modoPartes) {
     storyboard: {
       versao: sb.versao, duracao: sb.duracao, formato: sb.formato,
       cenas: sb.cenas.length, perfil: nomePerfil, lotes,
-      qualidade: sb.qualidade || null, profundidade: profundidadePalco,
+      qualidade: sb.qualidade || null, profundidade: profundidadePalco, ...(cinema && { cinema }),
       grao: typeof sb.visual?.grao === 'number' ? sb.visual.grao : 0,
     },
     ...(modoTrilhas ? { modo: 'trilhas' } : { tempos: tempos.map(r6) }),

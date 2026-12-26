@@ -1,4 +1,5 @@
 {
+ "ancoragem": {"origem": "apoio da lenha", "yMin": -0.072},
  "id": "fogueira_lenha",
  "nome": "Fogueira de lenha seca",
  "categoria": "natureza",

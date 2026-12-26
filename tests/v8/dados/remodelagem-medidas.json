@@ -1,0 +1,306 @@
+{
+ "leopardo": {
+  "razao": [
+   0.6,
+   2
+  ],
+  "pivo": 0.3,
+  "motivo": "cauda com o comprimento da espécie"
+ },
+ "onca": {
+  "razao": [
+   0.6,
+   2
+  ],
+  "pivo": 0.3,
+  "motivo": "cauda com o comprimento da espécie"
+ },
+ "guepardo": {
+  "razao": [
+   0.6,
+   2
+  ],
+  "pivo": 0.3,
+  "motivo": "cauda com o comprimento da espécie"
+ },
+ "jaguatirica": {
+  "razao": [
+   0.6,
+   2
+  ],
+  "pivo": 0.3,
+  "motivo": "cauda com o comprimento da espécie"
+ },
+ "macaco": {
+  "razao": [
+   0.6,
+   2
+  ],
+  "pivo": 0.3,
+  "motivo": "cauda com o comprimento da espécie"
+ },
+ "rato": {
+  "razao": [
+   0.6,
+   2
+  ],
+  "pivo": 0.3,
+  "motivo": "cauda com o comprimento da espécie"
+ },
+ "suricato": {
+  "razao": [
+   0.6,
+   2
+  ],
+  "pivo": 0.3,
+  "motivo": "cauda com o comprimento da espécie"
+ },
+ "gamba": {
+  "razao": [
+   0.6,
+   2
+  ],
+  "pivo": 0.3,
+  "motivo": "cauda com o comprimento da espécie"
+ },
+ "arara": {
+  "razao": [
+   0.28,
+   1.75
+  ],
+  "motivo": "asas fechadas junto ao corpo em pouso; antes ficavam abertas; cauda longa",
+  "pivo": 0.3
+ },
+ "tucano": {
+  "razao": [
+   0.28,
+   1.75
+  ],
+  "motivo": "asas fechadas junto ao corpo em pouso; antes ficavam abertas"
+ },
+ "flamingo": {
+  "razao": [
+   0.28,
+   1.75
+  ],
+  "motivo": "asas fechadas junto ao corpo em pouso; antes ficavam abertas"
+ },
+ "avestruz": {
+  "razao": [
+   0.28,
+   1.75
+  ],
+  "motivo": "asas fechadas junto ao corpo em pouso; antes ficavam abertas"
+ },
+ "morcego": {
+  "razao": [
+   0.28,
+   1.75
+  ],
+  "motivo": "asas fechadas junto ao corpo em pouso; antes ficavam abertas"
+ },
+ "beija_flor": {
+  "razao": [
+   0.6,
+   1.7
+  ],
+  "motivo": "voa na mesma altura, corpo mais fino",
+  "base": 2.57
+ },
+ "gnu": {
+  "razao": [
+   0.55,
+   2.3
+  ],
+  "motivo": "chifres e galhada na largura da espécie"
+ },
+ "rena": {
+  "razao": [
+   0.55,
+   2.3
+  ],
+  "motivo": "chifres e galhada na largura da espécie"
+ },
+ "cervo_pantanal": {
+  "razao": [
+   0.55,
+   2.3
+  ],
+  "motivo": "chifres e galhada na largura da espécie"
+ },
+ "alce": {
+  "razao": [
+   0.55,
+   2.3
+  ],
+  "motivo": "chifres e galhada na largura da espécie"
+ },
+ "porco_espinho": {
+  "razao": [
+   0.6,
+   2.3
+  ],
+  "motivo": "espinhos longos abertos"
+ },
+ "jacare": {
+  "razao": [
+   0.4,
+   1.6
+  ],
+  "motivo": "corpo rente ao chão; antes ficava em pé sobre pernas altas"
+ },
+ "dinossauro_pescoco": {
+  "razao": [
+   0.6,
+   1.75
+  ],
+  "motivo": "pescoço e cauda de saurópode"
+ },
+ "mandacaru": {
+  "razao": [
+   0.55,
+   1.6
+  ],
+  "motivo": "braços distribuídos em volta do tronco"
+ },
+ "trevo": {
+  "razao": [
+   0.6,
+   null
+  ],
+  "motivo": "antes era uma mancha plana no chão"
+ },
+ "placa_seguranca": {
+  "razao": [
+   0.6,
+   6
+  ],
+  "motivo": "ganhou base de apoio"
+ },
+ "folhagem": {
+  "base": 0,
+  "razao": [
+   0.6,
+   2
+  ],
+  "motivo": "antes flutuava 0,16 m acima do chão"
+ },
+ "hortensia": {
+  "base": 0,
+  "razao": [
+   0.6,
+   1.7
+  ],
+  "motivo": "antes flutuava 0,21 m acima do chão"
+ },
+ "raposa": {
+  "pivo": 0.3,
+  "motivo": "cauda longa"
+ },
+ "camelo": {
+  "pivo": 0.2,
+  "motivo": "pescoço projetado à frente das patas"
+ },
+ "polvo": {
+  "razao": [
+   0.6,
+   2
+  ],
+  "base": 0.71,
+  "motivo": "tentáculos inteiros, pendentes abaixo do corpo"
+ },
+ "cavalo_marinho": {
+  "razao": [
+   0.6,
+   1.7
+  ],
+  "base": 0.85,
+  "motivo": "cauda enrolada abaixo do corpo"
+ },
+ "cobra": {
+  "razao": [
+   0.6,
+   2.4
+  ],
+  "motivo": "já nasce ondulada; antes o repouso era uma linha reta"
+ },
+ "tomada": {
+  "razao": [
+   0.4,
+   1.6
+  ],
+  "motivo": "espelho fino de parede; antes tinha 6 cm de espessura"
+ },
+ "telha": {
+  "razao": [
+   0.6,
+   2.3
+  ],
+  "motivo": "capa e canal, centrada; antes era meia telha fora do centro"
+ },
+ "canoa": {
+  "razao": [
+   0.35,
+   1.6
+  ],
+  "motivo": "remo deitado dentro do casco; antes ficava espetado"
+ },
+ "geiser": {
+  "razao": [
+   0.5,
+   1.6
+  ],
+  "motivo": "jato começa baixo em repouso"
+ },
+ "duna": {
+  "razao": [
+   0.45,
+   1.6
+  ],
+  "base": 0,
+  "motivo": "apoia no chão; antes metade ficava enterrada"
+ },
+ "fardo_feno": {
+  "razao": [
+   0.5,
+   1.6
+  ],
+  "motivo": "rolo centrado em 1,1 m; antes dois cilindros desalinhados"
+ },
+ "concha": {
+  "razao": [
+   0.6,
+   4.5
+  ],
+  "motivo": "leque aberto; antes varetas fechadas"
+ },
+ "geodo": {
+  "razao": [
+   0.6,
+   1.7
+  ],
+  "pivo": 0.3,
+  "motivo": "só a metade de trás da pedra"
+ },
+ "placa_obra": {
+  "razao": [
+   0.62,
+   6
+  ],
+  "motivo": "ganhou escoras inclinadas atrás"
+ },
+ "multimetro": {
+  "razao": [
+   0.5,
+   1.6
+  ],
+  "motivo": "o antigo flutuava 5 cm acima da mesa"
+ },
+ "bobina_tesla": {
+  "razao": [
+   0.6,
+   2.2
+  ],
+  "motivo": "os raios já saem abertos no repouso"
+ }
+}

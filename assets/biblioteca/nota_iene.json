@@ -1,0 +1,180 @@
+{
+ "id": "nota_iene",
+ "nome": "Nota de dinheiro do Japão",
+ "categoria": "objetos",
+ "descricao": "Nota de 40 × 19 cm de pé (centro na origem, frente +Z), verde, com o símbolo do iene no meio",
+ "cores": {
+  "principal": "#2e9e4f"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.4,
+    0.19,
+    0.006
+   ],
+   "pos": [
+    0,
+    -0.095,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.37,
+    0.16,
+    0.003
+   ],
+   "pos": [
+    0,
+    -0.08,
+    0.004
+   ],
+   "cor": "#c5ecc9"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.345,
+    0.135,
+    0.003
+   ],
+   "pos": [
+    0,
+    -0.0675,
+    0.006
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.33,
+    0.12,
+    0.003
+   ],
+   "pos": [
+    0,
+    -0.06,
+    0.008
+   ],
+   "cor": "#dff6e0"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.066,
+   "altura": 0.005,
+   "pos": [
+    0,
+    0,
+    0.008
+   ],
+   "cor": "$principal",
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "lados": 28
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.013,
+    0.05,
+    0.004
+   ],
+   "pos": [
+    -0.0023,
+    0.0018,
+    0.016
+   ],
+   "cor": "#ffffff",
+   "giro": [
+    0,
+    0,
+    36
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.013,
+    0.05,
+    0.004
+   ],
+   "pos": [
+    0.0023,
+    0.0018,
+    0.016
+   ],
+   "cor": "#ffffff",
+   "giro": [
+    0,
+    0,
+    -36
+   ]
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.013,
+    0.06,
+    0.004
+   ],
+   "pos": [
+    0,
+    -0.05,
+    0.016
+   ],
+   "cor": "#ffffff"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.058,
+    0.009,
+    0.004
+   ],
+   "pos": [
+    0,
+    -0.0045,
+    0.0165
+   ],
+   "cor": "#ffffff",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0,
+     -0.018,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.05,
+    0.05,
+    0.003
+   ],
+   "pos": [
+    -0.125,
+    -0.025,
+    0.011
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.25,
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

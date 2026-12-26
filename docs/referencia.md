@@ -49,7 +49,7 @@ Os ids criados começam com o nome da receita (ex.: `composteira_pilha`), para v
 ```
 - `pos`: [x, z] no chão ou [x, y, z]. Metros. `giro` 0 olha para +Z (para a câmera padrão).
 - `etapa`: progresso 0..1 nos assets com * no catálogo (cresce, enche, abre, decola...). Nos outros, vira "montagem".
-- `entrada`: pop (padrão) | cai_do_ceu (quica) | sobe_do_chao | gira | icado. `saida`: encolhe | sobe | afunda | icado. `icado` = peça de obra pendurada no cabo do guindaste (use em vez de deixar a peça voar sozinha). Na V7, `aparece`/`some`/`entrada`/`saida` valem também para personagens.
+- `entrada`: pop (padrão) | cai_do_ceu (quica) | sobe_do_chao | gira | icado. `saida`: encolhe | sobe | afunda | icado | corte (`corte` também vale na entrada: aparece ou some na hora, para trocar um objeto por outro). `icado` = peça de obra pendurada no cabo do guindaste (use em vez de deixar a peça voar sozinha). Na V7, `aparece`/`some`/`entrada`/`saida` valem também para personagens.
 - `anim`: `{ "pos": [[t,[x,y,z]],...], "giro": [[t,graus]], "gira": 90, "eixo": "y", "escala": [[t,k]], "oscila": { "eixo": "y", "amp": 0.3, "freq": 1 }, "pulsa": 0.05, "balanca": { "amp": 8, "freq": 1 } }`.
 - Animais andam sozinhos (patas) quando têm `movimentos`; veículos giram as rodas.
 
@@ -317,7 +317,7 @@ Sempre fora do rosto e da legenda (faixa 62–74%). Posição: `"pos": [x, y]` (
   (a/b: [x,y,z] ou { ancora, desloca }).
 
 ## icones
-x, v, alerta, interrogacao, exclamacao, coracao, estrela, lampada, relogio, dinheiro, fogo, proibido, raio, gota, floco, sol, lua,
+x, v, avancar, alerta, interrogacao, exclamacao, coracao, estrela, lampada, relogio, dinheiro, fogo, proibido, raio, gota, floco, sol, lua,
 nuvem, chuva, folha, planta, terra, atomo, olho, ima, bateria, wifi, celular, casa, carro, joinha, lixo, reciclagem, quente, frio,
 cadeado, lupa, engrenagem, foguete, musica, nojo, feliz, triste, bacteria.
 
@@ -352,7 +352,7 @@ Gerado pela engine, sem direitos autorais, mixado sozinho (música abaixa quando
   Cada efeito tem 3 variações (a engine alterna sozinha) e fica mais baixo durante a fala. Ouça todos em `catalog/sons/index.html`.
 - Manual na cena: `"sons": [{ "som": "sino", "em": "+1.5", "volume": 0.6 }]` (loops aceitam `ate`).
 - Sons: erro, acerto, descoberta, atencao, destaque, conclusao, aparece, desaparece, crescimento, movimento, whoosh, whoosh_curto, pop, clique,
-  tique, ding, notificacao, brilho, boing, surpresa, risada, bolha, sino, dinheiro, camera, impacto, boom, explosao, martelo, passo, digitacao,
+  tique, ding, notificacao, brilho, boing, surpresa, risada, bolha, sino, dinheiro, camera, apito, telefone, impacto, boom, explosao, martelo, passo, digitacao,
   motor, agua, chuva, vento, fogo, aplausos, zumbido, relogio. Nomes antigos continuam valendo (falha = erro, sucesso = acerto, buzz = "não").
 
 ## creditos
@@ -360,7 +360,7 @@ Lê `config/canal.json` ("nome" e/ou "handle"): marca d'água discreta + cartão
 No storyboard: `"creditos": { "handle": "@MundoModeladoofc", "marca": true, "cartaoFinal": true, "opacidade": 0.38 }` ou `false`.
 
 ## legendas
-`"legendas": { "estilo": "classico|caixa|karaoke|pulo", "palavrasPorBloco": 1, "corDestaque": "#ffd60a", "posicaoY": 0.68, "destaques": true, "chaves": { "nitrogênio": "#ffd60a" } }`
+`"legendas": { "estilo": "classico|caixa|karaoke|pulo", "palavrasPorBloco": 1, "corDestaque": "#ffd60a", "posicaoY": 0.68 (0.755 na V8, para não cobrir o corpo), "destaques": true, "chaves": { "nitrogênio": "#ffd60a" } }`
 `destaques` pinta números sozinho; `chaves` pinta palavras escolhidas.
 
 ## comandos

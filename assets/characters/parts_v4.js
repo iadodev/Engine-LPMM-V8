@@ -3,7 +3,7 @@
 //
 // Campos novos do makeCharacter:
 //   hair.style:   + afro, buzz, mohawk, braids, bob, pigtails, spiky, long_curly, side_part, top_knot, dreads
-//   hat.type:     + boina, chapeu_sol, capacete_moto, touca_cirurgica, viseira, cowboy, bandana, capacete_bike, chapeu_coco, tiara, fone, coroa
+//   hat.type:     + boina, chapeu_sol, capacete_moto, touca_cirurgica, viseira, cowboy, bandana, capacete_bike, chapeu_coco, tiara, fone, coroa, capacete_romano (crista vermelha)
 //   top.type:     camiseta (padrão) | camisa | polo | regata | jaleco | terno | moletom | casaco | vestido | macacao | uniforme
 //   top.detail:   cor de detalhe (gola, lapela, bolso)   top.tie: cor da gravata (terno/camisa)
 //   bottom.type:  + saia_longa
@@ -24,14 +24,14 @@ const cone = (r, h, seg = 8) => new THREE.ConeGeometry(r, h, seg);
 export const HAIR_STYLES_V4 = ['afro', 'buzz', 'mohawk', 'braids', 'bob', 'pigtails', 'spiky', 'long_curly', 'side_part', 'top_knot', 'dreads'];
 // chapéus que não cobrem o cabelo (o cabelo continua inteiro por baixo)
 export const HAT_NAO_COBRE = ['fone', 'tiara', 'viseira', 'coroa'];
-export const HAT_TYPES_V4 = ['boina', 'chapeu_sol', 'capacete_moto', 'touca_cirurgica', 'viseira', 'cowboy', 'bandana', 'capacete_bike', 'chapeu_coco', 'tiara', 'fone', 'coroa'];
+export const HAT_TYPES_V4 = ['boina', 'chapeu_sol', 'capacete_moto', 'touca_cirurgica', 'viseira', 'cowboy', 'bandana', 'capacete_bike', 'chapeu_coco', 'cartola', 'tiara', 'fone', 'coroa', 'capacete_romano'];
 export const TOP_TYPES = ['camiseta', 'camisa', 'polo', 'regata', 'jaleco', 'terno', 'moletom', 'casaco', 'vestido', 'macacao', 'uniforme'];
-export const SHOE_TYPES = ['tenis', 'bota', 'salto', 'sandalia', 'chinelo', 'social'];
+export const SHOE_TYPES = ['tenis', 'bota', 'salto', 'sandalia', 'chinelo', 'social', 'salto_fino'];
 export const ACCESSORIES = ['mochila', 'mochila_escolar', 'bolsa', 'pochete', 'colete_refletivo', 'colete_salva_vidas', 'avental', 'gravata', 'cracha', 'estetoscopio', 'relogio', 'cachecol', 'mascara',
   'oculos_sol', 'oculos_protecao', 'luvas', 'cinto_ferramentas', 'cinto', 'bolsa_entrega', 'colar', 'brincos', 'pulseira'];
 export const HELD_ITEMS_V4 = ['caixa', 'sacola', 'prato', 'bandeja', 'vassoura', 'chave_inglesa', 'serrote', 'furadeira', 'pacote', 'camera_foto', 'binoculo', 'mapa', 'garrafa', 'copo',
   'sorvete', 'raquete', 'enxada', 'balde', 'esfregao', 'lanterna', 'extintor', 'apito', 'notebook', 'pasta', 'vara_pesca', 'violao', 'tesoura', 'seringa', 'termometro',
-  'frigideira', 'espatula', 'maca', 'pao', 'jornal', 'caneta', 'leitor', 'tijolo', 'trena', 'pipeta', 'muda', 'cesta', 'cafe', 'pincel_quadro', 'controle', 'mangueira'];
+  'frigideira', 'espatula', 'maca', 'pao', 'jornal', 'caneta', 'leitor', 'tijolo', 'trena', 'pipeta', 'muda', 'cesta', 'cafe', 'pincel_quadro', 'controle', 'mangueira', 'machado'];
 
 // ---------- cabelos ----------
 function casca(parent, color, { esc = 1.07, tilt = -0.55, theta = 1.75, covered = false }) {
@@ -44,7 +44,7 @@ function casca(parent, color, { esc = 1.07, tilt = -0.55, theta = 1.75, covered 
   return g;
 }
 // devolve true se tratou o estilo
-export function addHairV4(parent, style, color, hat = 'none') {
+export function addHairV4(parent, style, color, hat = 'none', curva = false) {
   if (!HAIR_STYLES_V4.includes(style)) return false;
   const covered = hat && hat !== 'none';
   const cy = H.cy;
@@ -97,7 +97,7 @@ export function addHairV4(parent, style, color, hat = 'none') {
     }
     case 'side_part':
       casca(parent, color, { covered });
-      if (!covered) { const s = headSurface(0.06, 0.37, 0.015); mesh(rbox(0.3, 0.05, 0.06, 0.02), color, { pos: s.pos, rot: [s.pitch, 0, -0.25], parent }); }
+      if (!covered && !curva) { const s = headSurface(0.06, 0.37, 0.015); mesh(rbox(0.3, 0.05, 0.06, 0.02), color, { pos: s.pos, rot: [s.pitch, 0, -0.25], parent }); }
       break;
     case 'top_knot':
       casca(parent, color, { covered });
@@ -132,10 +132,19 @@ export function addHatV4(parent, type, color) {
     case 'cowboy': M(cylinder(0.42, 0.42, 0.025, 16), color, { pos: [0, H.ry * 0.66, 0], scale: [1, 1, 0.85] }); for (const s of [-1, 1]) M(rbox(0.12, 0.02, 0.5, 0.008), color, { pos: [s * 0.36, H.ry * 0.66 + 0.05, 0], rot: [0, 0, s * 0.6] }); M(cylinder(0.19, 0.22, 0.2, 12), color, { pos: [0, H.ry * 0.66 + 0.1, 0] }); M(cylinder(0.225, 0.225, 0.035, 12), '#4e342e', { pos: [0, H.ry * 0.66 + 0.03, 0] }); break;
     case 'bandana': M(shell(0, 1.3, 0, Math.PI * 2, 12, 6), color, { scale: [H.rx * 1.07, H.ry * 1.08, H.rz * 1.07] }); M(sphere(0.05), color, { pos: [0, H.ry * 0.3, -H.rz * 1.05] }); M(rbox(0.05, 0.14, 0.02, 0.01), color, { pos: [0.03, H.ry * 0.12, -H.rz * 1.06], rot: [0.2, 0, 0.3] }); break;
     case 'capacete_bike': M(shell(0, 1.4, 0, Math.PI * 2, 12, 6), color, { scale: [H.rx * 1.16, H.ry * 1.2, H.rz * 1.22] }); for (const x of [-0.08, 0, 0.08]) M(rbox(0.03, 0.02, 0.32, 0.008), '#212121', { pos: [x, H.ry * 1.18, -0.02] }); M(rbox(0.26, 0.02, 0.08, 0.008), color, { pos: [0, H.ry * 0.58, H.rz * 1.15], rot: [0.25, 0, 0] }); break;
+    case 'cartola': { const y = H.ry * 0.55; M(cylinder(0.34, 0.34, 0.022, 20), color, { pos: [0, y, 0] }); M(cylinder(0.262, 0.245, 0.36, 20), color, { pos: [0, y + 0.18, 0] }); M(cylinder(0.25, 0.25, 0.062, 20), '#b3202a', { pos: [0, y + 0.045, 0] }); break; }
     case 'chapeu_coco': M(shell(0, Math.PI / 2, 0, Math.PI * 2, 12, 6), color, { pos: [0, H.ry * 0.55, 0], scale: [0.25, 0.26, 0.25] }); M(cylinder(0.31, 0.31, 0.02, 14), color, { pos: [0, H.ry * 0.55, 0] }); break;
     case 'tiara': M(torus(H.rx * 1.04, 0.018, Math.PI, 4, 12), color, { pos: [0, 0.03, 0.04], rot: [0, Math.PI / 2, 0], scale: [H.rz / H.rx, H.ry / H.rx, 1] }); break;
     case 'fone': M(torus(H.rx * 1.12, 0.022, Math.PI, 4, 12), color, { pos: [0, 0, 0], rot: [0, Math.PI / 2, 0], scale: [1, H.ry / H.rx * 1.05, 1] }); for (const s of [-1, 1]) M(cylinder(0.07, 0.07, 0.05, 10), color, { pos: [s * H.rx * 1.08, -0.02, 0], rot: [0, 0, Math.PI / 2] }); break;
     case 'coroa': M(cylinder(0.17, 0.17, 0.08, 10, 1), color || '#ffca28', { pos: [0, H.ry * 0.95, 0] }); for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2; M(cone(0.035, 0.09, 4), color || '#ffca28', { pos: [Math.cos(a) * 0.15, H.ry * 0.95 + 0.08, Math.sin(a) * 0.15] }); } break;
+    case 'capacete_romano': { // cúpula dourada, aba, guarda-nuca, protetores de bochecha e crista de crina
+      M(shell(0, 1.4, 0, Math.PI * 2, 16, 8), color, { scale: [H.rx * 1.14, H.ry * 1.15, H.rz * 1.14] });
+      M(torus(H.rx * 1.13, 0.016, Math.PI * 2, 6, 20), '#8d6a1f', { pos: [0, H.ry * 0.2, 0], rot: [Math.PI / 2, 0, 0], scale: [1, H.rz / H.rx, 1] });
+      M(rbox(0.34, 0.025, 0.08, 0.01), color, { pos: [0, H.ry * 0.42, H.rz * 1.13], rot: [0.5, 0, 0] });
+      for (const s of [-1, 1]) M(rbox(0.025, 0.2, 0.12, 0.012), color, { pos: [s * H.rx * 1.1, -H.ry * 0.28, H.rz * 0.42], rot: [0.3, 0, s * -0.08] });
+      for (let i = 0; i < 11; i++) { const a = -0.75 + i * 0.22; M(rbox(0.06, 0.13, 0.07, 0.015), '#d32f2f', { pos: [0, H.ry * 1.33 * Math.cos(a), -H.rz * 1.33 * Math.sin(a)], rot: [-a, 0, 0] }); }
+      break;
+    }
     default: return false;
   }
   return true;
@@ -186,6 +195,8 @@ export function calcar(c, footJoint) {
     case 'tenis': M(rbox(0.14 * w, 0.09, 0.25, 0.045), cor, [0, -0.04, 0.05]); M(rbox(0.145 * w, 0.035, 0.26, 0.015), '#fafafa', [0, -0.085, 0.05]); M(rbox(0.06, 0.012, 0.08, 0.004), '#fafafa', [0, -0.0, 0.1]); break;
     case 'bota': M(rbox(0.15 * w, 0.11, 0.26, 0.045), cor, [0, -0.045, 0.05]); M(rbox(0.135 * w, 0.18, 0.15, 0.04), cor, [0, 0.07, 0.0]); M(rbox(0.155 * w, 0.03, 0.27, 0.01), '#3e2723', [0, -0.09, 0.05]); break;
     case 'salto': M(rbox(0.12 * w, 0.07, 0.23, 0.035), cor, [0, -0.035, 0.06]); M(rbox(0.04, 0.07, 0.04, 0.01), cor, [0, -0.07, -0.05]); break;
+    // Bico baixo, peito do pé inclinado e agulha até o chão: é o sapato que se reconhece de perfil.
+    case 'salto_fino': M(rbox(0.105 * w, 0.045, 0.13, 0.02), cor, [0, -0.08, 0.135]); M(rbox(0.095 * w, 0.03, 0.2, 0.012), cor, [0, -0.052, 0.03], [0.42, 0, 0]); M(rbox(0.09 * w, 0.06, 0.15, 0.025), c.skin, [0, -0.028, 0.045], [0.42, 0, 0]); M(rbox(0.095 * w, 0.075, 0.05, 0.015), cor, [0, 0.0, -0.06]); M(cylinder(0.024, 0.007, 0.1, 6), cor, [0, -0.052, -0.068]); break;
     case 'sandalia': M(rbox(0.13 * w, 0.07, 0.24, 0.035), c.skin, [0, -0.03, 0.05]); M(rbox(0.14 * w, 0.025, 0.26, 0.01), cor, [0, -0.08, 0.05]); for (const z of [0.0, 0.1]) M(rbox(0.142 * w, 0.02, 0.025, 0.005), cor, [0, -0.02, z]); break;
     case 'chinelo': M(rbox(0.13 * w, 0.07, 0.24, 0.035), c.skin, [0, -0.03, 0.05]); M(rbox(0.14 * w, 0.02, 0.26, 0.008), cor, [0, -0.085, 0.05]); M(rbox(0.02, 0.025, 0.1, 0.005), cor, [0, -0.01, 0.1], [0, 0.3, 0]); break;
     case 'social': M(rbox(0.14 * w, 0.1, 0.26, 0.04), cor, [0, -0.045, 0.055]); M(rbox(0.145 * w, 0.02, 0.27, 0.006), '#111111', [0, -0.09, 0.055]); break;
@@ -206,10 +217,11 @@ export function addAcessorios(c, joints, head) {
         const cor = a.cor || (a.tipo === 'mochila' ? '#455a64' : '#e53935');
         const s = a.tipo === 'mochila' ? 1 : 0.85;
         if (c.v74) {
-          const bolsa=grupo(ch,0,-.064,-.216);
+          const nas=grupo(ch,0,0,0);nas.name='mochila-costas';const alcas=grupo(nas,0,0,0);alcas.name='alcas';
+          const bolsa=grupo(nas,0,-.064,-.216);
           bolsa.rotation.y=Math.PI;bolsa.scale.set(.91*w*s,.85*s,.86);
           mochila(bolsa,{cor});
-          for (const x of [-.11,.11]) M(ch,rbox(.04,.32,.03,.01),'#263238',[x*w,.15,.13]);
+          for (const x of [-.11,.11]) M(alcas,rbox(.04,.32,.03,.01),'#263238',[x*w,.15,.13]);
           break;
         }
         M(ch, rbox(0.32 * w * s, 0.36 * s, 0.16, 0.05), cor, [0, 0.12, -0.2]);
@@ -217,7 +229,7 @@ export function addAcessorios(c, joints, head) {
         for (const x of [-0.11, 0.11]) M(ch, rbox(0.04, 0.32, 0.03, 0.01), '#263238', [x * w, 0.15, 0.13]);
         break;
       }
-      case 'bolsa_entrega': M(ch, rbox(0.42 * w, 0.42, 0.34, 0.04), a.cor || '#e53935', [0, 0.16, -0.3]); M(ch, rbox(0.3, 0.12, 0.02, 0.01), '#ffffff', [0, 0.2, -0.475]); for (const x of [-0.12, 0.12]) M(ch, rbox(0.04, 0.32, 0.03, 0.01), '#212121', [x * w, 0.15, 0.13]); break;
+      case 'bolsa_entrega': { const nas = grupo(ch, 0, 0, 0); nas.name = 'mochila-costas'; const alcas = grupo(nas, 0, 0, 0); alcas.name = 'alcas'; M(nas, rbox(0.42 * w, 0.42, 0.34, 0.04), a.cor || '#e53935', [0, 0.16, -0.3]); M(nas, rbox(0.3, 0.12, 0.02, 0.01), '#ffffff', [0, 0.2, -0.475]); for (const x of [-0.12, 0.12]) M(alcas, rbox(0.04, 0.32, 0.03, 0.01), '#212121', [x * w, 0.15, 0.13]); break; }
       case 'bolsa': M(ch, rbox(0.035, 0.5, 0.03, 0.01), '#4e342e', [0.02, 0.12, 0.135], [0, 0, 0.75]); M(hp, rbox(0.08, 0.2, 0.24, 0.04), a.cor || '#8d6e63', [0.24 * w, 0.0, 0.0]); break;
       case 'pochete': M(hp, rbox(0.2, 0.09, 0.08, 0.03), a.cor || '#212121', [0, 0.06, 0.14]); M(hp, rbox(0.36 * w, 0.025, 0.24, 0.01), '#212121', [0, 0.08, 0]); break;
       case 'colete_refletivo': {
@@ -250,7 +262,7 @@ export function addAcessorios(c, joints, head) {
       case 'mascara': { const s = headSurface(0, 0.12, 0.01); M(head, rbox(0.28, 0.13, 0.06, 0.03), a.cor || '#b3e5fc', s.pos, [s.pitch, 0, 0]); for (const sx of [-1, 1]) M(head, rbox(0.015, 0.015, 0.2, 0.005), '#eceff1', [sx * 0.2, 0.14, -0.02], [0, sx * 0.4, 0]); break; }
       case 'oculos_sol': for (const sx of [1, -1]) { const s = headSurface(sx * 0.1, 0.24, 0.012); M(head, sphere(0.058, 10, 6), '#1a1a1a', s.pos, [s.pitch, s.yaw, 0], [1, 0.75, 0.25]); } M(head, rbox(0.06, 0.012, 0.012, 0.004), '#1a1a1a', headSurface(0, 0.25, 0.015).pos); break;
       case 'oculos_protecao': { const s = headSurface(0, 0.24, 0.018); M(head, rbox(0.3, 0.09, 0.05, 0.03), '#b3e5fc', s.pos, [s.pitch, 0, 0]); M(head, torus(H.rx * 1.01, 0.012, Math.PI * 2, 4, 16), '#37474f', [0, 0.24, 0], [Math.PI / 2, 0, 0], [1, H.rz / H.rx, 1]); break; }
-      case 'luvas': for (const s of ['L', 'R']) M(joints['hand' + s], sphere(0.062), a.cor || '#fdd835', [0, -0.035, 0]); break;
+      case 'luvas': if (!c.v8) for (const s of ['L', 'R']) M(joints['hand' + s], sphere(0.062), a.cor || '#fdd835', [0, -0.035, 0]); break;
       case 'cinto': M(hp, rbox(0.36 * w, 0.04, 0.24, 0.01), a.cor || '#3e2723', [0, 0.1, 0]); M(hp, rbox(0.05, 0.04, 0.02, 0.005), '#ffd54f', [0, 0.1, 0.12]); break;
       case 'cinto_ferramentas':
         M(hp, rbox(0.37 * w, 0.05, 0.245, 0.01), '#6d4c41', [0, 0.1, 0]);
@@ -281,6 +293,7 @@ export function addHeldV4(handJoint, kind) {
     case 'enxada': M(cylinder(0.016, 0.016, 1.2, 6), madeira, { pos: [0, -0.25, 0] }); M(rbox(0.2, 0.14, 0.02, 0.01), aco, { pos: [0, -0.84, 0.07], rot: [0.3, 0, 0] }); break;
     case 'mangueira': M(torus(0.12, 0.025, Math.PI * 2, 6, 14), '#43a047', { pos: [0, -0.15, 0.05] }); M(cylinder(0.02, 0.025, 0.12, 6), '#ffb300', { pos: [0, 0.0, 0.12], rot: [1.2, 0, 0] }); break;
     case 'chave_inglesa': M(rbox(0.035, 0.24, 0.015, 0.006), aco, { pos: [0, -0.1, 0.02] }); M(torus(0.035, 0.014, Math.PI * 1.4, 4, 8), aco, { pos: [0, -0.23, 0.02] }); break;
+    case 'machado': M(cylinder(0.018, 0.021, 0.72, 8), madeira, { pos: [0, 0, 0.2], rot: [Math.PI / 2, 0, 0] }); M(rbox(0.05, 0.12, 0.1, 0.01), '#5c666d', { pos: [0, 0, 0.5] }); M(rbox(0.03, 0.17, 0.14, 0.008), aco, { pos: [0, -0.1, 0.5] }); M(rbox(0.014, 0.05, 0.19, 0.004), '#eef2f4', { pos: [0, -0.2, 0.5] }); break;
     case 'serrote': M(rbox(0.04, 0.12, 0.04, 0.01), '#e53935', { pos: [0, -0.02, 0.02] }); M(rbox(0.012, 0.42, 0.1, 0.004), aco, { pos: [0, -0.3, 0.06] }); break;
     case 'furadeira': M(rbox(0.06, 0.14, 0.06, 0.02), '#fdd835', { pos: [0, -0.04, 0.02] }); M(rbox(0.08, 0.08, 0.2, 0.02), '#fdd835', { pos: [0, 0.04, 0.09] }); M(cylinder(0.008, 0.008, 0.12, 5), aco, { pos: [0, 0.04, 0.24], rot: [Math.PI / 2, 0, 0] }); break;
     case 'camera_foto': M(rbox(0.16, 0.1, 0.07, 0.02), '#263238', { pos: [0, 0, 0.08] }); M(cylinder(0.035, 0.035, 0.06, 10), '#455a64', { pos: [0, 0, 0.14], rot: [Math.PI / 2, 0, 0] }); break;

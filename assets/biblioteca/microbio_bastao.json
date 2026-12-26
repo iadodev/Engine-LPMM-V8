@@ -1,0 +1,245 @@
+{
+ "id": "microbio_bastao",
+ "nome": "Micróbio bastão",
+ "categoria": "ciencia",
+ "descricao": "Bactéria em forma de bastão, de pé, 1,2 m, com cílios e rabinho (use \"rosto\")",
+ "cores": {
+  "principal": "#7cd65a"
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.32,
+   "altura": 0.55,
+   "pos": [
+    0,
+    0.4,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.32,
+   "pos": [
+    0,
+    0.4,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.32,
+   "pos": [
+    0,
+    0.95,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 0.2059,
+   "pos": [
+    0.3,
+    0.45,
+    0
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.02,
+   "giro": [
+    0,
+    0,
+    -60.9454
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 0.1912,
+   "pos": [
+    0.2121,
+    0.45,
+    0.1697
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.02,
+   "giro": [
+    33.1959,
+    -13.4569,
+    -43.1868
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 0.1753,
+   "pos": [
+    0,
+    0.45,
+    0.24
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.02,
+   "giro": [
+    55.2222,
+    0,
+    0
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 0.1912,
+   "pos": [
+    -0.2121,
+    0.45,
+    0.1697
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.02,
+   "giro": [
+    33.1959,
+    13.4569,
+    43.1868
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 0.2059,
+   "pos": [
+    -0.3,
+    0.45,
+    0
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.02,
+   "giro": [
+    0,
+    0,
+    60.9454
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 0.1912,
+   "pos": [
+    -0.2121,
+    0.45,
+    -0.1697
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.02,
+   "giro": [
+    -33.1959,
+    -13.4569,
+    43.1868
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 0.1753,
+   "pos": [
+    0,
+    0.45,
+    -0.24
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.02,
+   "giro": [
+    -55.2222,
+    0,
+    0
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 0.1912,
+   "pos": [
+    0.2121,
+    0.45,
+    -0.1697
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.02,
+   "giro": [
+    -33.1959,
+    13.4569,
+    -43.1868
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     0,
+     0.2,
+     -0.2
+    ],
+    [
+     0.15,
+     0.1,
+     -0.5
+    ],
+    [
+     -0.1,
+     0.18,
+     -0.8
+    ]
+   ],
+   "raio": 0.035,
+   "cor": "$principal"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.055,
+   "altura": 0.16,
+   "pos": [
+    -0.12,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.05,
+   "repetir": {
+    "n": 2,
+    "passo": [
+     0.24,
+     0,
+     0
+    ]
+   }
+  }
+ ],
+ "variantes": {
+  "verde": {
+   "principal": "#7cd65a"
+  },
+  "azul": {
+   "principal": "#4fc3f7"
+  },
+  "laranja": {
+   "principal": "#ffa94d"
+  },
+  "roxo": {
+   "principal": "#b388ff"
+  },
+  "amarelo": {
+   "principal": "#ffd84d"
+  }
+ }
+}

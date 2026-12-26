@@ -1,4 +1,5 @@
 {
+ "ancoragem": {"origem": "nível da pista", "yMin": 0.7},
  "id": "carreta_pedagio",
  "nome": "Carreta sem rodas (eixos soltos)",
  "categoria": "transporte",

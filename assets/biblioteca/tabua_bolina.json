@@ -1,0 +1,70 @@
+{
+ "id": "tabua_bolina",
+ "nome": "Bolina",
+ "categoria": "transporte",
+ "descricao": "Tábua vertical (0,5 × 1 m) que entra na água pelo meio da jangada; topo em y=0.3",
+ "cores": {
+  "principal": "#ffb300"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.05,
+    1.1,
+    0.5
+   ],
+   "pos": [
+    0,
+    -0.8,
+    0
+   ],
+   "cor": "$principal",
+   "brilho": 0.25,
+   "arredondar": 0.01
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.16,
+    0.06,
+    0.56
+   ],
+   "pos": [
+    0,
+    0.29,
+    0
+   ],
+   "cor": "#8d6e4a",
+   "arredondar": 0.01
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.054,
+    1.08,
+    0.012
+   ],
+   "pos": [
+    0,
+    -0.79,
+    -0.12
+   ],
+   "cor": "#e08e00"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.054,
+    1.08,
+    0.012
+   ],
+   "pos": [
+    0,
+    -0.79,
+    0.12
+   ],
+   "cor": "#e08e00"
+  }
+ ]
+}

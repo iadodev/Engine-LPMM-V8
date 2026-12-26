@@ -1,4 +1,5 @@
 {
+ "ancoragem": {"origem": "nível da pista", "yMin": 0.015},
  "id": "laco_indutivo",
  "nome": "Laço indutivo",
  "categoria": "tecnologia",

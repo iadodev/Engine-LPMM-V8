@@ -12,6 +12,7 @@
 
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { classificar, temSuperficie, mapear, textura } from './superficies.js';
 import { COMPARTILHADOS, compartilhar, podarCacheGeo } from '../assets/characters/helpers.js';
 
 const INV = new THREE.Matrix4();
@@ -27,12 +28,13 @@ function assinatura(mt) {
     mt.envMapIntensity ?? 1, mt.depthWrite ? 1 : 0, mt.depthTest ? 1 : 0, mt.toneMapped ? 1 : 0, mt.wireframe ? 1 : 0].join('|');
 }
 const matsCor = new Map();
-function materialPorVertice(fonte, sig) {
+function materialPorVertice(fonte, sig, tipo = null) {
   let m = matsCor.get(sig);
   if (!m) {
     m = fonte.clone();
     m.color.setRGB(1, 1, 1);
     m.vertexColors = true;
+    if (tipo) m.map = textura(tipo);
     m.userData = { lote: true };
     compartilhar(m);
     matsCor.set(sig, m);
@@ -79,17 +81,20 @@ const cacheFusao = new Map();
 
 // Junta as malhas paradas de `raiz` (exceto as de `excluir`, um Set de Object3D cujos descendentes ficam de fora).
 // `parada(o)`: não desce em nós que param a busca (ex.: outra junta do esqueleto). Devolve quantas malhas sumiram.
-export function fundirEstatico(raiz, { excluir = null, parada = null, chave = null, minimo = 2 } = {}) {
+export function fundirEstatico(raiz, { excluir = null, parada = null, chave = null, minimo = 2, liso = false } = {}) {
   raiz.updateMatrixWorld(true);
+  INV.copy(raiz.matrixWorld).invert();
+  liso ||= !temSuperficie(raiz);
   const grupos = new Map();
   const visitar = (o) => {
     for (const f of o.children) {
       if (excluir?.has(f) || (parada && parada(f))) continue;
       if (f.userData.naoFundir === 'arvore') continue;
       if (fundivel(f)) {
-        const k = `${assinatura(f.material)}|${f.castShadow ? 1 : 0}${f.receiveShadow ? 1 : 0}${f.frustumCulled ? 1 : 0}`;
+        const tipo = liso ? null : classificar(f, M.multiplyMatrices(INV, f.matrixWorld)); // V8: chão, asfalto, parede… ganham textura (liso: bicho, planta e pedra já modelados em facetas)
+        const k = `${assinatura(f.material)}${tipo ? `|${tipo}` : ''}|${f.castShadow ? 1 : 0}${f.receiveShadow ? 1 : 0}${f.frustumCulled ? 1 : 0}`;
         let gr = grupos.get(k);
-        if (!gr) { gr = { malhas: [], material: f.material, sombra: f.castShadow, recebe: f.receiveShadow, culling: f.frustumCulled }; grupos.set(k, gr); }
+        if (!gr) { gr = { malhas: [], material: f.material, sombra: f.castShadow, recebe: f.receiveShadow, culling: f.frustumCulled, tipo }; grupos.set(k, gr); }
         gr.malhas.push(f);
       }
       if (f.visible) visitar(f);
@@ -97,10 +102,9 @@ export function fundirEstatico(raiz, { excluir = null, parada = null, chave = nu
   };
   visitar(raiz);
   let removidas = 0;
-  INV.copy(raiz.matrixWorld).invert();
   let gi = 0;
   for (const [k, gr] of grupos) {
-    if (gr.malhas.length < minimo) continue;
+    if (gr.malhas.length < (gr.tipo ? 1 : minimo)) continue;
     const ck = chave ? `${chave}#${gi}#${k}#${gr.malhas.length}` : null;
     gi++;
     let geo = ck ? cacheFusao.get(ck) : null;
@@ -108,13 +112,14 @@ export function fundirEstatico(raiz, { excluir = null, parada = null, chave = nu
       const indexado = gr.malhas.every((o) => o.geometry.index);
       geo = mergeGeometries(gr.malhas.map((o) => preparar(o, INV, indexado)), false);
       if (!geo) continue;
+      if (gr.tipo) mapear(geo);
       geo.computeBoundingSphere();
       geo.computeBoundingBox();
       geo.userData.lote = true;
       geo.attributes.color.onUpload(liberarArray);
       if (ck) { marcarCompartilhado(geo); cacheFusao.set(ck, geo); }
     }
-    const m = new THREE.Mesh(geo, materialPorVertice(gr.material, k.split('|').slice(0, -1).join('|')));
+    const m = new THREE.Mesh(geo, materialPorVertice(gr.material, k.split('|').slice(0, -1).join('|'), gr.tipo));
     m.name = 'lote';
     m.castShadow = gr.sombra; m.receiveShadow = gr.recebe; m.frustumCulled = gr.culling;
     m.userData.lote = true;

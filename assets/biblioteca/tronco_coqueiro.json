@@ -1,0 +1,67 @@
+{
+ "id": "tronco_coqueiro",
+ "nome": "Tronco de coqueiro",
+ "categoria": "natureza",
+ "descricao": "Tronco de coqueiro de 3,4 m (eixo Z), escuro e com anéis na casca",
+ "cores": {
+  "principal": "#5a3d30"
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.155,
+   "altura": 3.4001,
+   "pos": [
+    0,
+    0.15,
+    -1.7
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.135,
+   "giro": [
+    89.9955,
+    -0.5055,
+    -0.5056
+   ],
+   "lados": 14
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.12,
+   "altura": 3.4301,
+   "pos": [
+    0,
+    0.15,
+    -1.715
+   ],
+   "cor": "#b08d6a",
+   "raioTopo": 0.105,
+   "giro": [
+    89.9956,
+    -0.5011,
+    -0.5011
+   ],
+   "lados": 14
+  },
+  {
+   "forma": "toro",
+   "raio": 0.15,
+   "espessura": 0.012,
+   "pos": [
+    0,
+    0.15,
+    -1.5
+   ],
+   "cor": "#3a251d",
+   "repetir": {
+    "n": 14,
+    "passo": [
+     0.0018,
+     0,
+     0.23
+    ]
+   },
+   "lados": 14
+  }
+ ]
+}

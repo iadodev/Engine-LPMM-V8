@@ -13,6 +13,9 @@ import { RECEITAS } from '../engine/receitas.js';
 import { MATERIAIS } from '../engine/fluxos.js';
 import { FUNDOS_NOMES, FUNDOS_V4_NOMES, FUNDOS_V5_NOMES, FUNDOS_V7_NOMES, INTERNOS } from '../engine/fundos.js';
 import { PERFIS } from '../engine/desempenho.js';
+import { catalog, PECAS } from '../engine/v8/catalog.js';
+import { pontosDe } from '../engine/v8/art/pecas.js';
+import { readFileSync } from 'node:fs';
 
 const [cmd, ...resto] = process.argv.slice(2);
 const termo = resto.join(' ').trim();
@@ -26,8 +29,16 @@ function custo(obj) {
   return `custo ${nivel} (${malhas} malhas, ${Math.round(tris)} triângulos) · ${nivel === 'alto' ? 'PC; no celular use poucas cópias' : 'PC e celular'}`;
 }
 
+// A descrição dos modelos V8 mora nas tabelas de docs/API-V8.md: uma linha `| \`modelo\` | o que é | ... |`.
+function modelosV8() {
+  const linhas = readFileSync(new URL('../docs/API-V8.md', import.meta.url), 'utf8').split(/\r?\n/).map((l) => l.match(/^\|((?:\s*`\w+`,?)+)\s*\|\s*([^|]+)/)).filter(Boolean);
+  const texto = Object.fromEntries(linhas.flatMap(([, ids, d]) => ids.match(/\w+/g).map((id) => [id, d.trim()])));
+  return Object.keys(catalog).map((id) => ({ tipo: 'modelo V8', id, texto: `${id} ${texto[id] || ''}`, desc: texto[id] || 'modelo V8', peca: !!PECAS[id] }));
+}
+
 function itens() {
   return [
+    ...modelosV8(),
     ...Object.entries(SCENERY).map(([id, d]) => ({ tipo: 'objeto', id, cat: d.category, texto: `${id} ${d.label || ''} ${d.description} ${CATEGORIES[d.category] || ''} ${d.familia || ''}`, desc: d.description })),
     ...Object.entries(PRESETS).map(([id, p]) => ({ tipo: 'personagem', id, texto: `${id} ${p.role} ${p.categoria || ''}`, desc: p.role })),
     ...Object.entries(CLIPS).map(([id, c]) => ({ tipo: 'animação', id, texto: `${id} ${c.description} ${c.grupo || ''}`, desc: c.description })),
@@ -37,8 +48,14 @@ function itens() {
   ];
 }
 
+// Palavras que o roteiro usa e o catálogo escreve de outro jeito.
+const SINONIMOS = {
+  privada: 'sanitario', ladder: 'escada', ventania: 'vento', fio: 'bobina_cabo poste', cano: 'tubo tubulacao', gelo: 'iceberg neve geladeira', enchente: 'alaga agua_subindo',
+  buraco: 'cratera', correr: 'run corr', 
+};
+
 if (cmd === 'buscar' && termo) {
-  const ps = norm(termo).split(/\s+/);
+  const ps = norm(termo).split(/\s+/).flatMap((p) => (SINONIMOS[p] ? [p, ...SINONIMOS[p].split(' ')] : [p]));
   const achados = itens().map((x) => {
     const t = norm(x.texto);
     const pontos = ps.reduce((s, p) => s + (norm(x.id).includes(p) ? 3 : 0) + (t.includes(p) ? 1 : 0), 0);
@@ -65,6 +82,10 @@ if (cmd === 'buscar' && termo) {
       console.log(`  roteiro: ${d.roteiro.join(' → ')} · fluxos: ${Object.keys(d.fluxos || {}).join(', ') || 'nenhum'} · ciclo ${d.periodo || 4} s`);
       console.log(`  uso: {"receita": "por_dentro", "asset": "${termo}"} (npm run ajuda -- por_dentro)`);
     } else console.log(`  uso: {"id": "x", "asset": "${termo}", "pos": [0, 0]}`);
+  } else if (catalog[termo]) {
+    const m = modelosV8().find((x) => x.id === termo);
+    console.log(`modelo V8 ${termo}: ${m.desc}`);
+    console.log(`  uso: .model('x','${termo}',[0,0,0])${m.peca ? ` · partes para .tag(): ${Object.keys(pontosDe(PECAS[termo])).map((p) => `x.${p}`).join(', ')}` : ''}`);
   } else if (PRESETS[termo]) {
     const p = PRESETS[termo];
     console.log(`personagem ${termo} (${p.categoria || 'outros'}): ${p.role}`);

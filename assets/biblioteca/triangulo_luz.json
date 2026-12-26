@@ -1,4 +1,5 @@
 {
+ "ancoragem": {"origem": "plano das fogueiras", "yMin": 0.449},
  "id": "triangulo_luz",
  "nome": "Triângulo luminoso no chão",
  "categoria": "objetos",

@@ -1,0 +1,79 @@
+{
+ "id": "cinto_aviao",
+ "nome": "Cinto de avião afivelado",
+ "categoria": "transporte",
+ "descricao": "Cinto de colo de 46 cm com fivela prateada (origem no meio do colo, frente +Z)",
+ "cores": {
+  "principal": "#455a64"
+ },
+ "pecas": [
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     -0.23,
+     -0.1,
+     -0.16
+    ],
+    [
+     -0.2,
+     0.02,
+     -0.02
+    ],
+    [
+     -0.08,
+     0.06,
+     0.09
+    ],
+    [
+     0.08,
+     0.06,
+     0.09
+    ],
+    [
+     0.2,
+     0.02,
+     -0.02
+    ],
+    [
+     0.23,
+     -0.1,
+     -0.16
+    ]
+   ],
+   "raio": 0.022,
+   "cor": "$principal",
+   "lados": 8
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.1,
+    0.075,
+    0.03
+   ],
+   "pos": [
+    0,
+    0.0225,
+    0.115
+   ],
+   "cor": "#dfe4e8",
+   "metal": 0.6,
+   "arredondar": 0.008
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.05,
+    0.04,
+    0.01
+   ],
+   "pos": [
+    0,
+    0.04,
+    0.135
+   ],
+   "cor": "#e53935"
+  }
+ ]
+}

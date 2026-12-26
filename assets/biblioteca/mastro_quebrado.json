@@ -1,0 +1,140 @@
+{
+ "id": "mastro_quebrado",
+ "nome": "Mastro quebrado",
+ "categoria": "transporte",
+ "descricao": "Toco do mastro da jangada, rachado, com corda arrebentada",
+ "cores": {
+  "principal": "#7d5a3c"
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.062,
+   "altura": 0.8002,
+   "pos": [
+    0,
+    0.2,
+    0
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.054,
+   "giro": [
+    0,
+    0,
+    -1.4321
+   ],
+   "lados": 10
+  },
+  {
+   "forma": "cone",
+   "raio": 0.028,
+   "altura": 0.3011,
+   "pos": [
+    0.05,
+    0.97,
+    0.02
+   ],
+   "cor": "#e3c795",
+   "giro": [
+    1.1418,
+    -0.0475,
+    -4.7627
+   ],
+   "lados": 5
+  },
+  {
+   "forma": "cone",
+   "raio": 0.028,
+   "altura": 0.2001,
+   "pos": [
+    -0.01,
+    0.97,
+    0.01
+   ],
+   "cor": "#e3c795",
+   "giro": [
+    0.8591,
+    0.0107,
+    1.4319
+   ],
+   "lados": 5
+  },
+  {
+   "forma": "cone",
+   "raio": 0.028,
+   "altura": 0.2604,
+   "pos": [
+    0.02,
+    0.97,
+    -0.035
+   ],
+   "cor": "#e3c795",
+   "giro": [
+    -2.3109,
+    0.0444,
+    -2.2008
+   ],
+   "lados": 5
+  },
+  {
+   "forma": "cone",
+   "raio": 0.028,
+   "altura": 0.1415,
+   "pos": [
+    0.035,
+    0.97,
+    0.035
+   ],
+   "cor": "#e3c795",
+   "giro": [
+    4.2562,
+    -0.2644,
+    -7.1053
+   ],
+   "lados": 5
+  },
+  {
+   "forma": "toro",
+   "raio": 0.085,
+   "espessura": 0.025,
+   "pos": [
+    0,
+    0.36,
+    0
+   ],
+   "cor": "#e0a84e",
+   "giro": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     0.06,
+     0.4,
+     0.02
+    ],
+    [
+     0.3,
+     0.42,
+     0.1
+    ],
+    [
+     0.5,
+     0.36,
+     0
+    ],
+    [
+     0.72,
+     0.37,
+     0.2
+    ]
+   ],
+   "raio": 0.014,
+   "cor": "#e0a84e"
+  }
+ ]
+}

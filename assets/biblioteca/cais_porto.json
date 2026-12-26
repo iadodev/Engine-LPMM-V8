@@ -1,0 +1,227 @@
+{
+ "id": "cais_porto",
+ "nome": "Cais do porto",
+ "categoria": "transporte",
+ "descricao": "Cais de concreto de 80 × 200 m (topo em y=0, beira em x=0, mar do lado -X): faixa amarela, trilhos do guindaste, cabeços de amarração e defensas",
+ "cores": {
+  "principal": "#b7babb"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    80,
+    4,
+    200
+   ],
+   "pos": [
+    40,
+    -4,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.2,
+    0.06,
+    200
+   ],
+   "pos": [
+    0.6,
+    0,
+    0
+   ],
+   "cor": "#92989b"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.28,
+    0.03,
+    200
+   ],
+   "pos": [
+    1.7,
+    0.005,
+    0
+   ],
+   "cor": "#f9c80e"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    80,
+    0.02,
+    0.07
+   ],
+   "pos": [
+    40,
+    -0.005,
+    -95
+   ],
+   "cor": "#9a9ea0",
+   "repetir": {
+    "n": 20,
+    "passo": [
+     0,
+     0,
+     10
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.07,
+    0.02,
+    200
+   ],
+   "pos": [
+    12,
+    -0.005,
+    0
+   ],
+   "cor": "#9a9ea0",
+   "repetir": {
+    "n": 7,
+    "passo": [
+     10,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.16,
+    0.06,
+    200
+   ],
+   "pos": [
+    4,
+    0,
+    0
+   ],
+   "cor": "#5b6166",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     13,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.22,
+   "altura": 0.42,
+   "pos": [
+    0.65,
+    0,
+    -60
+   ],
+   "cor": "#263238",
+   "raioTopo": 0.18,
+   "repetir": {
+    "n": 13,
+    "passo": [
+     0,
+     0,
+     10
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.33,
+   "altura": 0.16,
+   "pos": [
+    0.65,
+    0.42,
+    -60
+   ],
+   "cor": "#37474f",
+   "raioTopo": 0.3,
+   "repetir": {
+    "n": 13,
+    "passo": [
+     0,
+     0,
+     10
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.36,
+   "altura": 2.4,
+   "pos": [
+    -0.32,
+    -2.6,
+    -58
+   ],
+   "cor": "#1f2427",
+   "repetir": {
+    "n": 24,
+    "passo": [
+     0,
+     0,
+     5
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.5,
+    0.03,
+    4.4
+   ],
+   "pos": [
+    7.5,
+    0.005,
+    -30
+   ],
+   "cor": "#f9c80e",
+   "giro": [
+    0,
+    45,
+    0
+   ],
+   "repetir": {
+    "n": 9,
+    "passo": [
+     0,
+     0,
+     7
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.18,
+    0.03,
+    160
+   ],
+   "pos": [
+    22,
+    0.005,
+    0
+   ],
+   "cor": "#ffffff",
+   "repetir": {
+    "n": 2,
+    "passo": [
+     5,
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

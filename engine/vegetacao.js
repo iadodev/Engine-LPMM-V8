@@ -1,3 +1,4 @@
+import {forestGeometry} from './v8/art/botany.js'
 // Vegetação inteligente: espécies variadas montadas em geometria única e desenhadas por instâncias
 // (uma árvore ou cem custam quase o mesmo). Tudo balança com o vento num shader (função pura do tempo).
 //
@@ -314,6 +315,7 @@ function materialVentoV6(rugosidade, rigido) {
   m.userData.vento = { formula: 'v6', uRigidez: uRigidez.value }; // para o exportador/Rust
   return compartilhar(m);
 }
+let matArvoreV8 = null;
 let matTroncoV6 = null; let matCopaV6 = null;
 
 // ---------- V6: bosques e clareiras ----------
@@ -358,14 +360,14 @@ export function espalhar(rnd, n, area, { evitar = [], distMin = 1.5, tentativas 
 // planta instâncias. pontos opcionais ([[x,z] | [x,z,escala,giro]]); sem pontos, espalha n na área.
 // V6 (ctx.v6): sem pontos, espalha em bosques e clareiras; rasteira mais densa perto do foco [x, z]
 // (onde a câmera olha); cada instância varia escala, matiz e giro; vento com rajadas.
-export function plantar(g, ctx, { especies = GRUPOS.arvores, n = 20, area = [-30, -30, 30, 30], evitar = [], semente: s = 1, pontos = null, escala = [0.8, 1.25], distMin = 2.2, sombra = true, foco = [0, 0] }) {
+export function plantar(g, ctx, { especies = GRUPOS.arvores, n = 20, area = [-30, -30, 30, 30], evitar = [], semente: s = 1, pontos = null, escala = [0.8, 1.25], distMin = 2.2, sombra = true, foco = [0, 0], aceita = null }) {
   matTronco ||= materialVento(1, true);
   matCopa ||= materialVento(0.9);
   const v6 = !!ctx.v6;
   if (v6) { matTroncoV6 ||= materialVentoV6(1, true); matCopaV6 ||= materialVentoV6(0.9, false); }
   const rnd = semente(s);
   const rasteira = v6 && especies.every((e) => geometriasEspecie(e).altura < 1.5);
-  let pts = pontos || espalhar(rnd, n, area, { evitar, distMin, ...(v6 ? { tentativas: 60, aceita: (x, z) => rnd() < chanceV6(x, z, s, rasteira ? foco : null) } : {}) });
+  let pts = pontos || espalhar(rnd, n, area, { evitar, distMin, ...(aceita ? { aceita } : {}), ...(v6 ? { tentativas: 60, aceita: (x, z) => (!aceita || aceita(x, z)) && rnd() < chanceV6(x, z, s, rasteira ? foco : null) } : {}) });
   // V6, perfil leve (ctx.vegetacao < 1, ex.: econômico 0,55): o que fica a mais de 30 m do foco rareia na mesma proporção
   const veg = ctx.vegetacao ?? 1;
   if (v6 && !pontos && veg < 1) pts = pts.filter(([x, z]) => Math.hypot(x - foco[0], z - foco[1]) < 30 || rnd() < veg);
@@ -384,10 +386,15 @@ export function plantar(g, ctx, { especies = GRUPOS.arvores, n = 20, area = [-30
   const malhas = [];
   const [mT, mC] = v6 ? [matTroncoV6, matCopaV6] : [matTronco, matCopa];
   for (const { nome, v, itens } of porTipo.values()) {
-    const geo = geometrias(nome, v);
+    const tree=ctx.v8&&forestGeometry(ctx,nome,v)
+    const geo=tree||geometrias(nome,v)
+    if(tree&&!matArvoreV8){
+      matArvoreV8=materialVentoV6(.865,true)
+      matArvoreV8.side=THREE.DoubleSide
+    }
     for (const [parte, mat] of [['tronco', mT], ['copa', mC], ['frutos', mC]]) {
       if (!geo[parte]) continue;
-      const im = new THREE.InstancedMesh(geo[parte], mat, itens.length);
+      const im = new THREE.InstancedMesh(geo[parte], tree?matArvoreV8:mat, itens.length);
       itens.forEach((it, i) => {
         q.setFromAxisAngle(THREE.Object3D.DEFAULT_UP, it.giro);
         m.compose(pos.set(it.x, 0, it.z), q, esc.set(it.k, it.k * (0.92 + (it.tom - 0.85) * 0.5), it.k));
@@ -420,7 +427,7 @@ export function definirVento(forte, amb = null) {
 
 // V4: vegetação por BIOMA, em bosques (grupos) e não em grade — fica natural e deixa clareiras.
 //   vegetar(g, ctx, { bioma: 'tropical', area, evitar, densidade: 0..2, semente, arvores: n, chao: n, foco: [x, z] (V6) })
-export function vegetar(g, ctx, { bioma = 'temperado', area = [-40, -40, 40, 40], evitar = [], densidade = 1, semente: s = 7, arvores = 30, chao = 60, escala = [0.8, 1.3], foco = [0, 0] } = {}) {
+export function vegetar(g, ctx, { bioma = 'temperado', area = [-40, -40, 40, 40], evitar = [], densidade = 1, semente: s = 7, arvores = 30, chao = 60, escala = [0.8, 1.3], foco = [0, 0], aceita = null } = {}) {
   const B = BIOMAS[bioma] || BIOMAS.temperado;
   const rnd = semente(s);
   const nA = Math.round(arvores * densidade); const nC = Math.round(chao * densidade);
@@ -437,6 +444,6 @@ export function vegetar(g, ctx, { bioma = 'temperado', area = [-40, -40, 40, 40]
     ptsA.push([x, z, escala[0] + rnd() * (escala[1] - escala[0]), rnd() * Math.PI * 2]);
   }
   const r1 = ptsA.length ? plantar(g, ctx, { especies: B.arvores, pontos: ptsA, semente: s + 1 }) : { malhas: [] };
-  const r2 = nC ? plantar(g, ctx, { especies: B.chao, n: nC, area, evitar, semente: s + 2, distMin: 1.2, escala: [0.7, 1.3], sombra: false, foco }) : { malhas: [] };
+  const r2 = nC ? plantar(g, ctx, { especies: B.chao, n: nC, area, evitar, semente: s + 2, distMin: 1.2, escala: [0.7, 1.3], sombra: false, foco, aceita }) : { malhas: [] };
   return { malhas: [...r1.malhas, ...r2.malhas], arvores: ptsA.length };
 }

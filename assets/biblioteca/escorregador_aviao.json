@@ -1,4 +1,5 @@
 {
+ "ancoragem": {"origem": "soleira", "yMin": -0.62},
  "id": "escorregador_aviao",
  "nome": "Escorregador inflável de avião",
  "categoria": "transporte",

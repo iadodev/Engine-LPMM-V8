@@ -2,6 +2,8 @@
 // balões de fala, cotas, listas passo a passo, setas curvas, barra de progresso, marca d'água e cartão final.
 // Tudo posicionado em função de t (e da câmera, quando ancorado num objeto).
 
+import { contornoLegivel, fimLegivel } from './legendas.js';
+import { criarDesvio } from './rostos.js';
 import * as THREE from 'three';
 import { clamp, lerp, smooth, popBack, norm3, CURVAS, chaves, naTela } from './util.js';
 import { trajeto, resolverPonto } from './cena.js';
@@ -17,6 +19,7 @@ const C = (d, extra = '') => `<path d="${d}" fill="COR" stroke="${PRETO}" stroke
 export const ICONES = {
   x: (c) => risco('M24 24 L76 76 M76 24 L24 76', c || '#e53935', 20),
   v: (c) => risco('M20 54 L42 76 L82 26', c || '#2fb344', 20),
+  avancar: (c) => forma(`<g fill="COR" stroke="${PRETO}" stroke-width="5" stroke-linejoin="round"><polygon points="6,29 6,71 48,50"/><polygon points="52,29 52,71 94,50"/></g>`, c || '#ffffff'),
   alerta: (c) => forma(`${C('M50 8 L94 88 L6 88 Z')}<rect x="45" y="34" width="10" height="30" rx="5" fill="${PRETO}"/><circle cx="50" cy="75" r="6" fill="${PRETO}"/>`, c || '#ffd60a'),
   interrogacao: (c) => letra('?', c || '#ff9800', 62),
   exclamacao: (c) => letra('!', c || '#e53935', 62),
@@ -86,12 +89,17 @@ export function criarSobreposicoes({ W, H, sb, camera }) {
   linhas.setAttribute('viewBox', `0 0 ${W} ${H}`);
   raiz.insertBefore(linhas, elementosEl);
   const u = H / 1920;
+  const v8 = sb.versao >= 8;
+  document.documentElement.classList.toggle('v8', v8);
+  document.documentElement.classList.toggle('legendado', sb.legendas?.ativo !== false);
+  const corpoBase = (v8 ? 48 : 40) * u; // etiqueta, balão e contador
 
   const V = new THREE.Vector3();
   const projetar = (p) => { V.copy(p).project(camera); return [(V.x * 0.5 + 0.5) * W, (-V.y * 0.5 + 0.5) * H, V.z < 1]; };
   const CAIXA = new THREE.Box3();
   const V2 = new THREE.Vector3();
   const ponto3d = (cena, p, t) => {
+    if (Array.isArray(p.ancora)) p = p.ancora; // âncora em um ponto do mundo: [x, y, z]
     if (Array.isArray(p)) return new THREE.Vector3(...norm3(p, 0));
     // V5: âncora numa PARTE do objeto (centro dela em repouso, acompanhando o objeto e a parte)
     if (p.ancora && p.parte) {
@@ -106,6 +114,15 @@ export function criarSobreposicoes({ W, H, sb, camera }) {
     return resolverPonto(cena, p, t, new THREE.Vector3());
   };
 
+  // V8: texto fora de cima de rosto (mesma conta da camada 2D do Rust)
+  const desviar = v8 && criarDesvio({
+    W, H, sb, ponto3d,
+    camera: (cena, t) => {
+      const c = window.__debug.cameraEm({ ...cena, def: { ...cena.def, transicao: null }, _obst: {} }, t);
+      return { posicao: c.pos.toArray(), alvo: c.look.toArray(), fov: c.fov };
+    },
+  });
+
   // ---------- montagem por cena ----------
   function construir(cena) {
     const def = cena.def;
@@ -117,13 +134,14 @@ export function criarSobreposicoes({ W, H, sb, camera }) {
       else el.innerHTML = '<span></span>';
       el.style.display = 'none';
       if (t.cor) el.style.color = t.cor;
+      if (v8 && t.cor && contornoLegivel(t.cor, '#000') !== '#000') el.style.webkitTextStrokeColor = contornoLegivel(t.cor, '#000');
       if (t.y !== undefined) el.style.top = `${t.y * 100}%`;
       textosEl.appendChild(el);
       const palavras = String(t.texto).split(/(\s+)/);
-      return { el, span: el.querySelector('span'), t, texto: String(t.texto), palavras, de: t.de ?? def.inicio, ate: t.ate ?? def.fim, estilo, ultimo: null };
+      return { el, span: el.querySelector('span'), t, texto: String(t.texto), palavras, de: t.de ?? def.inicio, ate: v8 ? fimLegivel(t.texto, t.de ?? def.inicio, t.ate ?? def.fim, def.fim) : t.ate ?? def.fim, estilo, ultimo: null };
     });
     cena.elementos = (def.elementos || []).map((e) => {
-      if (e.ancora && !cena.ents[e.ancora]) throw new Error(`Elemento com ancora "${e.ancora}" que não existe na cena.`);
+      if (e.ancora && !Array.isArray(e.ancora) && !cena.ents[e.ancora]) throw new Error(`Elemento com ancora "${e.ancora}" que não existe na cena.`);
       const o = criarElemento(e);
       o.de = e.de ?? def.inicio;
       o.ate = e.ate ?? def.fim;
@@ -196,7 +214,7 @@ export function criarSobreposicoes({ W, H, sb, camera }) {
     for (const o of rots) {
       const [ax, ay] = projetar(ponto3d(cena, { ancora: o.e.ancora, parte: o.e.parte, alturaRel: o.e.alturaRel }, t));
       if (!o.tam) {
-        let f = (o.e.tamanho ?? 1) * 40 * u;
+        let f = (o.e.tamanho ?? 1) * corpoBase;
         o.el.style.fontSize = `${f}px`;
         o.el.style.width = 'auto';
         const d0 = o.el.style.display;
@@ -287,6 +305,8 @@ export function criarSobreposicoes({ W, H, sb, camera }) {
     marca = document.createElement('div');
     marca.className = 'marca';
     marca.textContent = cred.handle;
+    const leg = window.__storyboard?.legendas;
+    if (leg?.fixa) marca.style.top = `${(leg.posicaoY + 0.085) * 100}%`; // abaixo da segunda linha da legenda
     raiz.appendChild(marca);
   }
   const DUR = sb.duracao;
@@ -334,7 +354,13 @@ export function criarSobreposicoes({ W, H, sb, camera }) {
         const html = x.palavras.map((w, i) => (w.trim() ? `<span style="display:inline-block;transform:scale(${Math.max(0.001, popBack(ks[i]))});opacity:${ks[i] > 0 ? 1 : 0}">${esc(w)}</span>` : w)).join('');
         if (html !== x.ultimo) { x.span.innerHTML = html; x.ultimo = html; }
         escala = 1;
-      } else if (txt !== x.ultimo) { x.span.textContent = txt; x.ultimo = txt; }
+      } else if (txt !== x.ultimo) { x.span.textContent = v8 ? txt.replace(/(?<=(?:^|\s)(?:de|do|da|e|em|com|no)) /gi, '\u00a0') : txt; x.ultimo = txt; }
+      // palavra maior que a faixa: a fonte diminui em vez de cortar na borda
+      if (v8 && x.medido !== x.ultimo) {
+        x.medido = x.ultimo;
+        x.el.style.fontSize = '';
+        if (x.el.scrollWidth > x.el.clientWidth) x.el.style.fontSize = `${parseFloat(getComputedStyle(x.el).fontSize) * x.el.clientWidth / x.el.scrollWidth}px`;
+      }
       const giro = x.estilo === 'destaque' || x.estilo === 'erro' ? -3 : x.estilo === 'acerto' ? 2 : 0;
       x.el.style.transform = `translateY(${dy}px) rotate(${giro}deg) scale(${escala})`;
       x.el.style.opacity = String(Math.min(anim === 'pop' ? k * 2 : 1, sai));
@@ -400,8 +426,10 @@ export function criarSobreposicoes({ W, H, sb, camera }) {
       if (e.tipo === 'seta' && e.balanca !== false) { const b = Math.sin(t * 8) * 0.014 * W; ox = o.dirSeta[0] * b; oy = o.dirSeta[1] * b; }
       const larg = (e.tamanho ?? (e.tipo === 'etiqueta' ? 1 : 0.22)) * W;
       if (['etiqueta', 'contador', 'balao', 'cota', 'seta_curva', 'janela_rotulo'].includes(e.tipo)) {
-        o.el.style.fontSize = `${o.fonte ?? (e.tamanho ?? 1) * 40 * u}px`;
+        const f = o.fonte ?? (e.tamanho ?? 1) * corpoBase;
+        o.el.style.fontSize = `${f}px`;
         o.el.style.width = 'auto';
+        if (v8 && e.tipo === 'etiqueta' && o.el.offsetWidth > W * 0.92) o.el.style.fontSize = `${f * W * 0.92 / o.el.offsetWidth}px`;
       } else if (e.tipo === 'lista' || e.tipo === 'grafico') {
         o.el.style.fontSize = `${(e.tamanho ?? 1) * 40 * u}px`;
         o.el.style.width = `${(e.largura ?? (e.tipo === 'grafico' ? 0.7 : 0.78)) * W}px`;
@@ -415,6 +443,7 @@ export function criarSobreposicoes({ W, H, sb, camera }) {
         const b = o.el.querySelector('b');
         if (b.textContent !== s) b.textContent = s;
         if (e.cor) b.style.color = e.cor;
+        if (v8 && e.cor) b.style.webkitTextStrokeColor = contornoLegivel(e.cor, '#111');
       }
       if (e.tipo === 'grafico') desenharGrafico(o, clamp((t - o.de) / (e.duracao ?? 1.2), 0, 1));
       if (e.tipo === 'lista') {
@@ -429,6 +458,17 @@ export function criarSobreposicoes({ W, H, sb, camera }) {
       }
       if (e.tipo === 'balao' && px) { x = px[0] + (e.dx ?? 0.12) * W; y = px[1] + (e.dy ?? -0.06) * H; }
       if (sb.versao >= 7 && px && ['etiqueta', 'balao'].includes(e.tipo)) x = naTela(x, o.el.offsetWidth, px[0], W);
+      if (desviar && (e.tipo === 'etiqueta' || e.tipo === 'janela_rotulo')) {
+        const largura = o.el.offsetWidth;
+        const lugar = desviar(e, cena, o.de, o.ate, largura, o.el.offsetHeight, (proj, tm) => {
+          if (!e.ancora) return [(e.pos ? e.pos[0] : 0.5) * W, (e.pos ? e.pos[1] : 0.5) * H];
+          const a = proj(ponto3d(cena, { ancora: e.ancora, alturaRel: e.alturaRel, y: e.y, parte: e.parte }, tm)) || [W / 2, H / 2];
+          if (o.lugar) return [a[0] < W / 2 ? W * 0.04 + largura / 2 : W * 0.96 - largura / 2, a[1]];
+          const bx = a[0] + (e.dx || 0) * W;
+          return [e.tipo === 'etiqueta' ? naTela(bx, largura, a[0], W) : bx, a[1] + (e.dy || 0) * H];
+        });
+        if (lugar) [x, y] = lugar;
+      }
       if (o.linha && e.tipo === 'etiqueta' && px) {
         const [l0, l1, pt] = o.linha.children;
         for (const l of [l0, l1]) { l.setAttribute('x1', x); l.setAttribute('y1', y); l.setAttribute('x2', px[0]); l.setAttribute('y2', px[1]); }
@@ -467,6 +507,26 @@ export function criarSobreposicoes({ W, H, sb, camera }) {
       const rotE = ['seta', 'icone'].includes(e.tipo) ? o.rot : 0;
       o.el.style.transform = `translate(-50%, -50%) rotate(${rotE}deg) scale(${Math.max(0.001, escE)})`;
       o.el.style.opacity = String(Math.min(k * 3, sai));
+    }
+
+    // depois dos elementos, na mesma ordem da camada 2D (quem escolhe primeiro ocupa o lugar)
+    if (desviar) for (const x of cena.textos) {
+      if (!(t >= x.de && t < x.ate)) continue;
+      if (x.lugar === undefined) {
+        // mede o texto inteiro ("maquina" ainda pode estar pela metade)
+        const antes = x.span.innerHTML;
+        x.span.textContent = x.texto;
+        const meio = [W / 2, x.el.offsetTop + x.el.offsetHeight / 2];
+        const largura = x.estilo === 'pergunta' ? x.el.offsetWidth : x.span.offsetWidth;
+        const lugar = desviar(x.t, cena, x.de, x.ate, largura, x.el.offsetHeight, () => meio);
+        x.lugar = lugar && [lugar[0] - meio[0], lugar[1] - x.el.offsetHeight / 2];
+        x.span.innerHTML = antes;
+      }
+      if (x.lugar) {
+        x.el.style.top = `${x.lugar[1]}px`;
+        x.el.style.left = `calc(${x.estilo === 'pergunta' ? '10%' : '9%'} + ${x.lugar[0]}px)`;
+        x.el.style.right = `calc(${x.estilo === 'pergunta' ? '10%' : '9%'} - ${x.lugar[0]}px)`;
+      }
     }
 
     if (marca) marca.style.opacity = t >= inicioCartao ? '0' : String(cred.opacidade ?? 0.38);

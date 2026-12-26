@@ -1,0 +1,336 @@
+{
+ "id": "maquina_bebidas",
+ "nome": "Máquina de bebidas japonesa",
+ "categoria": "objetos",
+ "descricao": "Máquina automática de bebidas (1 × 1,85 × 0,7 m) com três prateleiras de latas e garrafas iluminadas; frente +Z",
+ "cores": {
+  "principal": "#e53935"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    1,
+    1.85,
+    0.7
+   ],
+   "pos": [
+    0,
+    0.005,
+    0
+   ],
+   "cor": "$principal",
+   "arredondar": 0.03
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.8,
+    0.9,
+    0.02
+   ],
+   "pos": [
+    -0.06,
+    0.85,
+    0.35
+   ],
+   "cor": "#f5fbff",
+   "brilho": 0.5
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.8,
+    0.02,
+    0.06
+   ],
+   "pos": [
+    -0.06,
+    1.47,
+    0.38
+   ],
+   "cor": "#b0bec5"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.032,
+   "altura": 0.17,
+   "pos": [
+    -0.4,
+    1.5,
+    0.38
+   ],
+   "cor": "#1e88e5",
+   "raioTopo": 0.03,
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0.2,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.032,
+   "altura": 0.17,
+   "pos": [
+    -0.3,
+    1.5,
+    0.38
+   ],
+   "cor": "#43a047",
+   "raioTopo": 0.03,
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0.2,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.05,
+    0.02,
+    0.02
+   ],
+   "pos": [
+    -0.4,
+    1.44,
+    0.37
+   ],
+   "cor": "#ef5350",
+   "brilho": 0.8,
+   "repetir": {
+    "n": 8,
+    "passo": [
+     0.1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.8,
+    0.02,
+    0.06
+   ],
+   "pos": [
+    -0.06,
+    1.19,
+    0.38
+   ],
+   "cor": "#b0bec5"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.032,
+   "altura": 0.17,
+   "pos": [
+    -0.4,
+    1.22,
+    0.38
+   ],
+   "cor": "#fb8c00",
+   "raioTopo": 0.03,
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0.2,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.032,
+   "altura": 0.17,
+   "pos": [
+    -0.3,
+    1.22,
+    0.38
+   ],
+   "cor": "#8e24aa",
+   "raioTopo": 0.03,
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0.2,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.05,
+    0.02,
+    0.02
+   ],
+   "pos": [
+    -0.4,
+    1.16,
+    0.37
+   ],
+   "cor": "#ef5350",
+   "brilho": 0.8,
+   "repetir": {
+    "n": 8,
+    "passo": [
+     0.1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.8,
+    0.02,
+    0.06
+   ],
+   "pos": [
+    -0.06,
+    0.91,
+    0.38
+   ],
+   "cor": "#b0bec5"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.032,
+   "altura": 0.17,
+   "pos": [
+    -0.4,
+    0.94,
+    0.38
+   ],
+   "cor": "#fdd835",
+   "raioTopo": 0.03,
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0.2,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.032,
+   "altura": 0.17,
+   "pos": [
+    -0.3,
+    0.94,
+    0.38
+   ],
+   "cor": "#00897b",
+   "raioTopo": 0.03,
+   "repetir": {
+    "n": 4,
+    "passo": [
+     0.2,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.05,
+    0.02,
+    0.02
+   ],
+   "pos": [
+    -0.4,
+    0.88,
+    0.37
+   ],
+   "cor": "#ef5350",
+   "brilho": 0.8,
+   "repetir": {
+    "n": 8,
+    "passo": [
+     0.1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.1,
+    0.3,
+    0.02
+   ],
+   "pos": [
+    0.42,
+    1.05,
+    0.36
+   ],
+   "cor": "#cfd8dc"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.05,
+    0.01,
+    0.01
+   ],
+   "pos": [
+    0.42,
+    1.115,
+    0.375
+   ],
+   "cor": "#212121"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.7,
+    0.22,
+    0.03
+   ],
+   "pos": [
+    -0.05,
+    0.29,
+    0.35
+   ],
+   "cor": "#263238"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.9,
+    0.1,
+    0.02
+   ],
+   "pos": [
+    0,
+    0.05,
+    0.35
+   ],
+   "cor": "#b71c1c"
+  }
+ ],
+ "variantes": {
+  "azul": {
+   "principal": "#1565c0"
+  },
+  "branca": {
+   "principal": "#f5f5f5"
+  }
+ }
+}

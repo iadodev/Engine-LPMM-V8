@@ -1,0 +1,192 @@
+{
+ "id": "rua_romana",
+ "nome": "Rua de pedra romana",
+ "categoria": "urbano",
+ "descricao": "Rua de paralelepípedo de 10 × 120 m ao longo de Z com calçadas (topo em y=0)",
+ "cores": {
+  "principal": "#77726c",
+  "junta": "#5f5b56"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    60,
+    1,
+    120
+   ],
+   "pos": [
+    0,
+    -1,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    10,
+    0.02,
+    0.05
+   ],
+   "pos": [
+    0,
+    -0.005,
+    -59
+   ],
+   "cor": "$junta",
+   "repetir": {
+    "n": 40,
+    "passo": [
+     0,
+     0,
+     1.5
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    10,
+    0.02,
+    0.05
+   ],
+   "pos": [
+    0,
+    -0.005,
+    -58.25
+   ],
+   "cor": "$junta",
+   "repetir": {
+    "n": 40,
+    "passo": [
+     0,
+     0,
+     1.5
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.05,
+    0.02,
+    120
+   ],
+   "pos": [
+    -4.8,
+    -0.005,
+    0
+   ],
+   "cor": "$junta",
+   "repetir": {
+    "n": 17,
+    "passo": [
+     0.6,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    3.2,
+    0.14,
+    120
+   ],
+   "pos": [
+    -6.6,
+    0,
+    0
+   ],
+   "cor": "#cbbfa5"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.16,
+    0.16,
+    120
+   ],
+   "pos": [
+    -5.02,
+    0,
+    0
+   ],
+   "cor": "#e3dac6"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    3.2,
+    0.01,
+    0.04
+   ],
+   "pos": [
+    -6.6,
+    0.14,
+    -59
+   ],
+   "cor": "#a99d82",
+   "repetir": {
+    "n": 40,
+    "passo": [
+     0,
+     0,
+     3
+    ]
+   }
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    3.2,
+    0.14,
+    120
+   ],
+   "pos": [
+    6.6,
+    0,
+    0
+   ],
+   "cor": "#cbbfa5"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.16,
+    0.16,
+    120
+   ],
+   "pos": [
+    5.02,
+    0,
+    0
+   ],
+   "cor": "#e3dac6"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    3.2,
+    0.01,
+    0.04
+   ],
+   "pos": [
+    6.6,
+    0.14,
+    -59
+   ],
+   "cor": "#a99d82",
+   "repetir": {
+    "n": 40,
+    "passo": [
+     0,
+     0,
+     3
+    ]
+   }
+  }
+ ]
+}

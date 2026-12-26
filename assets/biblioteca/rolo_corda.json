@@ -1,0 +1,339 @@
+{
+ "id": "rolo_corda",
+ "nome": "Rolo de corda de fibra de coco",
+ "categoria": "objetos",
+ "descricao": "Corda grossa de fibra de coco enrolada (50 cm), com a ponta solta",
+ "cores": {
+  "principal": "#d89c44"
+ },
+ "pecas": [
+  {
+   "forma": "toro",
+   "raio": 0.2,
+   "espessura": 0.028,
+   "pos": [
+    0,
+    0.03,
+    0
+   ],
+   "cor": "$principal",
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "lados": 22
+  },
+  {
+   "forma": "toro",
+   "raio": 0.188,
+   "espessura": 0.028,
+   "pos": [
+    0,
+    0.08,
+    0
+   ],
+   "cor": "#c4872f",
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "lados": 22
+  },
+  {
+   "forma": "toro",
+   "raio": 0.2,
+   "espessura": 0.028,
+   "pos": [
+    0,
+    0.13,
+    0
+   ],
+   "cor": "$principal",
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "lados": 22
+  },
+  {
+   "forma": "toro",
+   "raio": 0.188,
+   "espessura": 0.028,
+   "pos": [
+    0,
+    0.18,
+    0
+   ],
+   "cor": "#c4872f",
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "lados": 22
+  },
+  {
+   "forma": "toro",
+   "raio": 0.14,
+   "espessura": 0.028,
+   "pos": [
+    0,
+    0.03,
+    0
+   ],
+   "cor": "#b77a28",
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "lados": 20
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     0.2,
+     0.06,
+     0
+    ],
+    [
+     0.3,
+     0.03,
+     0.12
+    ],
+    [
+     0.45,
+     0.025,
+     0.1
+    ],
+    [
+     0.6,
+     0.025,
+     0.24
+    ]
+   ],
+   "raio": 0.026,
+   "cor": "$principal"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.004,
+   "altura": 0.0863,
+   "pos": [
+    0.2,
+    0.2,
+    0
+   ],
+   "cor": "#f0c27a",
+   "raioTopo": 0.003,
+   "giro": [
+    51.3143,
+    -37.2487,
+    -70.1069
+   ],
+   "lados": 5
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.004,
+   "altura": 0.0854,
+   "pos": [
+    0.1736,
+    0.2,
+    0.0994
+   ],
+   "cor": "#f0c27a",
+   "raioTopo": 0.003,
+   "giro": [
+    72.8269,
+    -15.5247,
+    -20.9403
+   ],
+   "lados": 5
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.004,
+   "altura": 0.0841,
+   "pos": [
+    0.1012,
+    0.2,
+    0.1725
+   ],
+   "cor": "#f0c27a",
+   "raioTopo": 0.003,
+   "giro": [
+    85.1765,
+    8.6203,
+    9.3751
+   ],
+   "lados": 5
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.004,
+   "altura": 0.0856,
+   "pos": [
+    0.0022,
+    0.2,
+    0.2
+   ],
+   "cor": "#f0c27a",
+   "raioTopo": 0.003,
+   "giro": [
+    69.692,
+    35.6675,
+    49.6028
+   ],
+   "lados": 5
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.004,
+   "altura": 0.0971,
+   "pos": [
+    -0.0975,
+    0.2,
+    0.1746
+   ],
+   "cor": "#f0c27a",
+   "raioTopo": 0.003,
+   "giro": [
+    18.4242,
+    9.6255,
+    54.8721
+   ],
+   "lados": 5
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.004,
+   "altura": 0.0849,
+   "pos": [
+    -0.1714,
+    0.2,
+    0.1031
+   ],
+   "cor": "#f0c27a",
+   "raioTopo": 0.003,
+   "giro": [
+    -8.638,
+    -7.2793,
+    80.2108
+   ],
+   "lados": 5
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.004,
+   "altura": 0.0867,
+   "pos": [
+    -0.2,
+    0.2,
+    0.0043
+   ],
+   "cor": "#f0c27a",
+   "raioTopo": 0.003,
+   "giro": [
+    -40.3798,
+    -21.5165,
+    54.6508
+   ],
+   "lados": 5
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.004,
+   "altura": 0.0858,
+   "pos": [
+    -0.1757,
+    0.2,
+    -0.0956
+   ],
+   "cor": "#f0c27a",
+   "raioTopo": 0.003,
+   "giro": [
+    -71.0484,
+    -15.921,
+    22.1646
+   ],
+   "lados": 5
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.004,
+   "altura": 0.0858,
+   "pos": [
+    -0.1049,
+    0.2,
+    -0.1703
+   ],
+   "cor": "#f0c27a",
+   "raioTopo": 0.003,
+   "giro": [
+    -77.0543,
+    6.3095,
+    -7.9198
+   ],
+   "lados": 5
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.004,
+   "altura": 0.084,
+   "pos": [
+    -0.0065,
+    0.2,
+    -0.1999
+   ],
+   "cor": "#f0c27a",
+   "raioTopo": 0.003,
+   "giro": [
+    -63.409,
+    28.0266,
+    -43.9999
+   ],
+   "lados": 5
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.004,
+   "altura": 0.084,
+   "pos": [
+    0.0937,
+    0.2,
+    -0.1767
+   ],
+   "cor": "#f0c27a",
+   "raioTopo": 0.003,
+   "giro": [
+    -24.0845,
+    21.2496,
+    -82.6548
+   ],
+   "lados": 5
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.004,
+   "altura": 0.0918,
+   "pos": [
+    0.1691,
+    0.2,
+    -0.1068
+   ],
+   "cor": "#f0c27a",
+   "raioTopo": 0.003,
+   "giro": [
+    6.8124,
+    -4.3825,
+    -65.4715
+   ],
+   "lados": 5
+  }
+ ]
+}

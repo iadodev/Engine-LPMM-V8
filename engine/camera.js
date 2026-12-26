@@ -1,11 +1,13 @@
 import { liberarAtrio } from './composicao74.js';
 // Câmera: posição, alvo e fov em função de t.
 // Tipos: enquadrar (padrão) | fixa | travelling | chaves | segue | drone | revela
+// enquadrar com "auto": true = enquadramento automático dos "alvos" (giro, subida, fov, aproxima).
 // Extras em qualquer tipo: "balanco" (câmera na mão, 0..1), "antiParede": false (desliga o desvio automático).
 // Transição "continua" na cena: a câmera desliza da posição final da cena anterior até a nova.
 
 import * as THREE from 'three';
 import { trajeto, centro, yawDe } from './cena.js';
+import { obstaculosDoFundo, limitesDoFundo } from './caminhos.js';
 import { DEG, clamp, lerp, smooth, norm3, spline } from './util.js';
 import { normalizarBuraco } from './terreno.js';
 
@@ -186,6 +188,145 @@ function enquadrar(cena, c, t, prog, aspecto) {
   return { pos, look, fov: fov0 };
 }
 
+// Enquadramento automático (camera.auto): o filme diz quem aparece, em `alvos` (ids de gente, objeto, modelo do palco ou
+// "modelo.parte"), e a engine põe o assunto inteiro de 19% a 61% da altura (a legenda começa em 62%), sem nada na frente.
+const QUADRO = { alto: 0.42, largo: 0.8, sobe: 0.1, minimo: 2.5 };
+const GIROS = [0, -15, 15, -30, 30, -45, 45, -60, 60];
+const custo = (v) => Math.abs(v.girar) / 15 + v.subir / 8;
+const TENTATIVAS = [0, 10, 20].flatMap((subir) => GIROS.map((girar) => ({ girar, subir }))).sort((a, b) => custo(a) - custo(b));
+
+// Caixa no mundo, em t, de uma pessoa/objeto (id) ou de um modelo do palco (id ou posição na lista).
+function caixaDe(cena, id, t) {
+  const e = cena.ents[id];
+  if (e) {
+    const p = trajeto(e, t);
+    const [w, h, d] = e.tamanho;
+    const c = Math.cos(e.yaw0); const s = Math.sin(e.yaw0); // giro de partida: yawDe chamaria a câmera de volta (viraPara 'camera')
+    const q = e.centro || { x: 0, y: h / 2, z: 0 };
+    const meio = new THREE.Vector3(p.x + q.x * c + q.z * s, p.y + q.y, p.z + q.z * c - q.x * s);
+    if (e.leva8) meio.add(e.leva8);
+    return new THREE.Box3().setFromCenterAndSize(meio, new THREE.Vector3(Math.abs(w * c) + Math.abs(d * s), h, Math.abs(w * s) + Math.abs(d * c)));
+  }
+  const parte = cena.partes8?.get(id);
+  if (parte) return parte.caixa.clone().translate(parte.anda());
+  const set = cena.def.v8?.set || [];
+  // antes de o palco existir (vegetação abrindo caminho para a câmera) só se sabe o lugar do modelo
+  const nome = cena.caixas8 || typeof id === 'number' ? id : String(id).split('.')[0];
+  const i = typeof id === 'number' ? id : set.findIndex((m) => m.id === nome);
+  const m = set[i];
+  if (!m) throw new Error(`Câmera automática: "${id}" não existe na cena de ${cena.def.inicio}s.`);
+  const caixa = cena.caixas8?.[i]?.clone() || new THREE.Box3().setFromCenterAndSize(new THREE.Vector3(...(m.at || [0, 0, 0])), new THREE.Vector3(1, 1, 1));
+  if (m.attach != null) {
+    const pai = cena.ents[m.attach];
+    if (pai) { const p = trajeto(pai, t); caixa.translate(V.set(p.x - pai.pos0[0], p.y - pai.pos0[1], p.z - pai.pos0[2])); }
+  } else {
+    const anda = cena.targets8?.get(m.id);
+    if (anda) { const a = anda(0); const b = anda(t - cena.def.inicio); caixa.translate(V.set(b[0] - a[0], b[1] - a[1], b[2] - a[2])); }
+  }
+  return caixa;
+}
+
+// Caixa de todos os alvos, média de 0,8 s em volta de t: a câmera acompanha sem tranco e sem ficar para trás.
+function caixaAssunto(cena, ids, t) {
+  const min = new THREE.Vector3(); const max = new THREE.Vector3();
+  for (let k = -2; k <= 2; k++) {
+    const tk = clamp(t + k * 0.2, cena.def.inicio, cena.def.fim);
+    const soma = new THREE.Box3();
+    for (const id of ids) soma.union(caixaDe(cena, id, tk));
+    min.add(soma.min); max.add(soma.max);
+  }
+  return new THREE.Box3(min.divideScalar(5), max.divideScalar(5));
+}
+
+function mirar(cena, ids, t, giro, subida, fov, aspecto) {
+  const caixa = caixaAssunto(cena, ids, t);
+  const s = caixa.getSize(new THREE.Vector3());
+  const tv = Math.tan((fov * DEG) / 2); const th = tv * aspecto;
+  const ang = giro * DEG; const elev = subida * DEG;
+  let dist = distCaixa({ sx: s.x, sy: s.y, sz: s.z, yaw: 0 }, ang, elev, 2 * Math.atan(tv * QUADRO.alto), 2 * Math.atan(th * QUADRO.largo), 1);
+  // quadro de no mínimo 2,5 m; coisa pequena pode chegar mais perto (até ocupar um terço da largura)
+  dist = Math.max(dist, Math.min(QUADRO.minimo, 3 * Math.max(s.x, s.z, s.y * aspecto)) / (2 * th));
+  const look = caixa.getCenter(new THREE.Vector3());
+  look.y -= QUADRO.sobe * 2 * dist * tv;
+  const pos = new THREE.Vector3(Math.sin(ang) * Math.cos(elev), Math.sin(elev), Math.cos(ang) * Math.cos(elev)).multiplyScalar(dist).add(look);
+  pos.y = Math.max(pos.y, 0.3);
+  return { pos, look, fov };
+}
+
+// V8: móveis e enfeites do fundo desta cena, uma caixa girada por peça. Parede do cômodo fica de fora: ela some quando a câmera passa dela.
+function moveisDoFundo(cena) {
+  if (!(cena.ctx?.versao >= 8)) return [];
+  const g = cena.caminhosV7?.fundo || cena.ctx.scene?.children.find((o) => o.visible && o.name?.startsWith('fundo:'));
+  const lim = limitesDoFundo(g);
+  const parede = (p) => lim && Math.max(p.hx, p.hz) > 1.5 && Math.min(p.hx, p.hz) < 0.3 && Math.min(p.x - lim[0], lim[2] - p.x, p.z - lim[1], lim[3] - p.z) < 0.4;
+  return obstaculosDoFundo(g).filter((p) => !parede(p)).map((p) => ({ p, caixa: new THREE.Box3(new THREE.Vector3(-p.hx, p.y0, -p.hz), new THREE.Vector3(p.hx, p.y1, p.hz)) }));
+}
+const noMovel = (p, v) => new THREE.Vector3((v.x - p.x) * p.c - (v.z - p.z) * p.s, v.y, (v.x - p.x) * p.s + (v.z - p.z) * p.c);
+
+// Fração do assunto tapada vista de `pos`.
+// shortcut: caixas das pessoas, objetos, modelos e móveis do fundo; prédio do bairro não entra (o enquadre.mjs acusa).
+function tapado(cena, ids, pos, t) {
+  const set = cena.def.v8?.set || [];
+  const donos = ids.map((id) => String(id).split('.')[0]);
+  const outros = [...Object.keys(cena.ents).filter((id) => !ids.includes(id)),
+    ...(cena.caixas8 ? set.flatMap((m, i) => (donos.includes(m.id) || ids.includes(m.attach) ? [] : [i])) : [])].map((id) => caixaDe(cena, id, t));
+  const moveis = moveisDoFundo(cena);
+  let cobertos = 0; let total = 0;
+  for (const id of ids) {
+    const a = caixaDe(cena, id, t);
+    const meio = a.getCenter(new THREE.Vector3()); const s = a.getSize(new THREE.Vector3());
+    const lado = new THREE.Vector3(meio.z - pos.z, 0, pos.x - meio.x).normalize();
+    const largo = Math.abs(lado.x) * s.x + Math.abs(lado.z) * s.z;
+    // quem contém o assunto (o carro dele, a sala) e o que é baixo (chão, tapete) não tapam
+    const frente = outros.filter((o) => !o.containsPoint(meio) && o.max.y > a.min.y + s.y * 0.25);
+    const fundo = moveis.filter(({ p, caixa }) => !caixa.containsPoint(noMovel(p, meio)) && p.y1 > a.min.y + s.y * 0.25);
+    for (const kx of [-0.35, 0, 0.35]) for (const ky of [0.3, 0.6, 0.9]) {
+      const alvo = meio.clone().addScaledVector(lado, kx * largo); alvo.y = a.min.y + ky * s.y;
+      const d = pos.distanceTo(alvo);
+      const bate = (o, de, ate) => { ray.set(de, V.subVectors(ate, de).normalize()); return o.containsPoint(de) || (ray.ray.intersectBox(o, P) && P.distanceTo(de) < d - 0.1); };
+      total++;
+      if (frente.some((o) => bate(o, pos, alvo)) || fundo.some(({ p, caixa }) => bate(caixa, noMovel(p, pos), noMovel(p, alvo)))) cobertos++;
+    }
+  }
+  return cobertos / total;
+}
+
+// Uma escolha por cena: o ângulo pedido se estiver livre, senão o mais parecido que esteja.
+// V8: se nenhum giro nem subida livra, abre a lente: a câmera chega mais perto (passa do móvel) e o assunto fica do mesmo tamanho.
+function anguloLivre(cena, c, ids, aspecto) {
+  cena._auto ||= new WeakMap();
+  if (cena._auto.has(c)) return cena._auto.get(c);
+  const { inicio, fim } = cena.def;
+  let melhor = null;
+  const lentes = cena.ctx?.versao >= 8 ? [0, 14, 28] : [0];
+  for (const v of lentes.flatMap((abre) => TENTATIVAS.map((x) => ({ ...x, abre })))) {
+    const giro = (c.giro || 0) + v.girar; const subida = (c.subida ?? 8) + v.subir; const fov = (c.fov || 38) + v.abre;
+    let pior = 0;
+    for (const k of [0.125, 0.375, 0.625, 0.875]) {
+      const t = lerp(inicio, fim, k);
+      pior = Math.max(pior, tapado(cena, ids, mirar(cena, ids, t, giro, subida, fov, aspecto).pos, t));
+      if (melhor && pior >= melhor.pior) break;
+    }
+    if (!melhor || pior < melhor.pior) melhor = { giro, subida, fov, pior };
+    if (!pior) break;
+  }
+  if (cena.caixas8 || !(cena.ctx?.versao >= 8)) cena._auto.set(c, melhor);
+  return melhor;
+}
+
+function automatico(cena, c, t, prog, aspecto) {
+  const ids = [].concat(c.alvos ?? c.alvo ?? []);
+  if (!ids.length) throw new Error(`Câmera automática sem "alvos" na cena de ${cena.def.inicio}s.`);
+  const { giro, subida, fov } = anguloLivre(cena, c, ids, aspecto);
+  const r = mirar(cena, ids, t, giro, subida, fov, aspecto);
+  const [ap0, ap1] = Array.isArray(c.aproxima) ? c.aproxima : c.aproxima ? [1, c.aproxima] : [1.04, 0.98]; // nunca parada
+  r.pos.sub(r.look).multiplyScalar(lerp(ap0, ap1, smooth(prog))).add(r.look);
+  return r;
+}
+
+import {interpolator} from './v8/curves.js'
+import {embalo,respirar} from './v8/cinema.js'
+const cinema8=cena=>cena.ctx?.versao>=8&&cena.ctx.visual?.cinema===true
 function camBase(cena, t, aspecto) {
   const c = cena.def.camera || (Object.keys(cena.ents).length ? { tipo: 'enquadrar', alvo: Object.keys(cena.ents)[0], plano: 'geral' } : { tipo: 'fixa', pos: [0, 3.2, 12], olha: [0, 1.4, 0] });
   const dur = Math.max(0.01, cena.def.fim - cena.def.inicio);
@@ -194,9 +335,10 @@ function camBase(cena, t, aspecto) {
   const alvoOlhar = (a) => (Array.isArray(a) ? new THREE.Vector3(...norm3(a, 0)) : centro(cena, a, t));
   const tipo = c.tipo || 'enquadrar';
 
+  if (c.auto) return automatico(cena, c, t, prog, aspecto);
   if (tipo === 'fixa') return { pos: new THREE.Vector3(...norm3(c.pos, 0)), look: alvoOlhar(c.olha), fov: fov0, livre: true };
   if (tipo === 'travelling') {
-    const k = c.easing === 'linear' ? prog : smooth(prog);
+    const k = c.easing === 'linear' ? prog : cinema8(cena) ? embalo(prog) : smooth(prog);
     const pa = new THREE.Vector3(...norm3(c.de.pos, 0));
     const pb = new THREE.Vector3(...norm3(c.para.pos, 0));
     const la = alvoOlhar(c.de.olha);
@@ -205,13 +347,19 @@ function camBase(cena, t, aspecto) {
   }
   if (tipo === 'chaves') {
     const ks = c.chaves;
-    cena._spl ||= spline(ks.map((k) => k.pos));
+    if (cinema8(cena) && ks.length === 2 && ks[1].olha) {
+      const k = embalo((t - ks[0].t) / Math.max(1e-4, ks[1].t - ks[0].t));
+      return { pos: new THREE.Vector3(...norm3(ks[0].pos, 0)).lerp(new THREE.Vector3(...norm3(ks[1].pos, 0)), k), look: alvoOlhar(ks[0].olha ?? c.olha).lerp(alvoOlhar(ks[1].olha), k), fov: lerp(ks[0].fov || fov0, ks[1].fov || ks[0].fov || fov0, k), livre: true };
+    }
+    const timed=cena.ctx?.versao===8&&c.interpolacao!=='arco'
+    if(timed&&cena._time8?.keys!==ks)cena._time8={keys:ks,sample:interpolator(ks)}
+    if(!timed)cena._spl ||= spline(ks.map((k) => k.pos));
     let i = 0;
     while (i < ks.length - 1 && t > ks[i + 1].t) i++;
     const j = Math.min(ks.length - 1, i + 1);
     const k = j === i ? 0 : smooth(clamp((t - ks[i].t) / Math.max(1e-4, ks[j].t - ks[i].t), 0, 1));
     const u = (i + k) / Math.max(1, ks.length - 1);
-    const pos = new THREE.Vector3(...cena._spl.em(t <= ks[0].t ? 0 : t >= ks[ks.length - 1].t ? 1 : u));
+    const pos = new THREE.Vector3(...(timed?cena._time8.sample(t):cena._spl.em(t <= ks[0].t ? 0 : t >= ks[ks.length - 1].t ? 1 : u)));
     const look = alvoOlhar(ks[i].olha ?? c.olha).lerp(alvoOlhar(ks[j].olha ?? ks[i].olha ?? c.olha), k);
     return { pos, look, fov: lerp(ks[i].fov || fov0, ks[j].fov || ks[i].fov || fov0, k), livre: true };
   }
@@ -254,6 +402,14 @@ export function criarCameraEm({ aspecto, cenaAnterior, posicionar }) {
   const cameraEm = (cena, t) => {
     const c = cena.def.camera || {};
     let r = camBase(cena, t, aspecto);
+    if (cena.ctx?.versao >= 8 && c.seguir8) {
+      const parte=cena.partes8?.get(c.seguir8), target=cena.targets8?.get(c.seguir8);
+      if (!parte && !target) throw Error('Alvo móvel da câmera V8 ausente '+c.seguir8);
+      // "modelo.parte" (cabine do poço): anda o que a peça andou desde o lugar de fábrica
+      const offset=parte ? parte.anda() : new THREE.Vector3(...target(t-cena.def.inicio));
+      r.pos.add(offset);
+      r.look.add(offset);
+    }
     if (!r.livre && c.antiParede !== false && cena.def.camera?.alvo && !c.alvos) {
       const p = desviar(cena, c.alvo, r.pos, r.look);
       const bur = p.y < 0.4 && p !== r.pos ? buracoDa(cena) : null;
@@ -285,6 +441,7 @@ export function criarCameraEm({ aspecto, cenaAnterior, posicionar }) {
       r.pos.y += Math.sin(t * 1.7 + 1) * 0.05 * b;
       r.look.x += Math.sin(t * 0.9 + 2) * 0.08 * b;
     }
+    if (cinema8(cena)) respirar(r, t, cena.def.inicio);
     // transição contínua: desliza da câmera final da cena anterior
     if (cena.def.transicao === 'continua') {
       const dur = cena.def.transicaoDur ?? 0.9;

@@ -1,4 +1,5 @@
 {
+ "ancoragem": {"origem": "referência de voo", "yMin": 0.12},
  "id": "aviao_comercial_voo",
  "nome": "Avião comercial em voo (tipo A320)",
  "categoria": "transporte",

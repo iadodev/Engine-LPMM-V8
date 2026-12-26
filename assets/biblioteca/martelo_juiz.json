@@ -1,0 +1,78 @@
+{
+ "id": "martelo_juiz",
+ "nome": "Martelo de juiz",
+ "categoria": "objetos",
+ "descricao": "Martelo de madeira de juiz (cabo de 34 cm ao longo de +X, cabeça na origem)",
+ "cores": {
+  "principal": "#8a4f2c"
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.055,
+   "altura": 0.18,
+   "pos": [
+    0,
+    -0.09,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.062,
+   "altura": 0.02,
+   "pos": [
+    0,
+    -0.105,
+    0
+   ],
+   "cor": "#a96a3f"
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.062,
+   "altura": 0.02,
+   "pos": [
+    0,
+    0.085,
+    0
+   ],
+   "cor": "#a96a3f"
+  },
+  {
+   "forma": "toro",
+   "raio": 0.056,
+   "espessura": 0.008,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "#e0b84c",
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "metal": 0.6
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.016,
+   "altura": 0.3,
+   "pos": [
+    0.04,
+    0,
+    0
+   ],
+   "cor": "$principal",
+   "raioTopo": 0.02,
+   "giro": [
+    0,
+    0,
+    -90
+   ]
+  }
+ ]
+}

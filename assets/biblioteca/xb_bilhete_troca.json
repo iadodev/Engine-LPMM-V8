@@ -1,0 +1,67 @@
+{
+ "id": "xb_bilhete_troca",
+ "nome": "Bilhete trocado",
+ "categoria": "escritorio",
+ "descricao": "Folha amarela de 50 × 36 cm de pé (frente +Z) com linhas vermelhas; base em y=0",
+ "cores": {
+  "principal": "#2e9e4f"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    0.5,
+    0.36,
+    0.02
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "#ffe95c"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.38,
+    0.035,
+    0.01
+   ],
+   "pos": [
+    0,
+    0.2425,
+    0.015
+   ],
+   "cor": "#d32f2f"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.28,
+    0.035,
+    0.01
+   ],
+   "pos": [
+    -0.05,
+    0.1625,
+    0.015
+   ],
+   "cor": "#d32f2f"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.38,
+    0.035,
+    0.01
+   ],
+   "pos": [
+    0,
+    0.0825,
+    0.015
+   ],
+   "cor": "#d32f2f"
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "id": "casal_vigas",
+ "nome": "Vigas da casa em L",
+ "categoria": "casas",
+ "descricao": "Vigas de concreto no alto dos pilares",
+ "cores": {
+  "principal": "#9ea19d"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    11.45,
+    0.32,
+    0.26
+   ],
+   "pos": [
+    0,
+    2.58,
+    -7.4
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.26,
+    0.32,
+    15.05
+   ],
+   "pos": [
+    -5.6,
+    2.582,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    5.4,
+    0.32,
+    0.26
+   ],
+   "pos": [
+    -3,
+    2.584,
+    7.4
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.26,
+    0.32,
+    9.5
+   ],
+   "pos": [
+    -0.4,
+    2.58,
+    2.7
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    6.2,
+    0.32,
+    0.26
+   ],
+   "pos": [
+    2.6,
+    2.582,
+    -2.2
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.26,
+    0.32,
+    5.4
+   ],
+   "pos": [
+    5.6,
+    2.584,
+    -4.8
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.26,
+    0.32,
+    5.3
+   ],
+   "pos": [
+    -0.4,
+    2.58,
+    -4.8
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    5.3,
+    0.32,
+    0.26
+   ],
+   "pos": [
+    -3,
+    2.582,
+    -2.2
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    5.3,
+    0.32,
+    0.26
+   ],
+   "pos": [
+    -3,
+    2.584,
+    3.7
+   ],
+   "cor": "$principal"
+  }
+ ],
+ "ancoragem": {
+  "yMin": 2.58
+ }
+}

@@ -1,4 +1,5 @@
 {
+ "ancoragem": {"origem": "nível do mar", "yMin": -0.4},
  "id": "oceano",
  "nome": "Mar aberto",
  "categoria": "natureza",

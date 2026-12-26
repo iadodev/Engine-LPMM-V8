@@ -1,0 +1,149 @@
+{
+ "id": "bacia_natal",
+ "nome": "Bacia grande",
+ "categoria": "interior",
+ "descricao": "Bacia de 1,6 × 1,05 × 0,42 m, paredes meio transparentes para ver dentro (fundo em y=0,05)",
+ "cores": {
+  "principal": "#2f8fe0"
+ },
+ "pecas": [
+  {
+   "forma": "caixa",
+   "tam": [
+    1.56,
+    0.05,
+    1
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "cor": "$principal"
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.05,
+    0.42,
+    1.05
+   ],
+   "pos": [
+    -0.8,
+    0.01,
+    0
+   ],
+   "cor": "$principal",
+   "opacidade": 0.55
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    0.05,
+    0.42,
+    1.05
+   ],
+   "pos": [
+    0.8,
+    0.01,
+    0
+   ],
+   "cor": "$principal",
+   "opacidade": 0.55
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.6,
+    0.42,
+    0.05
+   ],
+   "pos": [
+    0,
+    0.01,
+    -0.52
+   ],
+   "cor": "$principal",
+   "opacidade": 0.55
+  },
+  {
+   "forma": "caixa",
+   "tam": [
+    1.6,
+    0.42,
+    0.05
+   ],
+   "pos": [
+    0,
+    0.01,
+    0.52
+   ],
+   "cor": "$principal",
+   "opacidade": 0.2
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 1.64,
+   "pos": [
+    -0.82,
+    0.44,
+    -0.525
+   ],
+   "cor": "#1565c0",
+   "giro": [
+    0,
+    0,
+    -90
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 1.64,
+   "pos": [
+    -0.82,
+    0.44,
+    0.525
+   ],
+   "cor": "#1565c0",
+   "giro": [
+    0,
+    0,
+    -90
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 1.05,
+   "pos": [
+    -0.82,
+    0.44,
+    -0.525
+   ],
+   "cor": "#1565c0",
+   "giro": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.035,
+   "altura": 1.05,
+   "pos": [
+    0.82,
+    0.44,
+    -0.525
+   ],
+   "cor": "#1565c0",
+   "giro": [
+    90,
+    0,
+    0
+   ]
+  }
+ ]
+}

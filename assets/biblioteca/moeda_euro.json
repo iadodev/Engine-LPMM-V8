@@ -1,0 +1,313 @@
+{
+ "id": "moeda_euro",
+ "nome": "Moeda de euro",
+ "categoria": "objetos",
+ "descricao": "Moeda de 1 m de diâmetro de pé (frente +Z): anel dourado, miolo prateado, estrelas e o número 2; use escala para o tamanho",
+ "cores": {
+  "principal": "#f5c542"
+ },
+ "pecas": [
+  {
+   "forma": "cilindro",
+   "raio": 0.5,
+   "altura": 0.1,
+   "pos": [
+    0,
+    0.5,
+    -0.05
+   ],
+   "cor": "$principal",
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "metal": 0.5,
+   "lados": 40
+  },
+  {
+   "forma": "cilindro",
+   "raio": 0.34,
+   "altura": 0.116,
+   "pos": [
+    0,
+    0.5,
+    -0.058
+   ],
+   "cor": "#dfe4e8",
+   "giro": [
+    90,
+    0,
+    0
+   ],
+   "metal": 0.5,
+   "lados": 36
+  },
+  {
+   "forma": "toro",
+   "raio": 0.49,
+   "espessura": 0.02,
+   "pos": [
+    0,
+    0.5,
+    0.05
+   ],
+   "cor": "#d9a520",
+   "metal": 0.5,
+   "lados": 36
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.028,
+   "pos": [
+    0.415,
+    0.5,
+    0.055
+   ],
+   "cor": "#fff3c4",
+   "achatar": [
+    1,
+    1,
+    0.5
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.028,
+   "pos": [
+    0.3594,
+    0.7075,
+    0.055
+   ],
+   "cor": "#fff3c4",
+   "achatar": [
+    1,
+    1,
+    0.5
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.028,
+   "pos": [
+    0.2075,
+    0.8594,
+    0.055
+   ],
+   "cor": "#fff3c4",
+   "achatar": [
+    1,
+    1,
+    0.5
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.028,
+   "pos": [
+    0,
+    0.915,
+    0.055
+   ],
+   "cor": "#fff3c4",
+   "achatar": [
+    1,
+    1,
+    0.5
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.028,
+   "pos": [
+    -0.2075,
+    0.8594,
+    0.055
+   ],
+   "cor": "#fff3c4",
+   "achatar": [
+    1,
+    1,
+    0.5
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.028,
+   "pos": [
+    -0.3594,
+    0.7075,
+    0.055
+   ],
+   "cor": "#fff3c4",
+   "achatar": [
+    1,
+    1,
+    0.5
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.028,
+   "pos": [
+    -0.415,
+    0.5,
+    0.055
+   ],
+   "cor": "#fff3c4",
+   "achatar": [
+    1,
+    1,
+    0.5
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.028,
+   "pos": [
+    -0.3594,
+    0.2925,
+    0.055
+   ],
+   "cor": "#fff3c4",
+   "achatar": [
+    1,
+    1,
+    0.5
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.028,
+   "pos": [
+    -0.2075,
+    0.1406,
+    0.055
+   ],
+   "cor": "#fff3c4",
+   "achatar": [
+    1,
+    1,
+    0.5
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.028,
+   "pos": [
+    0,
+    0.085,
+    0.055
+   ],
+   "cor": "#fff3c4",
+   "achatar": [
+    1,
+    1,
+    0.5
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.028,
+   "pos": [
+    0.2075,
+    0.1406,
+    0.055
+   ],
+   "cor": "#fff3c4",
+   "achatar": [
+    1,
+    1,
+    0.5
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "esfera",
+   "raio": 0.028,
+   "pos": [
+    0.3594,
+    0.2925,
+    0.055
+   ],
+   "cor": "#fff3c4",
+   "achatar": [
+    1,
+    1,
+    0.5
+   ],
+   "lados": 6
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     -0.1232,
+     0.61,
+     0.065
+    ],
+    [
+     -0.088,
+     0.6892,
+     0.065
+    ],
+    [
+     0,
+     0.72,
+     0.065
+    ],
+    [
+     0.088,
+     0.6892,
+     0.065
+    ],
+    [
+     0.1232,
+     0.6056,
+     0.065
+    ],
+    [
+     0.088,
+     0.5088,
+     0.065
+    ],
+    [
+     -0.1232,
+     0.2888,
+     0.065
+    ]
+   ],
+   "raio": 0.044,
+   "cor": "#8d99a3",
+   "lados": 8
+  },
+  {
+   "forma": "tubo",
+   "pontos": [
+    [
+     -0.1232,
+     0.2888,
+     0.065
+    ],
+    [
+     0.132,
+     0.2888,
+     0.065
+    ]
+   ],
+   "raio": 0.044,
+   "cor": "#8d99a3",
+   "lados": 8
+  }
+ ]
+}

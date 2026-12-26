@@ -250,8 +250,9 @@ export const MUNDOS_V4 = {
     ctx.chao = 'concreto';
     ctx.rotas = {
       tipo: 'estacao',
-      corredores: [{ pts: [[-25, -3.6], [25, -3.6]], n: 5, perfil: null }, { pts: [[25, -22.4], [-25, -22.4]], n: 3 }],
-      postos: [{ x: -3, z: -4.8, acao: 'text', giro: Math.PI }, { x: 3, z: -5, acao: 'check_watch', giro: Math.PI }, { x: 10, z: -4.6, acao: 'wait_tap', giro: Math.PI }, { x: -10, z: -5, acao: 'read_book', giro: Math.PI }],
+      // y8, pts8: na V8 a gente fica em cima da plataforma (1 m) e longe dos pilares; até a V7 fica como era
+      corredores: [{ pts: [[-25, -3.6], [25, -3.6]], pts8: [[-25, -5.5], [25, -5.5]], y8: 1, n: 5, perfil: null }, { pts: [[25, -22.4], [-25, -22.4]], y8: 1, n: 3 }],
+      postos: [{ x: -3, z: -4.8, y8: 1, acao: 'text', giro: Math.PI }, { x: 3, z: -5, y8: 1, acao: 'check_watch', giro: Math.PI }, { x: 10, z: -4.6, y8: 1, acao: 'wait_tap', giro: Math.PI }, { x: -10, z: -5, y8: 1, acao: 'read_book', giro: Math.PI }],
       aves: 3, centroAves: [0, -30], raioAves: 20, alturaAves: 16, corAves: '#78909c',
     };
   },
@@ -277,9 +278,10 @@ export const MUNDOS_V4 = {
     ctx.chao = 'concreto';
     ctx.rotas = {
       tipo: 'porto',
-      faixas: [{ pts: [[-90, -3], [90, -3]], tipos: ['caminhao_bau', 'empilhadeira'], n: 2 }],
-      postos: [{ x: -4, z: -9, acao: 'direct_traffic', perfil: 'guarda_transito' }, { x: 8, z: -12, acao: 'read_clipboard', perfil: 'engenheiro_obra' }],
-      corredores: [{ pts: [[-30, -7], [30, -7]], n: 2, perfil: 'operario_fabrica', clip: 'carry' }],
+      // y8: o cais tem 60 cm
+      faixas: [{ pts: [[-90, -3], [90, -3]], y8: 0.6, tipos: ['caminhao_bau', 'empilhadeira'], n: 2 }],
+      postos: [{ x: -4, z: -9, y8: 0.6, acao: 'direct_traffic', perfil: 'guarda_transito' }, { x: 8, z: -12, y8: 0.6, acao: 'read_clipboard', perfil: 'engenheiro_obra' }],
+      corredores: [{ pts: [[-30, -7], [30, -7]], y8: 0.6, n: 2, perfil: 'operario_fabrica', clip: 'carry' }],
       aves: 10, centroAves: [0, -30], raioAves: 28, alturaAves: 20, corAves: '#eceff1',
     };
   },

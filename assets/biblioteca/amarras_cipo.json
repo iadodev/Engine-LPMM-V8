@@ -1,0 +1,125 @@
+{
+ "id": "amarras_cipo",
+ "nome": "Amarras de cipó",
+ "categoria": "natureza",
+ "descricao": "Voltas de cipó para pôr sobre \"troncos_lado\"; use \"montagem\" para amarrar aos poucos",
+ "cores": {
+  "principal": "#5f8f3a"
+ },
+ "pecas": [
+  {
+   "forma": "toro",
+   "raio": 0.152,
+   "espessura": 0.02,
+   "pos": [
+    -1.02,
+    0.14,
+    -1.15
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 8,
+    "passo": [
+     0.2914,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "toro",
+   "raio": 0.152,
+   "espessura": 0.02,
+   "pos": [
+    -1.02,
+    0.14,
+    -1.105
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 8,
+    "passo": [
+     0.2914,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "toro",
+   "raio": 0.152,
+   "espessura": 0.02,
+   "pos": [
+    -1.02,
+    0.14,
+    0
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 8,
+    "passo": [
+     0.2914,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "toro",
+   "raio": 0.152,
+   "espessura": 0.02,
+   "pos": [
+    -1.02,
+    0.14,
+    0.045
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 8,
+    "passo": [
+     0.2914,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "toro",
+   "raio": 0.152,
+   "espessura": 0.02,
+   "pos": [
+    -1.02,
+    0.14,
+    1.15
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 8,
+    "passo": [
+     0.2914,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "forma": "toro",
+   "raio": 0.152,
+   "espessura": 0.02,
+   "pos": [
+    -1.02,
+    0.14,
+    1.195
+   ],
+   "cor": "$principal",
+   "repetir": {
+    "n": 8,
+    "passo": [
+     0.2914,
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}
